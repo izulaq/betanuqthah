@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Ruang Belajar - Nuqthah Learning Center</title>
-    <meta name="theme-color" content="#0F4A3A">
+    <meta name="theme-color" content="#1E4D3E">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <!-- Favicon -->
@@ -15,19 +16,21 @@
         href="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png">
     <link rel="manifest" href="./manifest.json">
     <script src="./pwa-install.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Midtrans Snap JS -->
     <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-bgr.FUM3wElPD9oBvn8q4mei"></script>
-    <!-- YouTube IFrame API -->
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#234B36',
+                        primary: '#1E4D3E',
+                        primarydark: '#15372C',
                         accent: '#C9A227'
                     }
                 }
@@ -35,55 +38,117 @@
         }
     </script>
     <style>
+        body { font-family: 'Inter', sans-serif; background: #F6F7F4; color: #182420; }
+        h1, h2, h3, h4, h5, h6, button { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        #nuqthah-player-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 200px;
+            background: #000;
+            overflow: hidden;
+        }
         #access-loading-overlay {
             position: fixed;
             inset: 0;
             z-index: 1000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background: #f9fafb;
+            overflow: auto;
+            padding: 0 1rem 2rem;
+            background: #fff;
         }
 
         #access-loading-overlay[hidden] {
             display: none;
         }
 
-        .access-loading-card {
+        .access-skeleton-nav {
+            height: 3.5rem;
+            margin: 0 -1rem;
+            padding: 0 1rem;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 0.9rem;
-            color: #234b36;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-align: center;
+            justify-content: space-between;
+            background: #1e4d3e;
         }
 
-        .access-loading-spinner {
-            width: 2.5rem;
-            height: 2.5rem;
-            border: 3px solid rgba(35, 75, 54, 0.16);
-            border-top-color: #234b36;
-            border-radius: 50%;
-            animation: access-loading-spin 0.8s linear infinite;
+        .access-skeleton-main {
+            max-width: 72rem;
+            margin: 1.5rem auto 0;
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+            gap: 1.5rem;
         }
 
-        .access-loading-dots::after {
-            content: "";
-            animation: access-loading-dots 1.2s steps(4, end) infinite;
+        .access-skeleton-column {
+            min-width: 0;
+            display: grid;
+            align-content: start;
+            gap: 1rem;
         }
 
-        @keyframes access-loading-spin {
-            to { transform: rotate(360deg); }
+        .access-skeleton-card {
+            padding: 1.25rem;
+            border: 1px solid #f1f5f9;
+            border-radius: 1rem;
+            background: #fff;
         }
 
-        @keyframes access-loading-dots {
-            0% { content: ""; }
-            25% { content: "."; }
-            50% { content: ".."; }
-            75%, 100% { content: "..."; }
+        .access-skeleton-lines {
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .access-skeleton-video {
+            aspect-ratio: 16 / 9;
+            border-radius: 1rem;
+        }
+
+        .access-skeleton-bar {
+            background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%);
+            background-size: 200% 100%;
+            animation: access-skeleton-shimmer 1.4s ease infinite;
+        }
+
+        .access-skeleton-bar-dark {
+            background: linear-gradient(90deg, rgba(255, 255, 255, .2) 25%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, .2) 75%);
+            background-size: 200% 100%;
+            animation: access-skeleton-shimmer 1.4s ease infinite;
+        }
+
+        .button-loading-skeleton {
+            display: inline-block;
+            width: 5rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, .25) 25%, rgba(255, 255, 255, .65) 50%, rgba(255, 255, 255, .25) 75%);
+            background-size: 200% 100%;
+            animation: access-skeleton-shimmer 1.4s ease infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes access-skeleton-shimmer {
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .access-skeleton-main {
+                grid-template-columns: 1fr;
+            }
+
+            .access-skeleton-sidebar {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .access-skeleton-bar,
+            .access-skeleton-bar-dark,
+            .button-loading-skeleton {
+                animation: none;
+            }
         }
 
         /* ============ VIDEO PLAYER ============ */
@@ -91,8 +156,9 @@
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
+            min-height: 200px;
             background-color: #000;
-            border-radius: 1rem;
+            border-radius: 0;
             overflow: hidden;
             user-select: none;
             -webkit-user-select: none;
@@ -135,35 +201,61 @@
 
         .video-iframe-layer {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: calc(100% * var(--yt-viewport-scale, 1));
-            height: calc(100% * var(--yt-viewport-scale, 1));
-            transform: translate(-50%, -50%) scale(calc(1 / var(--yt-viewport-scale, 1)));
-            transform-origin: center center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: none;
+            transform-origin: 0 0;
             pointer-events: none !important;
         }
 
         .video-iframe-layer iframe {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
+            max-width: none !important;
+            max-height: none !important;
+            display: block;
             border: 0;
             pointer-events: none !important;
+        }
+
+        @media (max-width: 359px) {
+            #nuqthah-player-container,
+            .nuqthah-player-wrapper {
+                min-height: 0;
+            }
         }
 
         .custom-range {
             -webkit-appearance: none;
             appearance: none;
-            background: rgba(255, 255, 255, 0.25);
-            height: 6px;
+            background: transparent;
+            height: 22px;
             border-radius: 999px;
             cursor: pointer;
             outline: none;
-            transition: height 0.15s ease;
         }
 
-        .custom-range:hover {
-            height: 8px;
+        .custom-range::-webkit-slider-runnable-track {
+            height: 4px;
+            background: transparent;
+        }
+
+        .custom-range::-moz-range-track {
+            height: 4px;
+            background: transparent;
+        }
+
+        .custom-range::-moz-range-progress {
+            height: 4px;
+            background: transparent;
+        }
+
+        #progress-slider {
+            background: transparent !important;
         }
 
         .custom-range::-webkit-slider-thumb {
@@ -173,10 +265,11 @@
             height: 14px;
             border-radius: 50%;
             background: #ffffff;
-            border: 2px solid #234B36;
+            border: 2px solid #1E4D3E;
             cursor: pointer;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             transition: transform 0.15s ease;
+            margin-top: -5px;
         }
 
         .custom-range::-webkit-slider-thumb:hover {
@@ -188,7 +281,7 @@
             height: 14px;
             border-radius: 50%;
             background: #ffffff;
-            border: 2px solid #234B36;
+            border: 2px solid #1E4D3E;
             cursor: pointer;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             transition: transform 0.15s ease;
@@ -198,25 +291,98 @@
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
 
+        .player-center-controls {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .player-settings-menu {
+            max-height: min(70vh, 26rem);
+            overflow-y: auto;
+        }
+
+        .player-settings-backdrop {
+            display: none;
+        }
+
+        .nuqthah-player-wrapper.settings-open #player-controls {
+            z-index: 99995;
+            overflow: visible;
+        }
+
+        @media (min-width: 640px) {
+            .player-settings-menu {
+                max-height: 16rem;
+            }
+
+            .is-mini-player .player-settings-menu {
+                max-height: 6.5rem;
+            }
+        }
+
+        /* Mobile: menu pengaturan menjadi bottom sheet agar tidak terpotong tepi video */
+        @media (max-width: 639px) {
+            .player-settings-menu {
+                position: fixed !important;
+                inset: auto 0 0 0 !important;
+                width: auto !important;
+                margin: 0 !important;
+                z-index: 99995;
+                max-height: 70dvh;
+                border-radius: 1.25rem 1.25rem 0 0;
+                padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+            }
+
+            .player-settings-menu:not(.hidden)+.player-settings-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 99994;
+                background: rgba(0, 0, 0, 0.55);
+            }
+        }
+
+        .player-progress-track {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        #module-watch-progress-bar,
+        #module-completion-progress-bar,
+        #player-buffer-progress,
+        #player-played-progress {
+            transition: width 0.2s ease;
+        }
+
         .controls-hidden .player-controls-bar {
             opacity: 0;
             transform: translateY(10px);
             pointer-events: none;
         }
 
+        .controls-hidden .player-center-controls {
+            opacity: 0;
+            transform: scale(0.96);
+            pointer-events: none;
+        }
+
+        .controls-hidden .player-center-controls,
+        .controls-hidden .player-center-controls * {
+            pointer-events: none !important;
+        }
+
         .controls-hidden {
             cursor: none;
         }
 
-        .nuqthah-player-wrapper.is-sticky-playing {
-            position: sticky;
-            top: calc(var(--learning-nav-height, 0px) + 0.75rem);
-            z-index: 40;
-            align-self: start;
-        }
-
         .nuqthah-player-placeholder {
             width: 100%;
+        }
+
+        @media (max-width: 639px) {
+            #learning-player-card {
+                margin-left: -0.75rem;
+                margin-right: -0.75rem;
+            }
         }
 
         .learning-top-nav {
@@ -232,9 +398,10 @@
                 left: auto !important;
                 right: 1rem !important;
                 bottom: 1rem !important;
-                width: min(360px, 32vw) !important;
+                width: clamp(360px, 32vw, 420px) !important;
                 height: auto !important;
                 aspect-ratio: 16 / 9 !important;
+                min-height: 200px !important;
                 z-index: 99990 !important;
                 border-radius: 0.75rem !important;
                 box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
@@ -318,13 +485,40 @@
     </style>
 </head>
 
-<body class="bg-gray-50 text-gray-900 font-sans">
+<body class="min-h-screen text-[#182420]">
 
-    <div id="access-loading-overlay" role="status" aria-live="polite">
-        <div class="access-loading-card">
-            <span class="access-loading-spinner" aria-hidden="true"></span>
-            <span>Memuat status akses<span class="access-loading-dots" aria-hidden="true"></span></span>
+    <div id="access-loading-overlay" role="status" aria-label="Memuat status akses">
+        <div class="access-skeleton-nav">
+            <div class="access-skeleton-bar-dark h-4 w-40 rounded"></div>
+            <div class="access-skeleton-bar-dark h-7 w-28 rounded-full"></div>
         </div>
+        <main class="access-skeleton-main">
+            <div class="access-skeleton-column">
+                <div class="access-skeleton-card access-skeleton-lines">
+                    <div class="access-skeleton-bar h-3 w-32 rounded"></div>
+                    <div class="access-skeleton-bar h-6 w-56 max-w-full rounded"></div>
+                </div>
+                <div class="access-skeleton-bar access-skeleton-video"></div>
+                <div class="access-skeleton-card access-skeleton-lines">
+                    <div class="access-skeleton-bar h-5 w-2/3 rounded"></div>
+                    <div class="access-skeleton-bar h-3 w-full rounded"></div>
+                    <div class="access-skeleton-bar h-3 w-4/5 rounded"></div>
+                    <div class="access-skeleton-bar h-3 w-1/2 rounded"></div>
+                </div>
+                <div class="access-skeleton-card access-skeleton-lines">
+                    <div class="access-skeleton-bar h-5 w-48 rounded"></div>
+                    <div class="access-skeleton-bar h-3 w-full rounded"></div>
+                    <div class="access-skeleton-bar h-3 w-3/4 rounded"></div>
+                </div>
+            </div>
+            <aside class="access-skeleton-sidebar access-skeleton-card access-skeleton-column">
+                <div class="access-skeleton-bar h-5 w-40 rounded"></div>
+                <div class="access-skeleton-bar h-3 w-full rounded"></div>
+                <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+                <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+                <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+            </aside>
+        </main>
     </div>
 
     <!-- ================= TOAST CONTAINER ================= -->
@@ -333,30 +527,35 @@
     </div>
 
     <!-- Top Navigation -->
-    <nav class="learning-top-nav bg-primary text-white px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2 shadow-md">
-        <a href="index.html" class="flex items-center gap-2 font-bold text-xs sm:text-sm hover:opacity-90">
-            <i class="fas fa-arrow-left"></i> Kembali ke Katalog Materi
+    <nav
+        class="learning-top-nav sticky top-0 z-50 h-14 bg-white/95 text-[#1E4D3E] border-b border-[#E6EBE8] backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-2 shadow-sm">
+        <a href="index.html" class="flex min-w-0 flex-1 items-center gap-2 font-bold text-xs sm:text-sm text-[#1E4D3E] hover:text-[#15372C]">
+            <i class="fas fa-arrow-left shrink-0"></i>
+            <span class="sm:hidden">Kembali</span>
+            <span class="hidden sm:inline">Kembali ke Katalog</span>
         </a>
 
-        <div class="flex items-center gap-2">
-            <button id="nav-login-btn" onclick="openOtpModal()"
-                class="hidden text-[11px] sm:text-xs bg-accent hover:bg-opacity-90 text-white px-3 py-1.5 rounded-full font-bold transition shadow-sm">
-                <i class="fas fa-sign-in-alt mr-1"></i> Masuk Akun
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div id="user-status-badge"
+                class="max-w-[92px] truncate text-[10px] sm:text-xs bg-emerald-50 text-[#1E4D3E] px-2 py-1.5 sm:px-3 rounded-full font-bold border border-[#D8E2DD]">
+                <span class="access-skeleton-bar inline-block h-3 w-14 rounded align-middle"
+                    aria-label="Memuat status akses"></span>
+            </div>
+
+            <button id="nav-login-btn" onclick="openGoogleLoginModal()"
+                class="hidden text-[10px] sm:text-xs bg-primary hover:bg-primarydark text-white px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition shadow-sm">
+                <i class="fab fa-google mr-1"></i>
+                <span>Masuk</span>
             </button>
 
             <div id="user-account-badge"
-                class="hidden items-center gap-2 text-[11px] sm:text-xs bg-white/10 px-3 py-1.5 rounded-full font-semibold border border-white/15">
-                <i class="fas fa-user-check text-emerald-300"></i>
-                <span id="nav-user-email" class="max-w-[120px] sm:max-w-[180px] truncate">-</span>
-                <button onclick="logoutUser()" title="Keluar dari Akun"
-                    class="text-red-300 hover:text-red-200 underline ml-1 font-bold">
+                class="hidden items-center gap-1.5 text-[10px] sm:text-xs bg-[#EAF2EF] text-[#1E4D3E] px-2.5 py-1.5 rounded-full font-semibold border border-[#D8E2DD]">
+                <i class="fas fa-user-check text-emerald-700"></i>
+                <span id="nav-user-email" class="hidden max-w-[100px] truncate md:inline">-</span>
+                <button type="button" onclick="logoutUser()" title="Keluar dari Akun"
+                    class="text-[#1E4D3E] hover:text-[#15372C] font-bold">
                     Keluar
                 </button>
-            </div>
-
-            <div id="user-status-badge"
-                class="text-[11px] sm:text-xs bg-white/10 px-3 py-1.5 rounded-full font-semibold">
-                Memuat Status Akses...
             </div>
         </div>
     </nav>
@@ -364,53 +563,41 @@
     <!-- Main Container -->
     <main id="learning-layout" class="max-w-6xl mx-auto p-3 sm:p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- Kolom Kiri -->
         <div id="course-content-column" class="lg:col-span-2 space-y-6">
 
-            <!-- Judul Modul Sesi -->
-            <div
-                class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Sesi Pembelajaran
-                            Aktif</span>
-                        <span id="current-module-subject-badge"
-                            class="hidden text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md font-bold truncate max-w-[200px]"></span>
-                    </div>
-                    <h2 id="current-module-title" class="text-base sm:text-lg font-bold text-primary truncate mt-0.5">
-                        Memuat Judul Sesi...</h2>
-                </div>
-                <div class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-bold shrink-0"
-                    id="current-module-badge">
-                    Sesi #1
-                </div>
-            </div>
-
-            <!-- CUSTOM VIDEO PLAYER -->
-            <div id="nuqthah-player-container" class="nuqthah-player-wrapper shadow-lg group">
+            <section id="learning-player-card" class="overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white shadow-sm">
+            <div id="nuqthah-player-container" class="nuqthah-player-wrapper group">
 
                 <div class="video-iframe-layer">
                     <div id="youtube-player"></div>
-                </div>
-
-                <div
-                    class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 bg-black/60 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-white text-[10px] sm:text-xs font-bold border border-white/10 pointer-events-none flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Nuqthah Learning
                 </div>
 
                 <div id="video-click-area"
                     class="absolute inset-0 z-10 flex items-center justify-center cursor-pointer">
 
                     <div id="player-loader"
-                        class="hidden flex-col items-center gap-2 bg-black/60 p-4 rounded-2xl backdrop-blur-sm">
-                        <i class="fas fa-circle-notch fa-spin text-white text-2xl sm:text-3xl"></i>
-                        <span class="text-white text-xs font-semibold">Memuat Video...</span>
+                        class="hidden flex-col items-center gap-2 rounded-2xl bg-black/60 p-4 backdrop-blur-sm">
+                        <span class="access-skeleton-bar-dark h-3 w-28 rounded" aria-hidden="true"></span>
+                        <span class="sr-only">Memuat video...</span>
                     </div>
 
-                    <button id="center-play-btn" type="button" aria-label="Putar Video"
-                        class="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-primary/95 text-white flex items-center justify-center shadow-2xl border-2 border-white/20 transform transition duration-200 hover:scale-110">
-                        <i class="fas fa-play text-xl sm:text-2xl md:text-3xl ml-1"></i>
-                    </button>
+                    <div id="player-center-controls"
+                        class="player-center-controls pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                        <div class="flex items-center justify-center gap-5 sm:gap-7">
+                            <button id="btn-center-back" type="button" title="Mundur 10 detik"
+                                class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
+                                <span class="flex flex-col items-center leading-none"><i class="fas fa-rotate-left text-xs"></i><span class="mt-0.5 text-[9px] font-bold">10</span></span>
+                            </button>
+                            <button id="center-play-btn" type="button" aria-label="Putar Video"
+                                class="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/25 bg-[#1E4D3E]/95 text-white shadow-xl transition hover:bg-[#15372C] sm:h-16 sm:w-16">
+                                <i id="icon-center-play" class="fas fa-play ml-0.5 text-xl sm:text-2xl"></i>
+                            </button>
+                            <button id="btn-center-forward" type="button" title="Maju 10 detik"
+                                class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
+                                <span class="flex flex-col items-center leading-none"><i class="fas fa-rotate-right text-xs"></i><span class="mt-0.5 text-[9px] font-bold">10</span></span>
+                            </button>
+                        </div>
+                    </div>
 
                     <div id="player-error"
                         class="hidden flex-col items-center justify-center text-center p-6 bg-black/90 inset-0 absolute z-30">
@@ -426,69 +613,82 @@
                 </div>
 
                 <div id="player-controls"
-                    class="player-controls-bar absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/95 via-black/80 to-transparent pt-6 pb-2 sm:pb-3 px-2 sm:px-4 flex flex-col gap-1.5 sm:gap-2.5">
+                    class="player-controls-bar absolute bottom-0 left-0 right-0 z-20 flex flex-col gap-1 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-3 pt-8 pb-2.5 sm:px-4">
 
-                    <div class="w-full flex items-center">
+                    <div class="relative flex h-5 w-full items-center">
+                        <div class="player-progress-track absolute left-0 right-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full">
+                            <div id="player-buffer-progress" class="absolute inset-y-0 left-0 bg-white/70" style="width:0%"></div>
+                            <div id="player-played-progress" class="absolute inset-y-0 left-0 bg-[#C9A227]" style="width:0%"></div>
+                        </div>
                         <input id="progress-slider" type="range" min="0" max="100" step="0.1" value="0"
-                            aria-label="Timeline Video" class="custom-range w-full"
-                            style="background: linear-gradient(to right, #234B36 0%, rgba(255,255,255,0.25) 0%);">
+                            aria-label="Timeline Video" class="custom-range relative z-10 w-full">
                     </div>
 
-                    <div class="flex items-center justify-between text-white w-full gap-1 sm:gap-2">
-
-                        <div class="flex items-center gap-0.5 sm:gap-2 min-w-0 flex-1 overflow-hidden">
+                    <div class="flex w-full items-center justify-between gap-1.5 text-white sm:gap-2">
+                        <div class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
 
                             <button id="btn-play-pause" type="button" title="Putar / Jeda (Spasi)"
-                                class="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center transition">
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9">
                                 <i id="icon-play-pause" class="fas fa-play text-xs sm:text-sm"></i>
                             </button>
 
                             <button id="btn-skip-back" type="button" title="Mundur 10 Detik (Panah Kiri)"
-                                class="px-1.5 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center transition text-[10px] sm:text-xs font-bold">
+                                class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
                                 <i class="fas fa-undo-alt mr-0.5"></i>10
                             </button>
 
                             <button id="btn-skip-forward" type="button" title="Maju 10 Detik (Panah Kanan)"
-                                class="px-1.5 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center transition text-[10px] sm:text-xs font-bold">
+                                class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
                                 10<i class="fas fa-redo-alt ml-0.5"></i>
                             </button>
 
-                            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                                <button id="btn-mute" type="button" title="Suara / Bisu (M)"
-                                    class="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg hover:bg-white/15 active:bg-white/25 flex items-center justify-center transition">
-                                    <i id="icon-volume" class="fas fa-volume-up text-xs sm:text-sm"></i>
-                                </button>
-                                <input id="volume-slider" type="range" min="0" max="100" value="100"
-                                    aria-label="Volume Suara" class="custom-range hidden sm:block w-14 md:w-20"
-                                    style="background: linear-gradient(to right, #234B36 100%, rgba(255,255,255,0.25) 100%);">
-                            </div>
-
-                            <div class="text-[10px] sm:text-xs font-mono text-gray-200 ml-0.5 sm:ml-1 truncate">
+                            <div class="ml-1 truncate font-mono text-[10px] tabular-nums text-gray-200 sm:ml-2 sm:text-xs">
                                 <span id="time-current">00:00</span> <span class="text-gray-400">/</span> <span
                                     id="time-duration">00:00</span>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-1 sm:gap-2 shrink-0 ml-1">
-
-                            <select id="speed-select" aria-label="Kecepatan Putar" title="Kecepatan Putar"
-                                class="bg-primary hover:bg-primary/90 text-white text-[10px] sm:text-xs font-bold h-7 sm:h-8 px-1.5 sm:px-2.5 rounded-lg border border-white/20 focus:outline-none cursor-pointer">
-                                <option value="0.5">0.5×</option>
-                                <option value="0.75">0.75×</option>
-                                <option value="1" selected>1×</option>
-                                <option value="1.25">1.25×</option>
-                                <option value="1.5">1.5×</option>
-                                <option value="1.75">1.75×</option>
-                                <option value="2">2×</option>
-                            </select>
+                        <div class="ml-1 flex shrink-0 items-center gap-1 sm:gap-1.5">
+                            <div class="relative">
+                                <div id="player-settings-menu"
+                                    class="player-settings-menu hidden absolute bottom-full right-0 z-30 mb-2 w-64 rounded-xl border border-white/15 bg-[#111713]/95 p-3 text-white shadow-2xl backdrop-blur-md">
+                                    <label for="speed-select" class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-white/65">Kecepatan Putar</label>
+                                    <select id="speed-select" aria-label="Kecepatan Putar"
+                                        class="mb-3 w-full rounded-lg border border-white/15 bg-[#1E4D3E] px-2.5 py-2 text-xs font-bold text-white focus:outline-none">
+                                        <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+                                    </select>
+                                    <div class="mb-3 rounded-lg bg-white/10 px-2.5 py-2">
+                                        <p class="text-[9px] font-bold uppercase tracking-wide text-white/55">Kualitas Video</p>
+                                        <p id="player-quality-label" class="mt-0.5 text-xs font-semibold">Otomatis · Menunggu video</p>
+                                    </div>
+                                    <a href="#video-quality-help-button" class="mb-3 block text-[10px] font-semibold text-amber-300 underline underline-offset-2">Video buram? Buka panduan kualitas</a>
+                                    <div class="border-t border-white/15 pt-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] font-bold uppercase tracking-wide text-white/65">Suara</span>
+                                            <button id="btn-mute" type="button" title="Suara / Bisu (M)" aria-label="Bisu"
+                                                class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white/20">
+                                                <i id="icon-volume" class="fas fa-volume-up text-xs"></i>
+                                            </button>
+                                        </div>
+                                        <input id="volume-slider" type="range" min="0" max="100" value="100"
+                                            aria-label="Volume Suara" class="custom-range mt-1 h-6 w-full">
+                                        <p id="ios-volume-note" class="hidden mt-1 text-[10px] leading-relaxed text-white/65">Di iPhone/iPad, volume mengikuti tombol fisik perangkat.</p>
+                                    </div>
+                                </div>
+                                <div class="player-settings-backdrop" aria-hidden="true"></div>
+                                <button id="btn-settings" type="button" aria-label="Pengaturan pemutar" aria-expanded="false" title="Pengaturan"
+                                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 sm:h-9 sm:w-9">
+                                    <i class="fas fa-cog text-xs sm:text-sm"></i>
+                                </button>
+                            </div>
 
                             <button id="btn-rotate" type="button" title="Putar Layar Lanskap" aria-label="Putar Layar"
-                                class="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/30 flex items-center justify-center transition border border-white/20">
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
                                 <i class="fas fa-mobile-alt fa-rotate-90 text-xs sm:text-sm"></i>
                             </button>
 
                             <button id="btn-fullscreen" type="button" title="Layar Penuh (F)" aria-label="Layar Penuh"
-                                class="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/30 flex items-center justify-center transition border border-white/20">
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
                                 <i id="icon-fullscreen" class="fas fa-expand text-xs sm:text-sm"></i>
                             </button>
                         </div>
@@ -496,92 +696,174 @@
                 </div>
             </div>
 
+            <div class="space-y-4 p-4 sm:p-6">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div class="min-w-0">
+                        <div class="mb-1.5 flex flex-wrap items-center gap-2">
+                            <span id="current-module-badge" class="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#B08B1B]">SESI KE-1 DARI 1</span>
+                            <span id="current-module-subject-badge" class="hidden max-w-full truncate rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800"></span>
+                        </div>
+                        <h2 id="current-module-title" class="text-lg font-extrabold leading-snug text-[#182420] sm:text-xl">
+                            <span class="access-skeleton-bar inline-block h-5 w-40 max-w-full rounded align-middle" aria-label="Memuat judul sesi"></span>
+                        </h2>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-2">
+                        <button id="btn-previous-module" type="button" onclick="navigateModule(-1)"
+                            class="rounded-xl border border-[#D8E2DD] bg-white px-3 py-2 text-xs font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40">
+                            <i class="fas fa-chevron-left mr-1"></i>Sebelumnya
+                        </button>
+                        <button id="btn-next-module" type="button" onclick="navigateModule(1)"
+                            class="rounded-xl bg-[#1E4D3E] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#15372C] disabled:cursor-not-allowed disabled:opacity-40">
+                            Selanjutnya<i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-[#E6EBE8]"></div>
+
+                <div>
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                        <span id="course-category-badge" class="rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold uppercase text-[#1E4D3E]">Kategori</span>
+                        <span id="course-bundle-badge" class="hidden rounded-lg border border-amber-200 bg-amber-100 px-3 py-1 text-xs font-bold uppercase text-amber-800">
+                            <i class="fas fa-boxes-stacked mr-1"></i>Paket Bundling
+                        </span>
+                    </div>
+                    <h1 id="course-title" class="text-xl font-extrabold text-[#182420] sm:text-2xl">
+                        <span class="access-skeleton-bar inline-block h-6 w-56 max-w-full rounded align-middle" aria-label="Memuat judul materi"></span>
+                    </h1>
+                    <p class="mt-1 text-sm text-[#556560]">Pengajar: <span id="course-instructor" class="font-semibold text-[#1E4D3E]">-</span></p>
+                </div>
+
+                <div class="rounded-xl border border-[#E6EBE8] bg-[#F8FAF8] p-3.5">
+                    <div class="mb-2 flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-[#34443D]">Progres Menonton Sesi</span>
+                        <span id="module-watch-progress-label" class="text-xs font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
+                    </div>
+                    <div class="h-2 overflow-hidden rounded-full bg-[#E3E9E5]">
+                        <div id="module-watch-progress-bar" class="h-full rounded-full bg-[#1E4D3E]" style="width:0%"></div>
+                    </div>
+                    <p id="current-module-description" class="mt-3 hidden text-sm leading-relaxed text-[#556560]"></p>
+                    <p id="course-facility" class="mt-3 text-sm leading-relaxed text-[#556560]">-</p>
+                </div>
+
+                <div id="bundle-included-container" class="hidden space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                    <div class="flex items-center gap-1.5 text-xs font-bold uppercase text-amber-900">
+                        <i class="fas fa-layer-group text-accent"></i>Daftar Materi yang Termasuk dalam Paket Ini:
+                    </div>
+                    <div id="bundle-included-list" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+                </div>
+
+                <button id="btn-complete-session" type="button" onclick="toggleCurrentModuleCompletion()"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1E4D3E] bg-white px-4 py-3 text-sm font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
+                    <i id="icon-complete-session" class="far fa-circle-check"></i>
+                    <span id="complete-session-label">Tandai Sesi Selesai</span>
+                </button>
+            </div>
+            </section>
+
             <section class="overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50 shadow-sm">
-                <button id="video-quality-help-button" type="button" aria-expanded="true"
+                <button id="video-quality-help-button" type="button" aria-expanded="false"
                     aria-controls="video-quality-help-guide"
                     class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-bold text-emerald-950 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-primary/40">
                     <span>🛠️ Video buram? Panduan membuat video lebih jernih</span>
-                    <span id="video-quality-help-toggle-label" class="shrink-0 text-xs font-semibold text-emerald-800">Sembunyikan</span>
+                    <span id="video-quality-help-toggle-label"
+                        class="shrink-0 text-xs font-semibold text-emerald-800">Tampilkan</span>
                 </button>
-                <div id="video-quality-help-guide" class="space-y-4 border-t border-emerald-200 bg-white p-4">
-                    <p class="text-sm text-gray-700">Pasang ekstensi Auto HD + FPS agar browser mencoba memilih kualitas video yang lebih tinggi.</p>
-
-                    <div class="rounded-lg border border-blue-100 bg-blue-50/70 p-3">
-                        <h3 class="font-bold text-blue-950">Laptop / PC</h3>
-                        <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm text-gray-700">
-                            <li>Klik tombol <strong>Buka ekstensi Auto HD + FPS</strong> di bawah.</li>
-                            <li>Pilih <strong>Tambahkan ke Chrome</strong>, lalu konfirmasi pemasangan.</li>
-                            <li>Kembali ke halaman Nuqthah dan muat ulang halaman.</li>
+                <div id="video-quality-help-guide" class="hidden space-y-3 border-t border-emerald-200 bg-white p-4">
+                    <div id="video-guide-desktop" class="hidden rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+                        <h3 class="font-bold text-blue-950">Untuk komputer</h3>
+                        <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-gray-700">
+                            <li>Pasang ekstensi Auto HD + FPS.</li>
+                            <li>Kembali ke video ini lalu muat ulang halaman.</li>
                         </ol>
-                    </div>
-
-                    <div class="rounded-lg border border-emerald-100 bg-emerald-50/70 p-3">
-                        <h3 class="font-bold text-emerald-950">HP / tablet</h3>
-                        <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm text-gray-700">
-                            <li>Instal <strong>Lemur Browser</strong> dari Play Store atau App Store.</li>
-                            <li>Tekan tombol <strong>Buka Nuqthah di Lemur Browser</strong> di bawah.</li>
-                            <li>Ketuk tombol ekstensi di bawah, lalu tambahkan ekstensi ke Lemur.</li>
-                            <li>Kembali ke halaman Nuqthah dan muat ulang halaman.</li>
-                        </ol>
-                        <a id="open-nuqthah-in-lemur" href="https://markaz.nuqthahlearning.my.id"
-                            class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 py-3 text-center text-sm font-bold text-white transition hover:bg-emerald-800">
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                            Buka Nuqthah di Lemur Browser
+                        <a href="https://chromewebstore.google.com/detail/youtube-auto-hd-+-fps/fcphghnknhkimeagdglkljinmpbagone"
+                            target="_blank" rel="noopener noreferrer"
+                            class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-primary/90">
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            Pasang Auto HD + FPS
                         </a>
-                        <p id="lemur-open-help" class="mt-2 text-xs text-gray-600">Android: Lemur terbuka langsung, atau Play Store jika belum terpasang. iPhone/iPad: tombol membuka App Store.</p>
                     </div>
 
-                    <a href="https://chromewebstore.google.com/detail/youtube-auto-hd-+-fps/fcphghnknhkimeagdglkljinmpbagone"
-                        target="_blank" rel="noopener noreferrer"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-primary/90">
-                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        Buka ekstensi Auto HD + FPS
-                    </a>
+                    <div id="video-guide-android" class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+                        <h3 class="font-bold text-emerald-950">Untuk Android</h3>
+                        <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-gray-700">
+                            <li>Buka video ini di Lemur Browser.</li>
+                            <li>Pasang ekstensi Auto HD + FPS di Lemur.</li>
+                        </ol>
+                        <a id="open-nuqthah-in-lemur" href="#"
+                            class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-3 text-center text-sm font-bold text-white transition hover:bg-emerald-800">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            Buka Video Ini di Lemur Browser
+                        </a>
+                        <p class="mt-2 text-xs leading-relaxed text-gray-600">Jika Lemur belum terpasang, tombol akan membuka Play Store.</p>
+                    </div>
 
-                    <p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                        Ekstensi tidak menjamin kualitas HD di semua video. Periksa nama penerbit dan izin sebelum memasang.
-                    </p>
+                    <div id="video-guide-lemur" class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+                        <h3 class="font-bold text-emerald-950">Anda sudah membuka Lemur Browser</h3>
+                        <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-gray-700">
+                            <li>Pasang ekstensi Auto HD + FPS.</li>
+                            <li>Kembali ke video ini, lalu muat ulang pemutar.</li>
+                        </ol>
+                        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <a href="https://chromewebstore.google.com/detail/youtube-auto-hd-+-fps/fcphghnknhkimeagdglkljinmpbagone"
+                                target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-center text-sm font-bold text-white transition hover:bg-primary/90">
+                                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                Pasang Ekstensi Auto HD + FPS
+                            </a>
+                            <button id="lemur-refresh-video" type="button"
+                                class="rounded-xl bg-emerald-700 px-3 py-3 text-sm font-bold text-white transition hover:bg-emerald-800">
+                                <i class="fas fa-rotate-right mr-1" aria-hidden="true"></i>
+                                Sudah Terpasang? Muat Ulang Video
+                            </button>
+                        </div>
+                        <button id="reopen-lemur-hd-setup" type="button"
+                            class="mt-3 w-full rounded-lg px-3 py-2 text-xs font-semibold text-primary underline hover:bg-emerald-100">
+                            Tampilkan Panduan Pasang Auto HD
+                        </button>
+                    </div>
+
+                    <div id="video-guide-ios" class="hidden rounded-xl border border-indigo-100 bg-indigo-50/70 p-4">
+                        <h3 class="font-bold text-indigo-950">Untuk iPhone / iPad</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-gray-700">
+                            Kualitas HD akan meningkat otomatis saat video ditonton dalam mode Layar Penuh / Lanskap.
+                            Tekan tombol putar layar di pemutar dan gunakan koneksi internet yang stabil.
+                        </p>
+                    </div>
+
                 </div>
             </section>
 
-            <!-- Detail Materi & Pengajar -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="course-category-badge"
-                            class="text-xs font-bold text-primary bg-emerald-50 px-3 py-1 rounded-lg uppercase">Kategori</span>
-                        <span id="course-bundle-badge"
-                            class="hidden text-xs font-bold text-amber-800 bg-amber-100 border border-amber-200 px-3 py-1 rounded-lg uppercase">
-                            <i class="fas fa-boxes-stacked mr-1"></i> Paket Bundling
-                        </span>
+            <div id="lemur-hd-setup-modal" role="dialog" aria-modal="true" aria-labelledby="lemur-hd-setup-title"
+                class="fixed inset-0 z-[999998] hidden items-center justify-center bg-black/70 p-3 sm:p-4">
+                <div class="modal-fade max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+                    <div class="mb-4 flex items-start gap-3">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div>
+                            <h2 id="lemur-hd-setup-title" class="text-lg font-bold text-primary">Tinggal 1 Langkah Lagi untuk Video HD</h2>
+                            <p class="mt-2 text-sm leading-relaxed text-gray-600">
+                                Ketuk tombol di bawah, lalu pilih <strong>“Tambahkan ke Chrome”</strong>. Setelah selesai, kembali ke tab ini dan tekan <strong>“Sudah Terpasang”</strong>.
+                            </p>
+                        </div>
                     </div>
-                    <h1 id="course-title" class="text-2xl font-bold text-gray-900 mt-2">Memuat Judul Materi...</h1>
-                </div>
-
-                <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <div
-                        class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xl shrink-0">
-                        <i class="fas fa-chalkboard-teacher"></i>
+                    <div class="flex flex-col gap-2">
+                        <a href="https://chromewebstore.google.com/detail/youtube-auto-hd-+-fps/fcphghnknhkimeagdglkljinmpbagone"
+                            target="_blank" rel="noopener noreferrer"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-primary/90">
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            Pasang Ekstensi Auto HD Sekarang
+                        </a>
+                        <button id="lemur-hd-setup-done" type="button"
+                            class="rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-800">
+                            Sudah Terpasang — Muat Ulang Video
+                        </button>
+                        <button id="lemur-hd-setup-later" type="button"
+                            class="rounded-xl px-4 py-2 text-sm font-semibold text-gray-500 transition hover:bg-gray-100">
+                            Nanti Saja
+                        </button>
                     </div>
-                    <div>
-                        <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Pengajar Utama
-                            (Asatidzah)</span>
-                        <h4 id="course-instructor" class="font-bold text-gray-800 text-base">-</h4>
-                    </div>
-                </div>
-
-                <!-- Daftar Materi di Dalam Paket (Muncul otomatis jika materi adalah Paket Bundling) -->
-                <div id="bundle-included-container"
-                    class="hidden p-4 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2.5">
-                    <div class="text-xs font-bold text-amber-900 uppercase flex items-center gap-1.5">
-                        <i class="fas fa-layer-group text-accent"></i> Daftar Materi yang Termasuk dalam Paket Ini:
-                    </div>
-                    <div id="bundle-included-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                </div>
-
-                <div>
-                    <h3 class="font-bold text-sm text-gray-700 uppercase mb-1">Deskripsi &amp; Fasilitas</h3>
-                    <p id="course-facility" class="text-sm text-gray-600 leading-relaxed">-</p>
                 </div>
             </div>
 
@@ -619,14 +901,17 @@
                     </div>
                     <span id="quiz-count-badge"
                         class="text-[10px] bg-gray-100 text-gray-500 px-3 py-1 rounded-full font-bold uppercase tracking-wider shrink-0">
-                        Memuat...
+                        <span class="access-skeleton-bar inline-block h-2.5 w-10 rounded align-middle"
+                            aria-label="Memuat jumlah soal"></span>
                     </span>
                 </div>
 
+                <div id="practice-drive-sync-status" class="hidden"></div>
                 <div id="practice-content">
-                    <div class="text-center py-6 text-gray-400">
-                        <i class="fas fa-circle-notch fa-spin text-2xl mb-2 opacity-50"></i>
-                        <p class="text-xs">Memuat soal latihan...</p>
+                    <div class="space-y-3 py-4" role="status" aria-label="Memuat soal latihan">
+                        <div class="access-skeleton-bar h-4 w-3/4 rounded"></div>
+                        <div class="access-skeleton-bar h-10 w-full rounded-xl"></div>
+                        <div class="access-skeleton-bar h-10 w-full rounded-xl"></div>
                     </div>
                 </div>
             </div>
@@ -649,9 +934,9 @@
                         <span id="course-access-label">Buka Akses Penuh</span>
                         <span id="paywall-price"> (Rp 0)</span>
                     </button>
-                    <button onclick="openOtpModal()"
+                    <button onclick="openGoogleLoginModal()"
                         class="w-full sm:w-auto bg-white text-primary border border-primary/30 font-bold px-6 py-3 rounded-xl text-sm hover:bg-gray-50 transition">
-                        Sudah Punya Akun? Masuk OTP
+                        Masuk dengan Google
                     </button>
                 </div>
             </div>
@@ -668,6 +953,17 @@
                     <span id="total-modules-badge"
                         class="text-[10px] bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold shrink-0">0
                         Sesi</span>
+                </div>
+            </div>
+
+            <div class="rounded-xl border border-[#E6EBE8] bg-[#F8FAF8] p-3.5">
+                <div class="mb-2 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-[#34443D]">Progres Belajar Materi</span>
+                    <span id="module-completion-percent" class="text-[11px] font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
+                </div>
+                <p id="module-completion-count" class="mb-2 text-[10px] text-[#556560]">0 dari 0 sesi selesai</p>
+                <div class="h-2 overflow-hidden rounded-full bg-[#E3E9E5]">
+                    <div id="module-completion-progress-bar" class="h-full rounded-full bg-[#1E4D3E]" style="width:0%"></div>
                 </div>
             </div>
 
@@ -690,7 +986,11 @@
 
             <div id="module-list-content">
                 <div id="modules-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
-                    <p class="text-xs text-gray-400 text-center py-4">Memuat sesi...</p>
+                    <div class="space-y-2.5 py-2" role="status" aria-label="Memuat sesi">
+                        <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+                        <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+                        <div class="access-skeleton-bar h-12 w-full rounded-xl"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -704,9 +1004,8 @@
             class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
-                    <h3 class="font-bold text-primary text-lg">Daftar Akun &amp; Buka Akses</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Akun ini digunakan untuk mengakses materi di semua
-                        perangkat Anda.</p>
+                    <h3 class="font-bold text-primary text-lg">Lengkapi WhatsApp &amp; Buka Akses</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Nama dan email akun Google digunakan untuk akses materi di semua perangkat.</p>
                 </div>
                 <button onclick="closeCheckoutModal()"
                     class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
@@ -715,26 +1014,17 @@
             </div>
 
             <form id="checkout-form" onsubmit="handleCheckoutFormSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Alamat
-                        Email Aktif</label>
-                    <input type="email" id="reg-email" required placeholder="contoh@email.com"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
-                    <span class="text-[10px] text-gray-400 mt-1 block">Kode OTP akan dikirimkan ke email ini saat Anda
-                        login di perangkat lain.</span>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Nama
-                        Lengkap</label>
-                    <input type="text" id="reg-name" required placeholder="Masukkan nama lengkap Anda"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
+                <div class="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                    <p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-gray-500">Akun Google</p>
+                    <p id="checkout-google-name" class="text-sm font-bold text-gray-800"></p>
+                    <p id="checkout-google-email" class="text-xs text-gray-600"></p>
+                    <p class="mt-1 text-[10px] text-gray-500">Nama dan email mengikuti akun Google Anda.</p>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Nomor
                         WhatsApp</label>
-                    <input type="tel" id="reg-whatsapp" required placeholder="cth: 081234567890"
+                    <input type="tel" id="reg-whatsapp" inputmode="tel" autocomplete="tel" required placeholder="cth: 081234567890"
                         class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
                 </div>
 
@@ -749,73 +1039,26 @@
                 </button>
             </form>
 
-            <div class="border-t pt-3 text-center">
-                <p class="text-xs text-gray-500">Sudah pernah mendaftar dan membayar sebelumnya?</p>
-                <button type="button" onclick="switchCheckoutToOtp()"
-                    class="text-xs font-bold text-primary underline mt-1 hover:opacity-80">
-                    Masuk Menggunakan Email &amp; Kode OTP
-                </button>
-            </div>
         </div>
     </div>
 
-    <!-- ================= MODAL 2: OTP ================= -->
-    <div id="otp-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+    <div id="google-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
         style="z-index: 99996;">
-        <div
-            class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <div class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-5 shadow-2xl relative">
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
-                    <h3 class="font-bold text-primary text-lg">Masuk ke Akun Belajar</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Gunakan email yang Anda pakai saat pendaftaran materi.</p>
+                    <h3 class="font-bold text-primary text-lg">Masuk dengan Google</h3>
+                    <p id="google-login-message" class="text-xs text-gray-500 mt-0.5">Nama dan email otomatis mengikuti akun Google Anda.</p>
                 </div>
-                <button onclick="closeOtpModal()"
-                    class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
+                <button onclick="closeGoogleLoginModal()"
+                    class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-
-            <div id="otp-step-email" class="space-y-4">
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Email
-                        Terdaftar</label>
-                    <input type="email" id="otp-email-input" placeholder="Masukkan email pendaftaran Anda"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
-                </div>
-                <button type="button" id="btn-request-otp" onclick="requestOtpCode()"
-                    class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed">
-                    Minta Kode OTP
-                </button>
-            </div>
-
-            <div id="otp-step-verify" class="space-y-4 hidden">
-                <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-800">
-                    Kode OTP 6 digit telah dikirimkan ke <strong id="otp-target-email-label">-</strong>. Kode berlaku selama 60 detik.
-                </div>
-                <div>
-                    <label
-                        class="block text-[10px] font-bold text-gray-700 uppercase mb-1 text-center tracking-wider">Masukkan
-                        6 Digit Kode OTP</label>
-                    <input type="text" id="otp-code-input" maxlength="6" placeholder="••••••" inputmode="numeric"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-center tracking-[0.5em] font-bold text-lg focus:outline-none focus:border-primary">
-                </div>
-                <button type="button" id="btn-verify-otp" onclick="verifyOtpCode()"
-                    class="w-full bg-accent text-white font-bold py-3 rounded-xl text-sm hover:bg-opacity-90 transition shadow-md disabled:opacity-60 disabled:cursor-not-allowed">
-                    Verifikasi &amp; Buka Akses Materi
-                </button>
-                <button type="button" onclick="resetOtpModalSteps()"
-                    class="w-full text-xs text-gray-500 underline hover:text-gray-700 text-center block">
-                    Ganti Email atau Kirim Ulang OTP
-                </button>
-            </div>
-
-            <div class="border-t pt-3 text-center">
-                <p class="text-xs text-gray-500">Belum punya akun atau belum membeli materi ini?</p>
-                <button type="button" onclick="switchOtpToCheckout()"
-                    class="text-xs font-bold text-accent underline mt-1 hover:opacity-80">
-                    Daftar &amp; Buka Akses Penuh Sekarang
-                </button>
-            </div>
+            <button type="button" onclick="loginWithGoogle()"
+                class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-primarydark transition shadow-md flex items-center justify-center gap-3">
+                <i class="fab fa-google text-lg"></i> <span id="google-login-action-label">Masuk dengan Google</span>
+            </button>
         </div>
     </div>
 
@@ -873,9 +1116,17 @@
                     <div id="pq-progress" class="bg-primary h-full transition-all duration-300" style="width:0%"></div>
                 </div>
                 <div
-                    class="flex justify-between items-center text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-wider mt-2">
+                    class="flex flex-wrap justify-between items-center gap-2 text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-wider mt-2">
                     <span id="pq-counter">Soal 1 dari 1</span>
-                    <span id="pq-score" class="text-accent">Skor: 0</span>
+                    <div class="flex items-center gap-2">
+                        <span id="pq-score" class="text-accent">Skor: 0</span>
+                        <button type="button"
+                            onclick="requestPracticeReset(activePracticeCourseId, activePracticeCourseTitle, 'modal')"
+                            class="rounded-lg bg-red-50 px-2 py-1 text-[10px] font-bold normal-case text-red-700 hover:bg-red-100 transition"
+                            aria-label="Reset latihan soal">
+                            <i class="fas fa-rotate-left mr-1"></i>Reset
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -924,7 +1175,7 @@
                         class="flex-1 bg-gray-100 text-gray-700 font-bold py-3.5 rounded-xl hover:bg-gray-200 transition text-sm">
                         Tutup
                     </button>
-                    <button onclick="restartPracticeQuiz()"
+                    <button onclick="requestPracticeReset(activePracticeCourseId, activePracticeCourseTitle, 'modal')"
                         class="flex-1 bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-opacity-90 transition text-sm shadow-md">
                         Ulangi Latihan
                     </button>
@@ -933,7 +1184,8 @@
 
             <div id="pq-session-modal"
                 class="fixed inset-0 z-[1000000] hidden items-center justify-center bg-black/60 p-4">
-                <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 text-center shadow-2xl sm:p-6">
+                <div
+                    class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 text-center shadow-2xl sm:p-6">
                     <div
                         class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 text-2xl">
                         <i class="fas fa-check"></i>
@@ -956,15 +1208,54 @@
         </div>
     </div>
 
+    <div id="practice-reset-modal" class="fixed inset-0 z-[1000002] hidden items-center justify-center bg-black/60 p-4">
+        <div class="modal-fade w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+            <div class="mb-4 flex items-start gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                    <i class="fas fa-rotate-left"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="text-lg font-bold text-primary">Reset Latihan Soal?</h2>
+                    <p class="mt-1 text-sm text-gray-600">Materi: <span id="practice-reset-course-title"
+                            class="font-bold text-gray-800"></span></p>
+                </div>
+            </div>
+            <p class="mb-4 text-sm leading-relaxed text-gray-600">
+                Progres sesi, skor sementara, dan daftar soal salah untuk materi ini akan dihapus.
+            </p>
+            <label id="practice-reset-history-option"
+                class="mb-5 hidden items-start gap-2.5 rounded-xl border border-amber-100 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                <input id="practice-reset-include-history" type="checkbox"
+                    class="mt-0.5 rounded border-amber-300 text-primary focus:ring-primary">
+                <span>Hapus juga riwayat nilai materi ini dari Evaluasi Pemahaman di Dashboard</span>
+            </label>
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <button type="button" onclick="closePracticeResetModal()"
+                    class="rounded-xl bg-gray-100 px-4 py-3 text-sm font-bold text-gray-700 transition hover:bg-gray-200">Batal</button>
+                <button type="button" onclick="confirmPracticeReset()"
+                    class="rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-700">Ya,
+                    Reset Latihan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="google-auth.js"></script>
+    <script src="quiz-drive-sync.js"></script>
     <script>
         /* ================================================================
            KONFIGURASI
         ================================================================ */
         const SUPABASE_URL = 'https://idwrkzekykarxnuoaysu.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_N96gYsm_jeSntalN3qMVCA_TpXloD4u';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        });
 
         const BACKEND_BASE_URL = 'https://markaznuqtoh.vercel.app';
         const SOAL_PER_SESI = 20;
@@ -973,23 +1264,31 @@
            STATE
         ================================================================ */
         let currentUser = null;
-        try {
-            currentUser = JSON.parse(localStorage.getItem('nuqthah_current_user')) || null;
-        } catch (e) {
-            currentUser = null;
-        }
+        let googleLoginForCheckout = false;
+        let pageReady = false;
 
         let player = null;
         let activePlayerVideoId = '';
         let playerRestoreSettings = null;
+        let playerResizeObserver = null;
         let isYtApiReady = false;
+        let isPlayerReady = false;
+        let playerReadyTimeout = null;
+        let preferredPlaybackRate = 1;
+        let availablePlaybackRates = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+        let pendingRateRestore = false;
+        let applyingPreferredRate = false;
+        let currentPlaybackQuality = 'auto';
+        const PLAYER_VIRTUAL_WIDTH = 1280;
         let pendingVideoInit = null;
         let playerHomeTop = null;
         let playerPlaceholder = null;
+        let clickAreaTimer = null;
         let pendingPaymentInfo = null;
         let pendingPaymentStatusInterval = null;
         let currentModules = [];
         let currentModuleSections = [];
+        let completedModuleIds = new Set();
         let activeModuleIndex = 0;
         let isUserHasAccess = false;
         let userAccessibleCourseIds = [];
@@ -1022,6 +1321,7 @@
         let pqReviewIndex = 0;
         let pqPendingSessionResult = null;
         let pqSelected = null;
+        let pendingPracticeReset = null;
 
         let playerSyncInterval = null;
         let controlsHideTimeout = null;
@@ -1038,17 +1338,27 @@
         const playerLoader = document.getElementById('player-loader');
         const playerError = document.getElementById('player-error');
         const playerErrorMsg = document.getElementById('player-error-msg');
+        const playerCenterControls = document.getElementById('player-center-controls');
+        const iconCenterPlay = document.getElementById('icon-center-play');
         const btnPlayPause = document.getElementById('btn-play-pause');
         const iconPlayPause = document.getElementById('icon-play-pause');
         const btnSkipBack = document.getElementById('btn-skip-back');
         const btnSkipForward = document.getElementById('btn-skip-forward');
+        const btnCenterBack = document.getElementById('btn-center-back');
+        const btnCenterForward = document.getElementById('btn-center-forward');
         const btnMute = document.getElementById('btn-mute');
         const iconVolume = document.getElementById('icon-volume');
         const volumeSlider = document.getElementById('volume-slider');
         const progressSlider = document.getElementById('progress-slider');
+        const playerBufferProgress = document.getElementById('player-buffer-progress');
+        const playerPlayedProgress = document.getElementById('player-played-progress');
         const timeCurrentEl = document.getElementById('time-current');
         const timeDurationEl = document.getElementById('time-duration');
         const speedSelect = document.getElementById('speed-select');
+        const btnSettings = document.getElementById('btn-settings');
+        const playerSettingsMenu = document.getElementById('player-settings-menu');
+        const playerQualityLabel = document.getElementById('player-quality-label');
+        const iosVolumeNote = document.getElementById('ios-volume-note');
         const btnFullscreen = document.getElementById('btn-fullscreen');
         const iconFullscreen = document.getElementById('icon-fullscreen');
         const btnRotate = document.getElementById('btn-rotate');
@@ -1056,7 +1366,6 @@
         const videoQualityHelpGuide = document.getElementById('video-quality-help-guide');
         const videoQualityHelpToggleLabel = document.getElementById('video-quality-help-toggle-label');
         const openNuqthahInLemurButton = document.getElementById('open-nuqthah-in-lemur');
-        const lemurOpenHelp = document.getElementById('lemur-open-help');
 
         /* ================================================================
            HELPER PARSE BUNDLING PAKET
@@ -1237,11 +1546,20 @@
             }
         }
 
-        function logoutUser() {
-            localStorage.removeItem('nuqthah_current_user');
-            localStorage.removeItem(`nuqthah_access_${courseId}`);
-            localStorage.removeItem(`nuqthah_access_${courseId}_email`);
-            window.location.reload();
+        async function logoutUser() {
+            try {
+                await NuqthahGoogleAuth.signOut(supabaseClient);
+                currentUser = null;
+                isUserHasAccess = false;
+                updateNavUserBadge();
+                window.location.reload();
+            } catch (error) {
+                console.error('Gagal keluar dari akun Google:', error);
+                currentUser = null;
+                isUserHasAccess = false;
+                updateNavUserBadge();
+                showToast('Tidak dapat keluar dari akun. Silakan coba lagi.', 'error', 'Gagal Keluar');
+            }
         }
 
         /* ================================================================
@@ -1319,12 +1637,29 @@
         window.onYouTubeIframeAPIReady = function () {
             isYtApiReady = true;
             if (pendingVideoInit) {
+                if (playerReadyTimeout) {
+                    clearTimeout(playerReadyTimeout);
+                    playerReadyTimeout = null;
+                }
                 createOrLoadYtPlayer(pendingVideoInit.videoId, pendingVideoInit.resumeTime);
                 pendingVideoInit = null;
             }
         };
 
+        (function loadYouTubeAPI() {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        })();
+
         document.addEventListener('DOMContentLoaded', async () => {
+            initializeVideoQualityGuide();
+            if ('ResizeObserver' in window) {
+                playerResizeObserver = new ResizeObserver(syncYoutubeViewportScale);
+                playerResizeObserver.observe(playerContainer);
+            }
+            syncYoutubeViewportScale();
             updateModuleSidebarPosition();
             const learningTopNav = document.querySelector('.learning-top-nav');
             const updateLearningNavHeight = () => {
@@ -1359,12 +1694,51 @@
                 setTimeout(() => window.location.href = 'index.html', 1600);
                 return;
             }
+            NuqthahQuizDriveSync.onStatusChange(renderPracticeDriveStatus);
+            NuqthahGoogleAuth.watch(supabaseClient, async (user, error) => {
+                currentUser = user;
+                updateNavUserBadge();
+                if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
+                if (user) {
+                    await NuqthahQuizDriveSync.syncFromDrive(user.email);
+                    renderPracticeDriveStatus();
+                    if (pageReady) renderPracticeSection();
+                } else {
+                    renderPracticeDriveStatus();
+                }
+                if (!pageReady) return;
+                isUserHasAccess = await verifyUserCourseAccess();
+                if (isUserHasAccess) {
+                    document.getElementById('paywall-container').classList.add('hidden');
+                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-700 mr-1"></i> Akses Penuh';
+                } else {
+                    document.getElementById('paywall-container').classList.remove('hidden');
+                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-lock text-amber-700 mr-1"></i> Free Trial';
+                }
+                await resumeGoogleCheckout();
+                renderModulesList();
+                updateModuleWatchProgress();
+            });
+            try {
+                currentUser = await NuqthahGoogleAuth.getCurrentUser(supabaseClient);
+            } catch (error) {
+                console.error('Gagal memuat sesi Google:', error);
+                showToast(error.message || 'Sesi akun belum dapat dimuat. Coba muat ulang halaman.', 'error', 'Sesi Akun');
+            }
+            if (currentUser?.email) {
+                await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
+            }
             updateNavUserBadge();
             setupCustomPlayerEvents();
             await initializePageData();
+            pageReady = true;
+            if (currentUser?.email) {
+                renderPracticeSection();
+            }
+            await resumeGoogleCheckout();
         });
 
-        async function initializePageData() {
+        async function initializePageData(preferredActiveModuleId = null) {
             try {
                 // Ambil seluruh courses untuk memetakan relasi Paket Bundling & Satuan
                 const { data: allCourses, error: cErr } = await supabaseClient
@@ -1452,14 +1826,30 @@
                 else await restorePendingPayment();
 
                 if (isUserHasAccess) {
-                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-300 mr-1"></i> Akses Penuh Terbuka';
+                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-700 mr-1"></i> Akses Penuh';
                     document.getElementById('paywall-container').classList.add('hidden');
                 } else {
-                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-lock text-amber-300 mr-1"></i> Mode Free Trial';
+                    document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-lock text-amber-700 mr-1"></i> Free Trial';
                     document.getElementById('paywall-container').classList.remove('hidden');
                 }
 
                 let pdfInfos = getCoursePdfInfos(bInfo);
+                if (isBundleCourse) {
+                    const seenFileIds = new Set(pdfInfos.map(pdfInfo => pdfInfo.fileId));
+                    bundledCourseIds.forEach(bundledCourseId => {
+                        const bundledCourse = bundledCoursesMap[bundledCourseId];
+                        if (!bundledCourse) return;
+
+                        getCoursePdfInfos(parseBundleInfo(bundledCourse)).forEach(pdfInfo => {
+                            if (seenFileIds.has(pdfInfo.fileId)) return;
+                            seenFileIds.add(pdfInfo.fileId);
+                            pdfInfos.push({
+                                ...pdfInfo,
+                                name: `${bundledCourse.title || 'Materi'} — ${pdfInfo.name || 'Modul PDF'}`
+                            });
+                        });
+                    });
+                }
                 if (!pdfInfos.length) {
                     for (const parentBundleId of parentBundleIdsContainingCurrentCourse) {
                         if (!userAccessibleCourseIds.includes(parentBundleId)) continue;
@@ -1470,45 +1860,63 @@
                 }
                 const pdfSection = document.getElementById('course-pdf-section');
                 const pdfList = document.getElementById('course-pdf-list');
-                if (pdfInfos.length && isUserHasAccess) {
-                    currentCoursePdfInfos = pdfInfos;
+                const pdfViewer = document.getElementById('course-pdf-viewer');
+                if (pdfInfos.length) {
                     activeCoursePdfIndex = null;
-                    pdfList.innerHTML = pdfInfos.map((pdfInfo, index) => {
-                        const downloadParams = new URLSearchParams({
-                            fileId: pdfInfo.fileId,
-                            fileName: pdfInfo.name || 'Modul.pdf'
-                        });
-                        const downloadUrl = `${BACKEND_BASE_URL}/api/download-google-drive?${downloadParams.toString()}`;
-                        const accessibleName = escapeHtml(pdfInfo.name || `Modul PDF ${index + 1}`);
-                        return `
-                            <div class="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-gray-100 p-3">
-                                <div class="flex min-w-0 items-center gap-2">
-                                    <i class="fas fa-file-pdf text-red-600 shrink-0"></i>
-                                    <span class="min-w-0 truncate text-sm font-semibold text-gray-800" title="${accessibleName}">${accessibleName}</span>
-                                </div>
-                                <div class="flex shrink-0 items-center gap-1.5">
-                                    <button type="button" data-course-pdf-toggle="${index}" data-pdf-name="${accessibleName}"
-                                        onclick="toggleCoursePdfViewer(${index})" aria-expanded="false"
-                                        aria-label="Buka / baca ${accessibleName}" title="Buka / Baca PDF"
-                                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white">
-                                        <i class="fas fa-book-open"></i><span class="hidden sm:inline">Buka / Baca PDF</span>
-                                    </button>
-                                    <a href="${downloadUrl}" aria-label="Download ${accessibleName}" title="Download PDF"
-                                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white">
-                                        <i class="fas fa-download"></i><span class="hidden sm:inline">Download PDF</span>
-                                    </a>
-                                </div>
-                            </div>`;
-                    }).join('');
-                    const pdfViewer = document.getElementById('course-pdf-viewer');
                     pdfViewer.removeAttribute('src');
                     pdfViewer.classList.add('hidden');
+                    if (isUserHasAccess) {
+                        currentCoursePdfInfos = pdfInfos;
+                        pdfList.innerHTML = pdfInfos.map((pdfInfo, index) => {
+                            const downloadParams = new URLSearchParams({
+                                fileId: pdfInfo.fileId,
+                                fileName: pdfInfo.name || 'Modul.pdf'
+                            });
+                            const downloadUrl = `${BACKEND_BASE_URL}/api/download-google-drive?${downloadParams.toString()}`;
+                            const accessibleName = escapeHtml(pdfInfo.name || `Modul PDF ${index + 1}`);
+                            return `
+                                <div class="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-gray-100 p-3">
+                                    <div class="flex min-w-0 items-center gap-2">
+                                        <i class="fas fa-file-pdf text-red-600 shrink-0"></i>
+                                        <span class="min-w-0 truncate text-sm font-semibold text-gray-800" title="${accessibleName}">${accessibleName}</span>
+                                    </div>
+                                    <div class="flex shrink-0 items-center gap-1.5">
+                                        <button type="button" data-course-pdf-toggle="${index}" data-pdf-name="${accessibleName}"
+                                            onclick="toggleCoursePdfViewer(${index})" aria-expanded="false"
+                                            aria-label="Buka / baca ${accessibleName}" title="Buka / Baca PDF"
+                                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white">
+                                            <i class="fas fa-book-open"></i><span class="hidden sm:inline">Buka / Baca PDF</span>
+                                        </button>
+                                        <a href="${downloadUrl}" aria-label="Download ${accessibleName}" title="Download PDF"
+                                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white">
+                                            <i class="fas fa-download"></i><span class="hidden sm:inline">Download PDF</span>
+                                        </a>
+                                    </div>
+                                </div>`;
+                        }).join('');
+                    } else {
+                        currentCoursePdfInfos = [];
+                        pdfList.innerHTML = `
+                            <div class="rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-5 text-center" role="status">
+                                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <p class="mb-1 text-sm font-bold text-amber-800">Modul PDF Terkunci</p>
+                                <p class="mx-auto mb-4 max-w-sm text-xs leading-relaxed text-amber-700">
+                                    Buka akses penuh untuk membaca dan mengunduh ${pdfInfos.length} modul PDF ${isBundleCourse ? 'dalam paket ini' : 'materi ini'}.
+                                </p>
+                                <button type="button" onclick="handleCourseAccessClick()"
+                                    class="inline-flex items-center gap-1.5 rounded-xl bg-accent px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-opacity-90">
+                                    <i class="fas fa-unlock"></i> Buka Akses Sekarang
+                                </button>
+                            </div>`;
+                    }
                     pdfSection.classList.remove('hidden');
                 } else {
                     currentCoursePdfInfos = [];
                     activeCoursePdfIndex = null;
-                    document.getElementById('course-pdf-viewer').removeAttribute('src');
-                    document.getElementById('course-pdf-viewer').classList.add('hidden');
+                    pdfViewer.removeAttribute('src');
+                    pdfViewer.classList.add('hidden');
                     pdfList.innerHTML = '';
                     pdfSection.classList.add('hidden');
                 }
@@ -1537,6 +1945,7 @@
                 } else {
                     currentModules = [];
                 }
+                loadCompletedModules();
 
                 const { data: moduleSections, error: sectionErr } = await supabaseClient
                     .from('module_sections')
@@ -1555,7 +1964,10 @@
                 renderModulesList();
 
                 if (currentModules.length > 0) {
-                    loadModule(0);
+                    const targetIndex = preferredActiveModuleId
+                        ? currentModules.findIndex(mod => String(mod.id) === String(preferredActiveModuleId))
+                        : 0;
+                    loadModule(targetIndex >= 0 ? targetIndex : 0);
                 } else {
                     renderModulesList();
                     document.getElementById('current-module-title').textContent = 'Belum ada sesi';
@@ -1612,7 +2024,6 @@
             const container = document.getElementById('modules-list');
             const searchQuery = (document.getElementById('module-search-input')?.value || '').toLowerCase().trim();
             container.innerHTML = '';
-
             if (currentModules.length === 0 && currentModuleSections.length === 0) {
                 container.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">Belum ada modul video.</p>';
                 return;
@@ -1652,17 +2063,17 @@
                         const { mod, globalIdx } = entry;
                         const isLocked = !isUserHasAccess && !mod.is_free_trial;
                         const isActive = globalIdx === activeModuleIndex;
+                        const isCompleted = isModuleCompleted(mod, globalIdx);
                         return `
-                            <div onclick="handleModuleItemClick(${globalIdx}, ${isLocked})"
-                                class="p-3 border-t border-gray-100 flex items-center justify-between transition cursor-pointer ${isActive ? 'bg-primary/10 border-l-4 border-l-primary' : 'hover:bg-gray-50'}">
-                                <div class="flex items-center gap-2.5 min-w-0 pr-2">
-                                    <div class="w-7 h-7 rounded-lg ${isActive ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600'} flex items-center justify-center font-bold text-[11px] shrink-0">${rowIndex + 1}</div>
+                            <div data-module-id="${mod.id}" class="module-session-item flex cursor-pointer items-center justify-between border-t border-gray-100 p-3 transition ${isActive ? 'border-l-4 border-l-[#C9A227] bg-emerald-50' : 'hover:bg-gray-50'}">
+                                <div onclick="handleModuleItemClick(${globalIdx}, ${isLocked})" class="flex items-center gap-2.5 min-w-0 pr-2 flex-1">
+                                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${isCompleted ? 'bg-emerald-100 text-emerald-700' : isActive ? 'bg-primary text-white' : 'bg-gray-100 text-gray-600'} text-[11px] font-bold">${isCompleted ? '<i class="fas fa-check"></i>' : rowIndex + 1}</div>
                                     <div class="min-w-0">
                                         <h4 class="text-xs font-bold ${isActive ? 'text-primary' : 'text-gray-800'} line-clamp-1">${escapeHtml(mod.title)}</h4>
                                         <span class="text-[10px] ${mod.is_free_trial ? 'text-emerald-600 font-semibold' : 'text-gray-400'}">${mod.is_free_trial ? 'Free Trial' : 'Berbayar'}</span>
                                     </div>
                                 </div>
-                                <div class="shrink-0">${isLocked ? '<i class="fas fa-lock text-gray-400 text-xs"></i>' : `<i class="fas ${isActive ? 'fa-volume-up' : 'fa-play'} text-primary text-xs"></i>`}</div>
+                                <div class="shrink-0">${isLocked ? '<i class="fas fa-lock text-gray-400 text-xs"></i>' : isCompleted ? '<i class="fas fa-circle-check text-emerald-600 text-xs"></i>' : `<i class="fas ${isActive ? 'fa-volume-up' : 'fa-play'} text-primary text-xs"></i>`}</div>
                             </div>`;
                     }).join('');
 
@@ -1682,7 +2093,7 @@
                                     <i id="icon-${sectionId}" class="fas fa-chevron-down text-[10px] text-gray-400 transition-transform duration-200 ${sectionIsActive || searchQuery ? 'rotate-180' : ''}"></i>
                                 </div>
                             </button>
-                            <div id="${sectionId}" class="${sectionIsActive || searchQuery ? '' : 'hidden'}">${rows || '<p class="px-3 py-2 text-[10px] text-gray-400">Belum ada video pada bagian ini.</p>'}</div>
+                            <div id="${sectionId}" class="module-session-list ${sectionIsActive || searchQuery ? '' : 'hidden'}">${rows || '<p class="px-3 py-2 text-[10px] text-gray-400">Belum ada video pada bagian ini.</p>'}</div>
                         </section>`;
                 }).join('');
             };
@@ -1756,7 +2167,7 @@
             if (container.children.length === 0) {
                 container.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">${searchQuery ? 'Tidak ada sesi video yang cocok dengan pencarian.' : 'Belum ada sesi pembelajaran.'}</p>`;
             }
-
+            updateModuleCompletionProgress();
         }
 
         function handleModuleItemClick(index, isLocked) {
@@ -1771,14 +2182,116 @@
             return `nuqthah_resume_${courseId}_${modId}`;
         }
 
+        function getModuleCompletionId(mod, index) {
+            return String(mod?.id ?? `${mod?.course_id || courseId}:${index}`);
+        }
+
+        function loadCompletedModules() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(`nuqthah_completed_modules_${courseId}`) || '[]');
+                completedModuleIds = new Set(Array.isArray(stored) ? stored.map(String) : []);
+            } catch (error) {
+                console.warn('Daftar sesi selesai tersimpan tidak valid:', error);
+                completedModuleIds = new Set();
+            }
+            updateModuleCompletionProgress();
+        }
+
+        function isModuleCompleted(mod, index) {
+            return completedModuleIds.has(getModuleCompletionId(mod, index));
+        }
+
+        function updateModuleCompletionProgress() {
+            const total = currentModules.length;
+            const completed = currentModules.reduce((count, mod, index) => count + (isModuleCompleted(mod, index) ? 1 : 0), 0);
+            const percent = total ? Math.round((completed / total) * 100) : 0;
+            document.getElementById('module-completion-count').textContent = `${completed} dari ${total} sesi selesai`;
+            document.getElementById('module-completion-percent').textContent = `${percent}%`;
+            document.getElementById('module-completion-progress-bar').style.width = `${percent}%`;
+        }
+
+        function updateCurrentModuleNavigation() {
+            const previousButton = document.getElementById('btn-previous-module');
+            const nextButton = document.getElementById('btn-next-module');
+            previousButton.disabled = activeModuleIndex <= 0;
+            nextButton.disabled = activeModuleIndex >= currentModules.length - 1;
+        }
+
+        function updateModuleWatchProgress(currentTime = 0, duration = 0) {
+            const mod = currentModules[activeModuleIndex];
+            const complete = mod && isModuleCompleted(mod, activeModuleIndex);
+            const percent = complete ? 100 : (duration > 0 ? Math.max(0, Math.min(100, (currentTime / duration) * 100)) : 0);
+            document.getElementById('module-watch-progress-label').textContent = `${Math.round(percent)}%`;
+            document.getElementById('module-watch-progress-bar').style.width = `${percent}%`;
+            const button = document.getElementById('btn-complete-session');
+            const label = document.getElementById('complete-session-label');
+            const icon = document.getElementById('icon-complete-session');
+            const isLocked = Boolean(mod && !isUserHasAccess && !mod.is_free_trial);
+            button.disabled = !mod || isLocked;
+            button.setAttribute('aria-pressed', String(Boolean(complete)));
+            button.classList.toggle('bg-[#1E4D3E]', Boolean(complete));
+            button.classList.toggle('text-white', Boolean(complete));
+            button.classList.toggle('bg-white', !complete);
+            label.textContent = complete ? 'Sesi Selesai' : 'Tandai Sesi Selesai';
+            icon.className = complete ? 'fas fa-circle-check' : 'far fa-circle-check';
+        }
+
+        function setModuleCompleted(mod, index, completed) {
+            if (!mod) return;
+            const moduleId = getModuleCompletionId(mod, index);
+            const wasCompleted = completedModuleIds.has(moduleId);
+            if (wasCompleted === completed) return;
+            if (completed) completedModuleIds.add(moduleId);
+            else completedModuleIds.delete(moduleId);
+            try {
+                localStorage.setItem(`nuqthah_completed_modules_${courseId}`, JSON.stringify([...completedModuleIds]));
+            } catch (error) {
+                console.error('Gagal menyimpan progres sesi:', error);
+                showToast('Progres sesi belum dapat disimpan di perangkat ini.', 'warning', 'Progres Belum Tersimpan');
+            }
+            updateModuleCompletionProgress();
+            renderModulesList();
+            if (index === activeModuleIndex) updateModuleWatchProgress();
+        }
+
+        function toggleCurrentModuleCompletion() {
+            const mod = currentModules[activeModuleIndex];
+            if (!mod || (!isUserHasAccess && !mod.is_free_trial)) return;
+            setModuleCompleted(mod, activeModuleIndex, !isModuleCompleted(mod, activeModuleIndex));
+        }
+
+        function navigateModule(direction) {
+            const targetIndex = activeModuleIndex + direction;
+            if (targetIndex < 0 || targetIndex >= currentModules.length) return;
+            const targetModule = currentModules[targetIndex];
+            const isLocked = !isUserHasAccess && !targetModule.is_free_trial;
+            handleModuleItemClick(targetIndex, isLocked);
+        }
+
+        function renderCurrentModuleDetails(mod, index) {
+            document.getElementById('current-module-title').textContent = mod.title || 'Sesi Pembelajaran';
+            document.getElementById('current-module-badge').textContent = `SESI KE-${index + 1} DARI ${currentModules.length}`;
+            const description = document.getElementById('current-module-description');
+            const descriptionText = String(mod.description || '').trim();
+            description.textContent = descriptionText;
+            description.classList.toggle('hidden', !descriptionText);
+            updateCurrentModuleNavigation();
+            updateModuleWatchProgress();
+        }
+
         function loadModule(index) {
+            if (!Number.isInteger(index) || index < 0 || index >= currentModules.length) return;
             activeModuleIndex = index;
             quizTriggeredForCurrentModule = false;
             const mod = currentModules[index];
             renderModulesList();
 
-            document.getElementById('current-module-title').textContent = mod.title;
-            document.getElementById('current-module-badge').textContent = `Sesi #${index + 1}`;
+            renderCurrentModuleDetails(mod, index);
+            progressSlider.value = '0';
+            playerPlayedProgress.style.width = '0%';
+            playerBufferProgress.style.width = '0%';
+            timeCurrentEl.textContent = '00:00';
+            timeDurationEl.textContent = '00:00';
 
             // Tampilkan badge nama mata pelajaran jika sedang berada di Paket Bundling
             const subjBadge = document.getElementById('current-module-subject-badge');
@@ -1791,6 +2304,9 @@
 
             if (!isUserHasAccess && !mod.is_free_trial) {
                 document.getElementById('paywall-container').classList.remove('hidden');
+                showLoader(false);
+                playerContainer.classList.remove('is-mini-player');
+                removePlayerPlaceholder();
                 if (player && typeof player.stopVideo === 'function') player.stopVideo();
                 return;
             } else {
@@ -1803,16 +2319,22 @@
 
             const ytId = extractYouTubeId(mod.youtube_url);
             const savedTime = parseFloat(localStorage.getItem(getResumeKey(mod.id || index))) || 0;
+            updateModuleWatchProgress(savedTime, 0);
 
             if (isYtApiReady || (window.YT && window.YT.Player)) {
                 isYtApiReady = true;
                 createOrLoadYtPlayer(ytId, savedTime);
             } else {
                 pendingVideoInit = { videoId: ytId, resumeTime: savedTime };
+                schedulePlayerReadyTimeout();
             }
         }
 
         function retryLoadVideo() {
+            if (!isYtApiReady || (player && !isPlayerReady)) {
+                window.location.reload();
+                return;
+            }
             if (currentModules[activeModuleIndex]) {
                 loadModule(activeModuleIndex);
             }
@@ -1825,7 +2347,7 @@
             return (match && match[2].length === 11) ? match[2] : url.trim();
         }
 
-        function createOrLoadYtPlayer(videoId, resumeTime = 0) {
+        function createOrLoadYtPlayer(videoId, resumeTime = 0, { forceRecreate = false, autoplay = null } = {}) {
             if (!videoId) {
                 showVideoError('ID atau URL video tidak valid.');
                 return;
@@ -1833,28 +2355,36 @@
 
             syncYoutubeViewportScale();
 
-            if (player && activePlayerVideoId === videoId && typeof player.loadVideoById === 'function') {
-                const videoOptions = {
-                    videoId: videoId,
-                    startSeconds: resumeTime > 2 ? resumeTime : 0,
-                    suggestedQuality: 'hd1080'
-                };
-                player.loadVideoById(videoOptions);
+            if (player && !isPlayerReady) {
+                pendingVideoInit = { videoId, resumeTime };
+                return;
+            }
+
+            const isLemurBrowser = /Lemur/i.test(navigator.userAgent || '');
+            if (player && !forceRecreate && !isLemurBrowser && typeof player.loadVideoById === 'function') {
+                activePlayerVideoId = videoId;
+                pendingRateRestore = true;
+                showLoader(true);
+                player.loadVideoById({
+                    videoId,
+                    startSeconds: Math.floor(resumeTime > 2 ? resumeTime : 0)
+                });
                 disablePlayerCaptions();
                 return;
             }
 
-            const shouldAutoplay = Boolean(player);
+            const shouldAutoplay = autoplay ?? Boolean(player);
             if (player) {
+                if (playerReadyTimeout) clearTimeout(playerReadyTimeout);
                 playerRestoreSettings = {
                     volume: player.getVolume ? player.getVolume() : 100,
                     isMuted: player.isMuted ? player.isMuted() : false,
-                    playbackRate: player.getPlaybackRate ? player.getPlaybackRate() : 1
+                    shouldAutoplay: true
                 };
                 const iframeLayer = document.querySelector('#nuqthah-player-container .video-iframe-layer');
-                // Reload only the YouTube iframe so extensions can reapply their video rules.
                 player.destroy();
                 player = null;
+                isPlayerReady = false;
                 if (iframeLayer) {
                     iframeLayer.replaceChildren();
                     const playerElement = document.createElement('div');
@@ -1864,51 +2394,153 @@
             }
 
             activePlayerVideoId = videoId;
+            pendingRateRestore = true;
+            const playerVars = {
+                autoplay: shouldAutoplay ? 1 : 0,
+                controls: 0,
+                disablekb: 1,
+                enablejsapi: 1,
+                fs: 0,
+                rel: 0,
+                iv_load_policy: 3,
+                cc_load_policy: 0,
+                playsinline: 1,
+                start: Math.floor(resumeTime > 2 ? resumeTime : 0)
+            };
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                playerVars.origin = window.location.origin;
+            }
             player = new YT.Player('youtube-player', {
                 height: '100%',
                 width: '100%',
                 videoId: videoId,
-                playerVars: {
-                    'autoplay': shouldAutoplay ? 1 : 0,
-                    'controls': 0,
-                    'disablekb': 1,
-                    'fs': 0,
-                    'rel': 0,
-                    'modestbranding': 1,
-                    'iv_load_policy': 3,
-                    'cc_load_policy': 0,
-                    'playsinline': 1,
-                    'vq': 'hd1080',
-                    'start': Math.floor(resumeTime > 2 ? resumeTime : 0)
-                },
+                playerVars,
                 events: {
                     'onReady': onPlayerReady,
                     'onStateChange': onPlayerStateChange,
+                    'onPlaybackRateChange': onPlaybackRateChange,
+                    'onPlaybackQualityChange': onPlaybackQualityChange,
+                    'onAutoplayBlocked': onAutoplayBlocked,
                     'onError': onPlayerError
                 }
             });
+            syncYoutubeViewportScale();
+            schedulePlayerReadyTimeout();
+        }
+
+        function schedulePlayerReadyTimeout() {
+            if (playerReadyTimeout) clearTimeout(playerReadyTimeout);
+            playerReadyTimeout = setTimeout(() => {
+                playerReadyTimeout = null;
+                if (isPlayerReady) return;
+                showLoader(false);
+                showVideoError('Pemutar YouTube belum merespons. Periksa koneksi internet, lalu coba muat ulang.');
+            }, 20000);
+        }
+
+        function syncAvailablePlaybackRates() {
+            if (player && typeof player.getAvailablePlaybackRates === 'function') {
+                const rates = player.getAvailablePlaybackRates();
+                if (Array.isArray(rates) && rates.length) {
+                    const validRates = rates.map(Number).filter(Number.isFinite);
+                    const standardRates = validRates.filter(rate => rate >= 0.5 && rate <= 2);
+                    availablePlaybackRates = standardRates.length ? standardRates : validRates;
+                }
+            }
+            speedSelect.replaceChildren();
+            availablePlaybackRates.forEach(rate => {
+                const option = document.createElement('option');
+                option.value = String(rate);
+                option.textContent = `${rate}×`;
+                speedSelect.appendChild(option);
+            });
+            const currentRate = player && typeof player.getPlaybackRate === 'function'
+                ? Number(player.getPlaybackRate())
+                : preferredPlaybackRate;
+            speedSelect.value = String(availablePlaybackRates.includes(preferredPlaybackRate)
+                ? preferredPlaybackRate
+                : currentRate);
+        }
+
+        function applyPreferredPlaybackRate() {
+            if (!player || typeof player.getAvailablePlaybackRates !== 'function' ||
+                typeof player.setPlaybackRate !== 'function') return;
+            const rates = player.getAvailablePlaybackRates();
+            if (!Array.isArray(rates) || !rates.map(Number).includes(Number(preferredPlaybackRate))) return;
+            if (pendingRateRestore && applyingPreferredRate) return;
+            const currentRate = Number(player.getPlaybackRate ? player.getPlaybackRate() : 1);
+            if (currentRate === Number(preferredPlaybackRate)) {
+                pendingRateRestore = false;
+                speedSelect.value = String(preferredPlaybackRate);
+                return;
+            }
+            pendingRateRestore = true;
+            applyingPreferredRate = true;
+            speedSelect.value = String(preferredPlaybackRate);
+            player.setPlaybackRate(Number(preferredPlaybackRate));
+            applyingPreferredRate = false;
+        }
+
+        function updatePlaybackQualityLabel(quality) {
+            const qualityLabels = {
+                small: '144p',
+                medium: '360p',
+                large: '480p',
+                hd720: '720p HD',
+                hd1080: '1080p HD',
+                hd1440: '1440p HD',
+                hd2160: '2160p 4K',
+                highres: 'Resolusi tertinggi'
+            };
+            currentPlaybackQuality = quality || 'auto';
+            const label = qualityLabels[currentPlaybackQuality];
+            playerQualityLabel.textContent = label ? `Auto · ${label}` : 'Otomatis · Menunggu video';
+        }
+
+        function configurePlayerIframe(iframe) {
+            if (!iframe) return;
+            if (!iframe.hasAttribute('referrerpolicy')) {
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            }
+            const allow = iframe.getAttribute('allow') || '';
+            if (!/\bfullscreen\b/.test(allow)) {
+                iframe.setAttribute('allow', allow ? `${allow}; fullscreen` : 'fullscreen');
+            }
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.tabIndex = -1;
         }
 
         function onPlayerReady(event) {
+            isPlayerReady = true;
+            if (playerReadyTimeout) {
+                clearTimeout(playerReadyTimeout);
+                playerReadyTimeout = null;
+            }
+            playerError.classList.add('hidden');
+            playerError.classList.remove('flex');
             syncYoutubeViewportScale();
-            enforceHighestVideoQuality(event.target);
-            const playerIframe = event.target.getIframe();
-            if (playerIframe) playerIframe.setAttribute('tabindex', '-1');
+            configurePlayerIframe(event.target.getIframe());
             disablePlayerCaptions();
-            showLoader(false);
+            syncAvailablePlaybackRates();
+            updatePlaybackQualityLabel(player.getPlaybackQuality ? player.getPlaybackQuality() : 'auto');
             updateDurationDisplay();
             const currentVol = playerRestoreSettings?.volume ?? (player.getVolume ? player.getVolume() : 100);
             if (playerRestoreSettings) {
                 if (player.setVolume) player.setVolume(currentVol);
                 if (playerRestoreSettings.isMuted && player.mute) player.mute();
                 else if (player.unMute) player.unMute();
-                if (player.setPlaybackRate) player.setPlaybackRate(playerRestoreSettings.playbackRate);
-                speedSelect.value = String(playerRestoreSettings.playbackRate);
                 playerRestoreSettings = null;
-                updateVolumeIcon(currentVol, player.isMuted ? player.isMuted() : false);
             }
+            updateVolumeIcon(currentVol, player.isMuted ? player.isMuted() : false);
             volumeSlider.value = currentVol;
             updateRangeBackground(volumeSlider, currentVol);
+            showLoader(false);
+            applyPreferredPlaybackRate();
+            if (pendingVideoInit) {
+                const nextVideo = pendingVideoInit;
+                pendingVideoInit = null;
+                createOrLoadYtPlayer(nextVideo.videoId, nextVideo.resumeTime);
+            }
         }
 
         function disablePlayerCaptions() {
@@ -1920,69 +2552,115 @@
         function onPlayerStateChange(event) {
             const state = event.data;
             syncYoutubeViewportScale();
-            if (
-                state === YT.PlayerState.BUFFERING ||
-                state === YT.PlayerState.CUED ||
-                state === YT.PlayerState.PLAYING
-            ) {
-                enforceHighestVideoQuality(event.target);
-            }
 
-            if (state === YT.PlayerState.PLAYING) {
-                disablePlayerCaptions();
-                playerContainer.classList.add('is-sticky-playing');
-                updatePlayerScrollMode();
-                showLoader(false);
-                centerPlayBtn.classList.add('hidden');
-                iconPlayPause.className = 'fas fa-pause text-xs sm:text-sm';
-                updateDurationDisplay();
-                startPlayerSync();
-                scheduleHideControls();
-            } else if (state === YT.PlayerState.PAUSED) {
-                playerContainer.classList.remove('is-sticky-playing', 'is-mini-player');
-                removePlayerPlaceholder();
-                showLoader(false);
-                centerPlayBtn.classList.remove('hidden');
-                iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
-                stopPlayerSync();
-                showControls();
-            } else if (state === YT.PlayerState.BUFFERING) {
-                playerContainer.classList.remove('is-sticky-playing', 'is-mini-player');
-                removePlayerPlaceholder();
-                showLoader(true);
-                centerPlayBtn.classList.add('hidden');
-            } else if (state === YT.PlayerState.ENDED) {
-                playerContainer.classList.remove('is-sticky-playing', 'is-mini-player');
-                removePlayerPlaceholder();
-                showLoader(false);
-                centerPlayBtn.classList.remove('hidden');
-                iconPlayPause.className = 'fas fa-redo text-xs sm:text-sm';
-                stopPlayerSync();
-                showControls();
-                const currentMod = currentModules[activeModuleIndex];
-                if (currentMod) {
-                    localStorage.removeItem(getResumeKey(currentMod.id || activeModuleIndex));
+            switch (state) {
+                case YT.PlayerState.UNSTARTED:
+                    showLoader(false);
+                    iconCenterPlay.className = 'fas fa-play ml-0.5 text-xl sm:text-2xl';
+                    iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
+                    break;
+                case YT.PlayerState.PLAYING:
+                    disablePlayerCaptions();
+                    updatePlayerScrollMode();
+                    showLoader(false);
+                    iconCenterPlay.className = 'fas fa-pause text-xl sm:text-2xl';
+                    iconPlayPause.className = 'fas fa-pause text-xs sm:text-sm';
+                    updateDurationDisplay();
+                    syncAvailablePlaybackRates();
+                    applyPreferredPlaybackRate();
+                    startPlayerSync();
+                    scheduleHideControls();
+                    break;
+                case YT.PlayerState.PAUSED:
+                    playerContainer.classList.remove('is-mini-player');
+                    removePlayerPlaceholder();
+                    showLoader(false);
+                    iconCenterPlay.className = 'fas fa-play ml-0.5 text-xl sm:text-2xl';
+                    iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
+                    stopPlayerSync();
+                    showControls();
+                    break;
+                case YT.PlayerState.BUFFERING:
+                    playerContainer.classList.remove('is-mini-player');
+                    removePlayerPlaceholder();
+                    showLoader(true);
+                    break;
+                case YT.PlayerState.ENDED: {
+                    playerContainer.classList.remove('is-mini-player');
+                    removePlayerPlaceholder();
+                    showLoader(false);
+                    iconCenterPlay.className = 'fas fa-rotate-right text-xl sm:text-2xl';
+                    iconPlayPause.className = 'fas fa-redo text-xs sm:text-sm';
+                    stopPlayerSync();
+                    showControls();
+                    const currentMod = currentModules[activeModuleIndex];
+                    if (currentMod) {
+                        localStorage.removeItem(getResumeKey(currentMod.id || activeModuleIndex));
+                        setModuleCompleted(currentMod, activeModuleIndex, true);
+                        updateModuleWatchProgress(player.getDuration ? player.getDuration() : 0, player.getDuration ? player.getDuration() : 0);
+                    }
+                    break;
                 }
-            } else if (state === YT.PlayerState.CUED) {
-                playerContainer.classList.remove('is-sticky-playing', 'is-mini-player');
-                removePlayerPlaceholder();
-                showLoader(false);
-                centerPlayBtn.classList.remove('hidden');
-                iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
-                updateDurationDisplay();
+                case YT.PlayerState.CUED:
+                    playerContainer.classList.remove('is-mini-player');
+                    removePlayerPlaceholder();
+                    showLoader(false);
+                    iconCenterPlay.className = 'fas fa-play ml-0.5 text-xl sm:text-2xl';
+                    iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
+                    updateDurationDisplay();
+                    syncAvailablePlaybackRates();
+                    applyPreferredPlaybackRate();
+                    showControls();
+                    break;
+                default:
+                    break;
             }
         }
 
+        function onPlaybackRateChange(event) {
+            const rate = Number(event.data);
+            if (!Number.isFinite(rate)) return;
+            if (pendingRateRestore && rate !== Number(preferredPlaybackRate)) return;
+            preferredPlaybackRate = rate;
+            pendingRateRestore = false;
+            if (![...speedSelect.options].some(option => Number(option.value) === rate)) {
+                const option = document.createElement('option');
+                option.value = String(rate);
+                option.textContent = `${rate}×`;
+                speedSelect.appendChild(option);
+            }
+            speedSelect.value = String(rate);
+        }
+
+        function onPlaybackQualityChange(event) {
+            updatePlaybackQualityLabel(event.data);
+        }
+
+        function onAutoplayBlocked() {
+            showLoader(false);
+            playerContainer.classList.remove('is-mini-player');
+            removePlayerPlaceholder();
+            iconCenterPlay.className = 'fas fa-play ml-0.5 text-xl sm:text-2xl';
+            iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
+            showControls();
+            showToast('Ketuk tombol Putar untuk memulai video.', 'info');
+        }
+
         function onPlayerError(event) {
+            if (playerReadyTimeout) {
+                clearTimeout(playerReadyTimeout);
+                playerReadyTimeout = null;
+            }
             showLoader(false);
             stopPlayerSync();
-            playerContainer.classList.remove('is-sticky-playing', 'is-mini-player');
+            playerContainer.classList.remove('is-mini-player');
             removePlayerPlaceholder();
             let message = 'Video tidak dapat dimuat saat ini.';
             if (event.data === 2) message = 'Parameter ID video tidak valid.';
             else if (event.data === 5) message = 'Pemutar HTML5 mengalami kendala teknis.';
             else if (event.data === 100) message = 'Video tidak ditemukan atau telah diatur menjadi privat.';
             else if (event.data === 101 || event.data === 150) message = 'Pemilik video tidak mengizinkan pemutaran tersemat (embed).';
+            else if (event.data === 153) message = 'YouTube tidak menerima informasi asal halaman (Referer). Muat ulang halaman, lalu coba lagi.';
             showVideoError(message);
         }
 
@@ -1990,59 +2668,59 @@
             if (isLoading) {
                 playerLoader.classList.remove('hidden');
                 playerLoader.classList.add('flex');
+                playerCenterControls.classList.add('hidden');
             } else {
                 playerLoader.classList.add('hidden');
                 playerLoader.classList.remove('flex');
+                playerCenterControls.classList.remove('hidden');
             }
         }
 
+        // YouTube memilih kualitas ABR berdasarkan ukuran iframe (CSS px). Di HP portrait iframe hanya
+        // ~210px sehingga terjebak di 360p. Iframe dirender pada ukuran virtual 1280px lalu
+        // diperkecil dengan transform agar YouTube memilih 720p+ tanpa mengubah tampilan.
         function syncYoutubeViewportScale() {
-            const playerHeight = playerContainer.getBoundingClientRect().height;
-            const scale = playerHeight > 0 && playerHeight < 1080
-                ? Math.min(5, Math.max(1, +(1080 / playerHeight).toFixed(3)))
-                : 1;
-            playerContainer.style.setProperty('--yt-viewport-scale', String(scale));
-        }
+            const containerWidth = playerContainer.clientWidth;
+            const containerHeight = playerContainer.clientHeight;
+            const iframeLayer = playerContainer.querySelector('.video-iframe-layer');
+            if (!containerWidth || !containerHeight || !iframeLayer) return;
 
-        function enforceHighestVideoQuality(targetPlayer = player) {
-            if (!targetPlayer) return;
-
-            const qualityPriority = ['hd2160', 'hd1440', 'hd1080', 'hd720', 'large'];
-            let availableQualities = [];
-            try {
-                if (typeof targetPlayer.getAvailableQualityLevels === 'function') {
-                    availableQualities = targetPlayer.getAvailableQualityLevels() || [];
-                }
-            } catch (error) {
-                console.warn('Kualitas video YouTube tidak dapat diperiksa:', error);
+            if (containerWidth >= PLAYER_VIRTUAL_WIDTH) {
+                iframeLayer.style.width = '100%';
+                iframeLayer.style.height = '100%';
+                iframeLayer.style.transform = 'none';
+            } else {
+                const scale = containerWidth / PLAYER_VIRTUAL_WIDTH;
+                iframeLayer.style.width = `${PLAYER_VIRTUAL_WIDTH}px`;
+                iframeLayer.style.height = `${Math.round(containerHeight / scale)}px`;
+                iframeLayer.style.transform = `scale(${scale})`;
             }
-
-            const bestQuality = qualityPriority.find(quality => availableQualities.includes(quality)) || 'hd1080';
-            if (typeof targetPlayer.setPlaybackQualityRange === 'function') {
-                try {
-                    targetPlayer.setPlaybackQualityRange(bestQuality, bestQuality);
-                } catch (error) {
-                    console.warn('Rentang kualitas video tidak dapat diterapkan:', error);
-                }
-            }
-            if (typeof targetPlayer.setPlaybackQuality === 'function') {
-                try {
-                    targetPlayer.setPlaybackQuality(bestQuality);
-                } catch (error) {
-                    console.warn('Kualitas video tidak dapat diterapkan:', error);
-                }
-            }
+            const iframe = iframeLayer.querySelector('iframe');
+            if (iframe) configurePlayerIframe(iframe);
         }
 
         function updatePlayerScrollMode() {
-            const desktopLandscape = window.matchMedia('(min-width: 1024px) and (orientation: landscape)').matches;
-            const isPlaying = player && window.YT && player.getPlayerState() === YT.PlayerState.PLAYING;
+            if (!playerContainer.classList.contains('is-mini-player')) removePlayerPlaceholder();
+            const isFullscreen = document.fullscreenElement === playerContainer ||
+                document.webkitFullscreenElement === playerContainer ||
+                playerContainer.classList.contains('is-pseudo-fullscreen') ||
+                playerContainer.classList.contains('is-forced-landscape');
+            if (isFullscreen) {
+                syncYoutubeViewportScale();
+                return;
+            }
 
-            if (!desktopLandscape || !isPlaying) {
+            const desktopLandscape = window.matchMedia('(min-width: 1024px) and (orientation: landscape)').matches;
+            const isPlaying = Boolean(
+                player &&
+                window.YT &&
+                typeof player.getPlayerState === 'function' &&
+                player.getPlayerState() === YT.PlayerState.PLAYING
+            );
+
+            if (!desktopLandscape) {
                 playerContainer.classList.remove('is-mini-player');
                 removePlayerPlaceholder();
-                if (isPlaying) playerContainer.classList.add('is-sticky-playing');
-                else playerContainer.classList.remove('is-sticky-playing');
                 syncYoutubeViewportScale();
                 return;
             }
@@ -2053,26 +2731,28 @@
 
             const shouldMinimize = window.scrollY > playerHomeTop + 40;
             if (shouldMinimize && !playerContainer.classList.contains('is-mini-player')) {
-                const bounds = playerContainer.getBoundingClientRect();
-                playerPlaceholder = document.createElement('div');
-                playerPlaceholder.className = 'nuqthah-player-placeholder';
-                playerPlaceholder.style.height = `${bounds.height}px`;
-                playerContainer.before(playerPlaceholder);
-                playerContainer.classList.remove('is-sticky-playing');
+                showPlayerPlaceholder();
                 playerContainer.classList.add('is-mini-player');
             } else if (!shouldMinimize && playerContainer.classList.contains('is-mini-player')) {
                 playerContainer.classList.remove('is-mini-player');
-                playerContainer.classList.add('is-sticky-playing');
-                removePlayerPlaceholder();
             }
+            // Placeholder hanya boleh ada selama mini-player aktif (cegah ruang putih di atas video)
+            if (!playerContainer.classList.contains('is-mini-player')) removePlayerPlaceholder();
             syncYoutubeViewportScale();
         }
 
+        function showPlayerPlaceholder() {
+            if (playerPlaceholder) return;
+            playerPlaceholder = document.createElement('div');
+            playerPlaceholder.className = 'nuqthah-player-placeholder';
+            playerPlaceholder.style.height = `${playerContainer.getBoundingClientRect().height}px`;
+            playerContainer.parentElement.insertBefore(playerPlaceholder, playerContainer);
+        }
+
         function removePlayerPlaceholder() {
-            if (playerPlaceholder) {
-                playerPlaceholder.remove();
-                playerPlaceholder = null;
-            }
+            if (!playerPlaceholder) return;
+            playerPlaceholder.remove();
+            playerPlaceholder = null;
         }
 
         function showVideoError(msg) {
@@ -2088,6 +2768,8 @@
 
                 const currentTime = player.getCurrentTime() || 0;
                 const duration = player.getDuration() || 0;
+                const loadedFraction = player.getVideoLoadedFraction ? player.getVideoLoadedFraction() : 0;
+                playerBufferProgress.style.width = `${Math.max(0, Math.min(1, loadedFraction)) * 100}%`;
 
                 if (!isDraggingTimeline && duration > 0) {
                     const percent = (currentTime / duration) * 100;
@@ -2095,6 +2777,13 @@
                     updateRangeBackground(progressSlider, percent);
                     timeCurrentEl.textContent = formatTime(currentTime);
                     timeDurationEl.textContent = formatTime(duration);
+                }
+                updateModuleWatchProgress(currentTime, duration);
+                if (duration > 0 && currentTime / duration >= 0.9) {
+                    const currentMod = currentModules[activeModuleIndex];
+                    if (currentMod && !isModuleCompleted(currentMod, activeModuleIndex)) {
+                        setModuleCompleted(currentMod, activeModuleIndex, true);
+                    }
                 }
 
                 const currentMod = currentModules[activeModuleIndex];
@@ -2141,7 +2830,11 @@
 
         function updateRangeBackground(sliderEl, percent) {
             const clamped = Math.max(0, Math.min(100, percent));
-            sliderEl.style.background = `linear-gradient(to right, #234B36 ${clamped}%, rgba(255,255,255,0.25) ${clamped}%)`;
+            if (sliderEl === progressSlider) {
+                playerPlayedProgress.style.width = `${clamped}%`;
+                return;
+            }
+            sliderEl.style.background = `linear-gradient(to right, #1E4D3E ${clamped}%, rgba(255,255,255,0.25) ${clamped}%)`;
         }
 
         function togglePlayPause() {
@@ -2195,37 +2888,112 @@
         }
 
         function toggleVideoQualityHelp() {
+            if (!videoQualityHelpButton || !videoQualityHelpGuide || !videoQualityHelpToggleLabel) return;
             const isExpanded = videoQualityHelpButton.getAttribute('aria-expanded') === 'true';
             videoQualityHelpButton.setAttribute('aria-expanded', String(!isExpanded));
             videoQualityHelpGuide.classList.toggle('hidden', isExpanded);
             videoQualityHelpToggleLabel.textContent = isExpanded ? 'Tampilkan' : 'Sembunyikan';
         }
 
-        function openNuqthahWithLemur(event) {
-            const websiteUrl = 'https://markaz.nuqthahlearning.my.id';
-            const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.lemurbrowser.exts';
-            const appStoreUrl = 'https://apps.apple.com/id/app/id1662756821';
+        function detectVideoGuideDevice() {
             const userAgent = navigator.userAgent || '';
-            const isIOS = /iPad|iPhone|iPod/.test(userAgent) ||
+            const isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            const isAndroid = /Android/i.test(userAgent);
+            if (isIOS) return 'ios';
 
-            if (isAndroid) {
-                event.preventDefault();
-                const url = new URL(websiteUrl);
-                const fallbackUrl = encodeURIComponent(playStoreUrl);
-                window.location.href = `intent://${url.host}${url.pathname}${url.search}${url.hash}#Intent;scheme=https;package=com.lemurbrowser.exts;S.browser_fallback_url=${fallbackUrl};end`;
-            } else if (isIOS) {
-                event.preventDefault();
-                openNuqthahInLemurButton.href = appStoreUrl;
-                openNuqthahInLemurButton.textContent = 'Buka Lemur di App Store';
-                lemurOpenHelp.textContent = 'Setelah Lemur terpasang, buka Nuqthah melalui browser tersebut.';
-                window.location.href = appStoreUrl;
-            } else {
-                openNuqthahInLemurButton.href = websiteUrl;
-                openNuqthahInLemurButton.target = '_blank';
-                openNuqthahInLemurButton.rel = 'noopener noreferrer';
+            const isLemurBrowser = /Lemur/i.test(userAgent);
+            const isAndroid = /Android/i.test(userAgent) || isLemurBrowser;
+            const setupHD = new URLSearchParams(window.location.search).get('setup_hd') === '1';
+            if (isAndroid && (isLemurBrowser || setupHD)) return 'android-lemur';
+            if (isAndroid) return 'android';
+            return 'desktop';
+        }
+
+        function initializeVideoQualityGuide() {
+            if (videoQualityHelpButton && videoQualityHelpGuide && videoQualityHelpToggleLabel) {
+                videoQualityHelpButton.setAttribute('aria-expanded', 'false');
+                videoQualityHelpGuide.classList.add('hidden');
+                videoQualityHelpToggleLabel.textContent = 'Tampilkan';
             }
+
+            const guideByDevice = {
+                desktop: 'video-guide-desktop',
+                android: 'video-guide-android',
+                'android-lemur': 'video-guide-lemur',
+                ios: 'video-guide-ios'
+            };
+            const activeGuideId = guideByDevice[detectVideoGuideDevice()];
+            Object.values(guideByDevice).forEach(id => {
+                const guide = document.getElementById(id);
+                if (guide) guide.classList.toggle('hidden', id !== activeGuideId);
+            });
+
+            const doneButton = document.getElementById('lemur-hd-setup-done');
+            const laterButton = document.getElementById('lemur-hd-setup-later');
+            const refreshButton = document.getElementById('lemur-refresh-video');
+            const reopenButton = document.getElementById('reopen-lemur-hd-setup');
+            if (doneButton) doneButton.addEventListener('click', finishLemurHdSetup);
+            if (laterButton) laterButton.addEventListener('click', dismissLemurHdSetup);
+            if (refreshButton) refreshButton.addEventListener('click', finishLemurHdSetup);
+            if (reopenButton) reopenButton.addEventListener('click', showLemurHdSetupModal);
+
+            const isSetupHD = new URLSearchParams(window.location.search).get('setup_hd') === '1';
+            const isLemurBrowser = /Lemur/i.test(navigator.userAgent || '');
+            const isDismissed = sessionStorage.getItem('nuqthah_auto_hd_setup_dismissed') === '1';
+            if (
+                (isSetupHD || isLemurBrowser) &&
+                localStorage.getItem('nuqthah_auto_hd_setup_done') !== '1' &&
+                !isDismissed
+            ) {
+                showLemurHdSetupModal();
+            }
+        }
+
+        function showLemurHdSetupModal() {
+            const modal = document.getElementById('lemur-hd-setup-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLemurHdSetupModal() {
+            const modal = document.getElementById('lemur-hd-setup-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearSetupHDParameter() {
+            const targetUrl = new URL(window.location.href);
+            if (!targetUrl.searchParams.has('setup_hd')) return;
+            targetUrl.searchParams.delete('setup_hd');
+            window.history.replaceState(window.history.state, '', targetUrl.toString());
+        }
+
+        function finishLemurHdSetup() {
+            localStorage.setItem('nuqthah_auto_hd_setup_done', '1');
+            sessionStorage.removeItem('nuqthah_auto_hd_setup_dismissed');
+            clearSetupHDParameter();
+            window.location.reload();
+        }
+
+        function dismissLemurHdSetup() {
+            sessionStorage.setItem('nuqthah_auto_hd_setup_dismissed', '1');
+            clearSetupHDParameter();
+            closeLemurHdSetupModal();
+        }
+
+        function openNuqthahWithLemur(event) {
+            if (!event || detectVideoGuideDevice() !== 'android') return;
+            const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.lemurbrowser.exts';
+            const targetUrl = window.location.protocol === 'https:'
+                ? new URL(window.location.href)
+                : new URL(`https://markaz.nuqthahlearning.my.id/halaman_belajar.html${window.location.search}`);
+            targetUrl.searchParams.set('setup_hd', '1');
+            const fallbackUrl = encodeURIComponent(playStoreUrl);
+            event.preventDefault();
+            window.location.href =
+                `intent://${targetUrl.host}${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}#Intent;scheme=https;package=com.lemurbrowser.exts;S.browser_fallback_url=${fallbackUrl};end`;
         }
 
         /* ================================================================
@@ -2265,6 +3033,7 @@
                     playerContainer.classList.remove('is-pseudo-fullscreen', 'is-forced-landscape');
                     document.body.style.overflow = '';
                     iconFullscreen.className = 'fas fa-expand text-xs sm:text-sm';
+                    removePlayerPlaceholder();
                 }
                 if (screen.orientation && screen.orientation.unlock) {
                     try { screen.orientation.unlock(); } catch (e) { }
@@ -2281,6 +3050,7 @@
                 playerContainer.classList.remove('is-forced-landscape', 'is-pseudo-fullscreen');
                 document.body.style.overflow = '';
                 iconFullscreen.className = 'fas fa-expand text-xs sm:text-sm';
+                removePlayerPlaceholder();
                 syncYoutubeViewportScale();
                 return;
             }
@@ -2331,18 +3101,56 @@
         }
 
         function setupCustomPlayerEvents() {
-            videoQualityHelpButton.addEventListener('click', toggleVideoQualityHelp);
-            openNuqthahInLemurButton.addEventListener('click', openNuqthahWithLemur);
+            // Cegah menu klik-kanan/tahan-lama pada video (salin/bagikan tautan YouTube)
+            playerContainer.addEventListener('contextmenu', event => event.preventDefault());
+            if (videoQualityHelpButton) videoQualityHelpButton.addEventListener('click', toggleVideoQualityHelp);
+            if (openNuqthahInLemurButton) openNuqthahInLemurButton.addEventListener('click', openNuqthahWithLemur);
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            volumeSlider.style.display = isIOS ? 'none' : '';
+            iosVolumeNote.classList.toggle('hidden', !isIOS);
 
             videoClickArea.addEventListener('click', (e) => {
                 if (e.target.closest('#player-error')) return;
-                if (e.target.closest('#center-play-btn')) togglePlayPause();
-                showControls();
+                if (e.target.closest('button')) return;
+                if (clickAreaTimer) clearTimeout(clickAreaTimer);
+                clickAreaTimer = setTimeout(() => {
+                    clickAreaTimer = null;
+                    if (player && typeof player.getPlayerState === 'function' &&
+                        player.getPlayerState() === YT.PlayerState.PLAYING) {
+                        if (playerContainer.classList.contains('controls-hidden')) showControls();
+                        else {
+                            playerContainer.classList.add('controls-hidden');
+                            if (controlsHideTimeout) clearTimeout(controlsHideTimeout);
+                        }
+                    } else {
+                        showControls();
+                        togglePlayPause();
+                    }
+                }, 220);
             });
 
             videoClickArea.addEventListener('dblclick', (e) => {
                 if (e.target.closest('#player-error')) return;
+                if (clickAreaTimer) clearTimeout(clickAreaTimer);
+                clickAreaTimer = null;
                 toggleFullscreen();
+            });
+
+            centerPlayBtn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                togglePlayPause();
+                showControls();
+            });
+            btnCenterBack.addEventListener('click', (event) => {
+                event.stopPropagation();
+                skipTime(-10);
+                showControls();
+            });
+            btnCenterForward.addEventListener('click', (event) => {
+                event.stopPropagation();
+                skipTime(10);
+                showControls();
             });
 
             btnPlayPause.addEventListener('click', togglePlayPause);
@@ -2358,6 +3166,7 @@
                 if (player && typeof player.getDuration === 'function') {
                     const dur = player.getDuration() || 0;
                     timeCurrentEl.textContent = formatTime((pct / 100) * dur);
+                    updateModuleWatchProgress((pct / 100) * dur, dur);
                 }
             });
 
@@ -2366,9 +3175,14 @@
                     const dur = player.getDuration() || 0;
                     const pct = parseFloat(e.target.value);
                     player.seekTo((pct / 100) * dur, true);
+                    timeCurrentEl.textContent = formatTime((pct / 100) * dur);
+                    updateModuleWatchProgress((pct / 100) * dur, dur);
                 }
                 isDraggingTimeline = false;
                 scheduleHideControls();
+            });
+            ['pointerup', 'touchend'].forEach(eventName => {
+                progressSlider.addEventListener(eventName, () => { isDraggingTimeline = false; });
             });
 
             volumeSlider.addEventListener('input', (e) => {
@@ -2383,8 +3197,33 @@
 
             speedSelect.addEventListener('change', (e) => {
                 const rate = parseFloat(e.target.value);
-                if (player && typeof player.setPlaybackRate === 'function') {
+                preferredPlaybackRate = rate;
+                pendingRateRestore = false;
+                const rates = player && typeof player.getAvailablePlaybackRates === 'function'
+                    ? player.getAvailablePlaybackRates().map(Number)
+                    : availablePlaybackRates;
+                if (player && typeof player.setPlaybackRate === 'function' && rates.includes(rate)) {
+                    applyingPreferredRate = true;
                     player.setPlaybackRate(rate);
+                    applyingPreferredRate = false;
+                }
+            });
+
+            function setSettingsMenuOpen(open) {
+                playerSettingsMenu.classList.toggle('hidden', !open);
+                playerContainer.classList.toggle('settings-open', open);
+                btnSettings.setAttribute('aria-expanded', String(open));
+            }
+
+            btnSettings.addEventListener('click', (event) => {
+                event.stopPropagation();
+                setSettingsMenuOpen(playerSettingsMenu.classList.contains('hidden'));
+                showControls();
+            });
+            playerSettingsMenu.addEventListener('click', event => event.stopPropagation());
+            document.addEventListener('click', event => {
+                if (!playerSettingsMenu.contains(event.target) && !btnSettings.contains(event.target)) {
+                    setSettingsMenuOpen(false);
                 }
             });
 
@@ -2399,6 +3238,7 @@
                         try { screen.orientation.unlock(); } catch (e) { }
                     }
                 }
+                syncYoutubeViewportScale();
             });
 
             document.addEventListener('webkitfullscreenchange', () => {
@@ -2410,10 +3250,12 @@
                         try { screen.orientation.unlock(); } catch (e) { }
                     }
                 }
+                syncYoutubeViewportScale();
             });
 
             playerContainer.addEventListener('mousemove', showControls);
             playerContainer.addEventListener('touchstart', showControls, { passive: true });
+            playerContainer.addEventListener('contextmenu', event => event.preventDefault());
             playerContainer.addEventListener('mouseleave', () => {
                 if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() === YT.PlayerState.PLAYING) {
                     playerContainer.classList.add('controls-hidden');
@@ -2426,14 +3268,20 @@
 
                 const quizModal = document.getElementById('quiz-modal');
                 const checkoutModal = document.getElementById('checkout-modal');
-                const otpModal = document.getElementById('otp-modal');
+                const googleLoginModal = document.getElementById('google-login-modal');
                 const pqModal = document.getElementById('practice-quiz-modal');
                 const anyModalOpen =
                     (quizModal && !quizModal.classList.contains('hidden')) ||
                     (checkoutModal && !checkoutModal.classList.contains('hidden')) ||
-                    (otpModal && !otpModal.classList.contains('hidden')) ||
+                    (googleLoginModal && !googleLoginModal.classList.contains('hidden')) ||
                     (pqModal && !pqModal.classList.contains('hidden'));
                 if (anyModalOpen) return;
+                if (e.key === 'Escape' && !playerSettingsMenu.classList.contains('hidden')) {
+                    playerSettingsMenu.classList.add('hidden');
+                    playerContainer.classList.remove('settings-open');
+                    btnSettings.setAttribute('aria-expanded', 'false');
+                    return;
+                }
 
                 if (e.code === 'Space') {
                     e.preventDefault();
@@ -2601,6 +3449,64 @@
             }
         }
 
+        function hasQuizProgress(progressId) {
+            let progress = null;
+            let wrongQuestions = [];
+            try {
+                progress = JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
+            } catch (error) {
+                console.warn('Progres latihan tersimpan tidak valid:', error);
+            }
+            try {
+                const storedWrongQuestions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
+                if (Array.isArray(storedWrongQuestions)) wrongQuestions = storedWrongQuestions;
+            } catch (error) {
+                console.warn('Daftar soal latihan yang salah tidak valid:', error);
+            }
+            return Boolean(Number(progress?.lastIndex) > 0 || progress?.isCompleted === true || wrongQuestions.length > 0);
+        }
+
+        function resetPracticeProgress(progressId, normalizedCourseTitle, includeHistory = false) {
+            if (!progressId) return;
+            localStorage.removeItem(`nuqthah_quiz_progress_${progressId}`);
+            localStorage.removeItem(`nuqthah_quiz_session_start_${progressId}`);
+            localStorage.removeItem(`nuqthah_quiz_wrong_${progressId}`);
+
+            if (includeHistory === true && currentUser?.email) {
+                const email = currentUser.email.trim().toLowerCase();
+                const title = String(normalizedCourseTitle || '').trim().toLowerCase();
+                Object.keys(localStorage).forEach(key => {
+                    const prefix = 'nuqthah_quiz_history_';
+                    if (!key.startsWith(prefix) || key.slice(prefix.length).toLowerCase() !== email) return;
+                    try {
+                        const records = JSON.parse(localStorage.getItem(key) || '[]');
+                        if (!Array.isArray(records)) {
+                            console.warn('Riwayat latihan tersimpan tidak valid:', key);
+                            return;
+                        }
+                        localStorage.setItem(key, JSON.stringify(records.filter(record =>
+                            String(record?.courseTitle || '').trim().toLowerCase() !== title
+                        )));
+                    } catch (error) {
+                        console.warn('Riwayat latihan tersimpan tidak valid:', error);
+                    }
+                });
+            }
+            NuqthahQuizDriveSync.markReset(currentUser?.email, progressId, normalizedCourseTitle, includeHistory);
+        }
+
+        function getPracticeProgressSummary(progressId, totalQuestions) {
+            const progress = getPracticeProgress(progressId);
+            if (progress?.isCompleted) {
+                return `Selesai · Skor ${Number(progress.totalCorrect) || 0}/${totalQuestions}`;
+            }
+            if (Number(progress?.lastIndex) > 0) {
+                return `Progres: ${Math.min(Number(progress.lastIndex), totalQuestions)}/${totalQuestions} soal`;
+            }
+            if (hasQuizProgress(progressId)) return 'Ada soal salah yang tersimpan untuk diulang';
+            return '';
+        }
+
         function getPracticeStartScore(courseId) {
             const storedScore = Number(localStorage.getItem(`nuqthah_quiz_session_start_${courseId}`));
             return Number.isFinite(storedScore) ? storedScore : 0;
@@ -2619,8 +3525,10 @@
                 currentSession: Math.min(pqTotalSessions, Math.floor(pqIndex / SOAL_PER_SESI) + 1),
                 totalCorrect: pqScore,
                 totalAnswered: pqIndex,
-                isCompleted
+                isCompleted,
+                updatedAt: new Date().toISOString()
             }));
+            NuqthahQuizDriveSync.schedulePush(currentUser?.email, activePracticeCourseId);
         }
 
         function savePracticeSessionHistory(session, correct, total) {
@@ -2644,6 +3552,7 @@
                 date: new Date().toISOString()
             });
             localStorage.setItem(key, JSON.stringify(history));
+            NuqthahQuizDriveSync.pushNow(email);
         }
 
         function getPracticeQuestionKey(question) {
@@ -2672,12 +3581,49 @@
             if (!wrongQuestions.some(item => item.key === key)) {
                 wrongQuestions.push({ key, question });
                 savePracticeWrongQuestions(wrongQuestions);
+                NuqthahQuizDriveSync.schedulePush(currentUser?.email, activePracticeCourseId);
             }
         }
 
         function removePracticeWrongQuestion(question) {
             const key = getPracticeQuestionKey(question);
             savePracticeWrongQuestions(getPracticeWrongQuestions().filter(item => item.key !== key));
+            NuqthahQuizDriveSync.schedulePush(currentUser?.email, activePracticeCourseId);
+        }
+
+        function renderPracticeDriveStatus() {
+            const container = document.getElementById('practice-drive-sync-status');
+            if (!container) return;
+            if (!currentUser?.email) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            const status = NuqthahQuizDriveSync.getStatus();
+            if (status === 'synced') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700"><i class="fas fa-cloud-check"></i>Tersinkron ke Google Drive</span>';
+            } else if (status === 'needs_reconnect') {
+                container.innerHTML = '<button type="button" onclick="reconnectPracticeDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Drive</button>';
+            } else if (status === 'syncing') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan...</span>';
+            } else if (status === 'error') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-700"><i class="fas fa-cloud-arrow-up"></i>Progres tersimpan di perangkat ini</span>';
+            } else {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+        }
+
+        async function reconnectPracticeDrive() {
+            if (!currentUser?.email) return;
+            try {
+                await NuqthahGoogleAuth.reconnectDrive(supabaseClient, currentUser.email);
+            } catch (error) {
+                console.error('Gagal menghubungkan Google Drive:', error);
+                showToast(error.message || 'Tidak dapat menghubungkan Google Drive.', 'error', 'Sinkronisasi Drive');
+            }
         }
 
         function getPracticeExplanation(question) {
@@ -2694,16 +3640,16 @@
                 <p class="text-xs font-bold text-gray-700">Soal yang perlu diulang (${wrongQuestions.length})</p>
                 <div class="max-h-44 space-y-2 overflow-y-auto pr-1">
                     ${wrongQuestions.map((item, index) => {
-                        const question = item.question || {};
-                        const key = String(question.correct_answer || '').toLowerCase();
-                        const answerText = question[`option_${key}`] || question[`option_-${key}`] || '';
-                        const explanation = getPracticeExplanation(question);
-                        return `<article class="rounded-xl border border-amber-100 bg-amber-50/60 p-3">
+                const question = item.question || {};
+                const key = String(question.correct_answer || '').toLowerCase();
+                const answerText = question[`option_${key}`] || question[`option_-${key}`] || '';
+                const explanation = getPracticeExplanation(question);
+                return `<article class="rounded-xl border border-amber-100 bg-amber-50/60 p-3">
                             <p class="text-xs font-semibold text-gray-800">${index + 1}. ${escapeHtml(question.question || 'Soal')}</p>
                             <p class="mt-1 text-[11px] font-bold text-emerald-700">Kunci: ${escapeHtml(String(question.correct_answer || '').toUpperCase())}${answerText ? ` · ${escapeHtml(answerText)}` : ''}</p>
                             ${explanation ? `<p class="mt-1 text-[11px] leading-relaxed text-gray-600">Pembahasan: ${escapeHtml(explanation)}</p>` : ''}
                         </article>`;
-                    }).join('')}
+            }).join('')}
                 </div>
             ` : '<p class="text-xs text-emerald-700">Tidak ada soal yang perlu diulang.</p>';
         }
@@ -2724,7 +3670,7 @@
                         <p class="text-sm font-bold text-amber-800 mb-1">Latihan Soal Terkunci</p>
                         <p class="text-xs text-amber-700 mb-4 max-w-sm mx-auto leading-relaxed">
                             Buka akses penuh untuk mengerjakan <b>${allLoadedQuizzes.length} soal latihan interaktif</b>
-                            beserta seluruh video pembelajaran ${isBundleCourse ? 'di dalam paket ini' : 'untuk materi ini'}.
+                            serta mengakses video pembelajaran dan modul PDF ${isBundleCourse ? 'dalam paket ini' : 'materi ini'} jika tersedia.
                         </p>
                         <button id="practice-access-button" onclick="handleCourseAccessClick()"
                             class="bg-accent text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md hover:bg-opacity-90 transition inline-flex items-center gap-1.5">
@@ -2758,20 +3704,36 @@
                     const cObj = bundledCoursesMap[cId];
                     const title = cObj ? cObj.title : 'Latihan Paket';
                     const progressId = getPracticeCourseGroupIds(cId)[0] || cId;
+                    const normalizedTitle = normalizePracticeCourseTitle(title);
+                    const hasProgress = hasQuizProgress(progressId);
+                    const progressSummary = hasProgress ? getPracticeProgressSummary(progressId, qList.length) : '';
 
                     cardsHtml += `
                         <div class="p-3.5 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition shadow-sm">
                             <div class="min-w-0">
                                 <h4 class="text-xs sm:text-sm font-bold text-gray-800 truncate">${escapeHtml(title)}</h4>
                                 <span class="text-[11px] text-emerald-700 font-semibold">${qList.length} Soal Tersedia</span>
+                                ${hasProgress ? `<p class="mt-1 text-[11px] font-semibold text-primary">${escapeHtml(progressSummary)}</p>` : ''}
                             </div>
-                            <button onclick="startPracticeQuizByCourse('${cId}')"
-                                class="w-full sm:w-auto shrink-0 whitespace-nowrap bg-primary text-white font-bold px-3.5 py-2 rounded-xl text-xs hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5 shadow-sm">
-                                <i class="fas fa-play text-[10px]"></i> ${escapeHtml(getPracticeActionLabel(progressId))}
-                            </button>
+                            <div class="flex w-full sm:w-auto shrink-0 gap-2">
+                                <button onclick="startPracticeQuizByCourse(this.dataset.courseId)" data-course-id="${escapeHtml(cId)}"
+                                    class="flex-1 sm:flex-none whitespace-nowrap bg-primary text-white font-bold px-3.5 py-2 rounded-xl text-xs hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fas fa-play text-[10px]"></i> ${escapeHtml(getPracticeActionLabel(progressId))}
+                                </button>
+                                ${hasProgress ? `<button type="button" onclick="requestPracticeReset(this.dataset.progressId, this.dataset.courseTitle, 'section')"
+                                    data-progress-id="${escapeHtml(progressId)}" data-course-title="${escapeHtml(normalizedTitle)}"
+                                    class="rounded-xl bg-red-100 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-200" aria-label="Reset progres ${escapeHtml(title)}">
+                                    <i class="fas fa-rotate-left"></i><span class="ml-1">Reset</span>
+                                </button>` : ''}
+                            </div>
                         </div>
                     `;
                 });
+                const bundleProgress = hasQuizProgress(courseId);
+                const bundleProgressSummary = bundleProgress
+                    ? getPracticeProgressSummary(courseId, allLoadedQuizzes.length)
+                    : '';
+                const bundleTitle = normalizePracticeCourseTitle(courseData?.title || 'Latihan Paket');
 
                 container.innerHTML = `
                     <div class="space-y-3">
@@ -2781,11 +3743,19 @@
                                     <i class="fas fa-layer-group text-emerald-600"></i> Evaluasi Gabungan Seluruh Paket
                                 </p>
                                 <p class="text-xs text-emerald-700 mt-0.5">Kerjakan seluruh ${allLoadedQuizzes.length} soal dari semua materi di dalam paket ini sekaligus.</p>
+                                ${bundleProgress ? `<p class="mt-1 text-[11px] font-semibold text-primary">${escapeHtml(bundleProgressSummary)}</p>` : ''}
                             </div>
-                            <button onclick="startPracticeQuizAll()"
-                                class="w-full sm:w-auto shrink-0 whitespace-nowrap bg-accent text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5">
-                                <i class="fas fa-bolt"></i> ${escapeHtml(getPracticeActionLabel(courseId) === 'Lanjut' ? 'Lanjut' : `Mulai Semua (${allLoadedQuizzes.length} Soal)`)}
-                            </button>
+                            <div class="flex w-full sm:w-auto shrink-0 gap-2">
+                                <button onclick="startPracticeQuizAll()"
+                                    class="flex-1 sm:flex-none whitespace-nowrap bg-accent text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5">
+                                    <i class="fas fa-bolt"></i> ${escapeHtml(getPracticeActionLabel(courseId) === 'Lanjut' ? 'Lanjut' : `Mulai Semua (${allLoadedQuizzes.length} Soal)`)}
+                                </button>
+                                ${bundleProgress ? `<button type="button" onclick="requestPracticeReset(this.dataset.progressId, this.dataset.courseTitle, 'section')"
+                                    data-progress-id="${escapeHtml(courseId)}" data-course-title="${escapeHtml(bundleTitle)}"
+                                    class="rounded-xl bg-red-100 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-200" aria-label="Reset progres evaluasi gabungan">
+                                    <i class="fas fa-rotate-left"></i><span class="ml-1">Reset</span>
+                                </button>` : ''}
+                            </div>
                         </div>
                         <div class="text-xs font-bold text-gray-500 uppercase tracking-wider pt-1">Atau Pilih Latihan per Materi:</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2797,6 +3767,12 @@
             }
 
             /* === Sudah punya akses & Materi SATUAN === */
+            const singleProgressId = getPracticeCourseGroupIds(courseId)[0] || courseId;
+            const singleProgress = hasQuizProgress(singleProgressId);
+            const singleProgressSummary = singleProgress
+                ? getPracticeProgressSummary(singleProgressId, allLoadedQuizzes.length)
+                : '';
+            const singleTitle = normalizePracticeCourseTitle(courseData?.title || 'Latihan Soal');
             container.innerHTML = `
                 <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2805,11 +3781,19 @@
                                 <i class="fas fa-circle-check text-emerald-600"></i> Latihan Soal Terbuka
                             </p>
                             <p class="text-xs text-emerald-600 mt-0.5">${allLoadedQuizzes.length} soal siap dikerjakan untuk menguji pemahaman Anda.</p>
+                            ${singleProgress ? `<p class="mt-1 text-[11px] font-semibold text-primary">${escapeHtml(singleProgressSummary)}</p>` : ''}
                         </div>
-                        <button onclick="startPracticeQuizAll()"
-                            class="w-full sm:w-auto shrink-0 whitespace-nowrap bg-primary text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5">
-                            <i class="fas fa-play"></i> ${escapeHtml(getPracticeActionLabel(getPracticeCourseGroupIds(courseId)[0] || courseId))}
-                        </button>
+                        <div class="flex w-full sm:w-auto shrink-0 gap-2">
+                            <button onclick="startPracticeQuizAll()"
+                                class="flex-1 sm:flex-none whitespace-nowrap bg-primary text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md hover:bg-opacity-90 transition inline-flex items-center justify-center gap-1.5">
+                                <i class="fas fa-play"></i> ${escapeHtml(getPracticeActionLabel(singleProgressId))}
+                            </button>
+                            ${singleProgress ? `<button type="button" onclick="requestPracticeReset(this.dataset.progressId, this.dataset.courseTitle, 'section')"
+                                data-progress-id="${escapeHtml(singleProgressId)}" data-course-title="${escapeHtml(singleTitle)}"
+                                class="rounded-xl bg-red-100 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-200" aria-label="Reset progres latihan">
+                                <i class="fas fa-rotate-left"></i><span class="ml-1">Reset</span>
+                            </button>` : ''}
+                        </div>
                     </div>
                 </div>
             `;
@@ -2840,6 +3824,46 @@
             launchPracticeQuizModal(allLoadedQuizzes, progressCourseId);
         }
 
+        function requestPracticeReset(progressId, normalizedCourseTitle, mode = 'section') {
+            if (!progressId) return;
+            pendingPracticeReset = { progressId, normalizedCourseTitle, mode };
+            document.getElementById('practice-reset-course-title').textContent = normalizedCourseTitle || 'Latihan Soal';
+            const historyOption = document.getElementById('practice-reset-history-option');
+            const historyCheckbox = document.getElementById('practice-reset-include-history');
+            historyCheckbox.checked = false;
+            historyOption.classList.toggle('hidden', !currentUser?.email);
+            historyOption.classList.toggle('flex', Boolean(currentUser?.email));
+            const modal = document.getElementById('practice-reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePracticeResetModal() {
+            const modal = document.getElementById('practice-reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingPracticeReset = null;
+        }
+
+        function confirmPracticeReset() {
+            if (!pendingPracticeReset) return;
+            const { progressId, normalizedCourseTitle, mode } = pendingPracticeReset;
+            const includeHistory = Boolean(
+                currentUser?.email &&
+                document.getElementById('practice-reset-include-history').checked
+            );
+            closePracticeResetModal();
+
+            if (mode === 'modal') {
+                restartPracticeQuiz(includeHistory);
+                return;
+            }
+
+            resetPracticeProgress(progressId, normalizedCourseTitle, includeHistory);
+            renderPracticeSection();
+            showToast(`Progres latihan "${normalizedCourseTitle}" telah direset${includeHistory ? ' beserta riwayat nilainya' : ''}.`, 'success', 'Latihan Direset');
+        }
+
         function launchPracticeQuizModal(quizArray, progressCourseId = activePracticeCourseId, resume = true) {
             if (!quizArray || quizArray.length === 0) {
                 showToast('Belum ada soal latihan untuk bagian ini.', 'warning', 'Soal Belum Tersedia');
@@ -2860,16 +3884,6 @@
             pqSessionStartScore = canResume
                 ? Math.min(getPracticeStartScore(activePracticeCourseId), pqScore)
                 : 0;
-            if (activePracticeCourseId && !canResume) {
-                localStorage.setItem(`nuqthah_quiz_session_start_${activePracticeCourseId}`, '0');
-                localStorage.setItem(`nuqthah_quiz_progress_${activePracticeCourseId}`, JSON.stringify({
-                    lastIndex: 0,
-                    currentSession: 1,
-                    totalCorrect: 0,
-                    totalAnswered: 0,
-                    isCompleted: false
-                }));
-            }
             pqSelected = null;
 
             document.getElementById('pq-modal-title').textContent = activePracticeTitle;
@@ -2884,10 +3898,22 @@
 
         function closePracticeQuiz() {
             document.getElementById('practice-quiz-modal').classList.add('hidden');
+            renderPracticeSection();
         }
 
-        function restartPracticeQuiz() {
+        function restartPracticeQuiz(includeHistory = false) {
+            resetPracticeProgress(activePracticeCourseId, activePracticeCourseTitle, includeHistory);
+            pqIndex = 0;
+            pqScore = 0;
+            pqSessionStartScore = 0;
+            pqReviewMode = false;
+            pqReviewQuestions = [];
+            pqReviewIndex = 0;
+            pqPendingSessionResult = null;
+            pqSelected = null;
+            closePracticeSessionModal();
             launchPracticeQuizModal(activePracticeQuizzes, activePracticeCourseId, false);
+            showToast(`Progres latihan "${activePracticeCourseTitle}" telah direset${includeHistory ? ' beserta riwayat nilainya' : ''}.`, 'success', 'Latihan Direset');
         }
 
         function renderPracticeQuestion() {
@@ -3095,15 +4121,6 @@
         /* ================================================================
            CHECKOUT / DAFTAR AKUN
         ================================================================ */
-        function openCheckoutModal() {
-            if (currentUser) {
-                document.getElementById('reg-email').value = currentUser.email || '';
-                document.getElementById('reg-name').value = currentUser.name || '';
-                document.getElementById('reg-whatsapp').value = currentUser.whatsapp || '';
-            }
-            document.getElementById('checkout-modal').classList.remove('hidden');
-        }
-
         function updateAccessActionButtons() {
             const isPending = Boolean(
                 pendingPaymentInfo &&
@@ -3166,7 +4183,7 @@
             } catch (error) {
                 console.warn('Sinyal pembaruan dashboard tidak dapat disimpan:', error);
             }
-            document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-300 mr-1"></i> Akses Penuh Terbuka';
+            document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-700 mr-1"></i> Akses Penuh';
             document.getElementById('paywall-container').classList.add('hidden');
             showToast('Pembayaran berhasil! Akses materi sedang diperbarui.', 'success', 'Pembayaran Berhasil');
             setTimeout(() => window.location.reload(), 1000);
@@ -3286,6 +4303,10 @@
         }
 
         async function handleCourseAccessClick() {
+            if (!currentUser) {
+                openCheckoutModal();
+                return;
+            }
             if (!pendingPaymentInfo && currentUser?.email) {
                 await restorePendingPayment(true);
             }
@@ -3314,66 +4335,127 @@
             document.getElementById('checkout-modal').classList.add('hidden');
         }
 
-        function openOtpModal() {
-            resetOtpModalSteps();
-            document.getElementById('otp-modal').classList.remove('hidden');
+        function openCheckoutModal() {
+            if (!currentUser) {
+                sessionStorage.setItem('nuqthah_resume_checkout', JSON.stringify({
+                    course_id: courseId,
+                    page: `${window.location.pathname}${window.location.search}`
+                }));
+                openGoogleLoginModal(true);
+                return;
+            }
+            document.getElementById('checkout-google-name').textContent = currentUser.name || '';
+            document.getElementById('checkout-google-email').textContent = currentUser.email || '';
+            document.getElementById('reg-whatsapp').value = currentUser.whatsapp || '';
+            document.getElementById('checkout-modal').classList.remove('hidden');
         }
 
-        function closeOtpModal() {
-            document.getElementById('otp-modal').classList.add('hidden');
+        function openGoogleLoginModal(forCheckout = false) {
+            googleLoginForCheckout = forCheckout;
+            document.getElementById('google-login-message').textContent = forCheckout
+                ? 'Masuk dengan Google untuk melanjutkan pembelian. Nama dan email otomatis mengikuti akun Google Anda.'
+                : 'Nama dan email otomatis mengikuti akun Google Anda.';
+            document.getElementById('google-login-action-label').textContent = forCheckout
+                ? 'Masuk dengan Google untuk Melanjutkan Pembelian'
+                : 'Masuk dengan Google';
+            document.getElementById('google-login-modal').classList.remove('hidden');
         }
 
-        function switchCheckoutToOtp() {
-            closeCheckoutModal();
-            openOtpModal();
+        function closeGoogleLoginModal() {
+            document.getElementById('google-login-modal').classList.add('hidden');
         }
 
-        function switchOtpToCheckout() {
-            closeOtpModal();
-            openCheckoutModal();
+        async function loginWithGoogle() {
+            if (googleLoginForCheckout) {
+                sessionStorage.setItem('nuqthah_resume_checkout', JSON.stringify({
+                    course_id: courseId,
+                    page: `${window.location.pathname}${window.location.search}`
+                }));
+            }
+            try {
+                await NuqthahGoogleAuth.signIn(supabaseClient);
+            } catch (error) {
+                console.error('Gagal memulai login Google:', error);
+                showToast(error.message || 'Tidak dapat memulai login Google.', 'error', 'Login Gagal');
+            }
         }
 
-        function resetOtpModalSteps() {
-            document.getElementById('otp-step-email').classList.remove('hidden');
-            document.getElementById('otp-step-verify').classList.add('hidden');
-            document.getElementById('otp-code-input').value = '';
+        async function resumeGoogleCheckout() {
+            if (!pageReady || !currentUser) return;
+            const saved = sessionStorage.getItem('nuqthah_resume_checkout');
+            if (!saved) return;
+            let resume;
+            try {
+                resume = JSON.parse(saved);
+            } catch (error) {
+                console.error('Penanda checkout tidak valid:', error);
+                sessionStorage.removeItem('nuqthah_resume_checkout');
+                return;
+            }
+            if (
+                String(resume.course_id) !== String(courseId) ||
+                resume.page !== `${window.location.pathname}${window.location.search}`
+            ) return;
+            sessionStorage.removeItem('nuqthah_resume_checkout');
+            isUserHasAccess = await verifyUserCourseAccess();
+            if (isUserHasAccess) {
+                clearPendingPayment();
+                document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-700 mr-1"></i> Akses Penuh';
+                document.getElementById('paywall-container').classList.add('hidden');
+                showToast(`Selamat datang, ${currentUser.name || currentUser.email}! Akses materi Anda sudah aktif.`, 'success', 'Akses Aktif');
+            } else {
+                openCheckoutModal();
+            }
         }
 
         async function handleCheckoutFormSubmit(e) {
             e.preventDefault();
 
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const name = document.getElementById('reg-name').value.trim();
+            if (!currentUser || !currentUser.email) {
+                closeCheckoutModal();
+                openGoogleLoginModal(true);
+                return;
+            }
+            const email = currentUser.email.trim().toLowerCase();
+            const name = currentUser.name || email.split('@')[0];
             const whatsapp = document.getElementById('reg-whatsapp').value.trim();
             const submitBtn = document.getElementById('btn-submit-checkout');
 
-            if (!email || !name || !whatsapp) {
-                showToast('Harap lengkapi semua kolom pendaftaran.', 'warning', 'Data Belum Lengkap');
+            if (whatsapp.replace(/\D/g, '').length < 9) {
+                showToast('Nomor WhatsApp wajib diisi dan minimal 9 digit angka.', 'warning', 'Nomor WhatsApp Tidak Valid');
                 return;
             }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Memproses Akun &amp; Pembayaran...';
+            submitBtn.innerHTML = '<span class="button-loading-skeleton mr-1" aria-hidden="true"></span> Memproses Akun &amp; Pembayaran...';
 
             try {
                 const { data: savedUser, error: userErr } = await supabaseClient
                     .from('users')
-                    .upsert([{ email, name, whatsapp }], { onConflict: 'email' })
-                    .select()
+                    .update({ name, whatsapp })
+                    .eq('email', email)
+                    .select('*')
                     .single();
 
                 if (userErr) throw new Error('Gagal menyimpan data akun: ' + userErr.message);
 
-                currentUser = savedUser || { email, name, whatsapp };
+                currentUser = {
+                    id: savedUser.id,
+                    auth_id: currentUser.auth_id,
+                    email,
+                    name: savedUser.name || name,
+                    whatsapp: savedUser.whatsapp || whatsapp,
+                    avatar_url: currentUser.avatar_url || ''
+                };
                 localStorage.setItem('nuqthah_current_user', JSON.stringify(currentUser));
                 updateNavUserBadge();
 
                 const alreadyHasAccess = await verifyUserCourseAccess();
                 if (alreadyHasAccess) {
                     closeCheckoutModal();
-                    showToast('Email ini sudah memiliki akses penuh. Silakan masuk dengan kode OTP untuk verifikasi.', 'info', 'Akses Sudah Aktif');
-                    openOtpModal();
-                    document.getElementById('otp-email-input').value = email;
+                    isUserHasAccess = true;
+                    document.getElementById('paywall-container').classList.add('hidden');
+                    showToast('Akun Google ini sudah memiliki akses penuh ke materi.', 'success', 'Akses Sudah Aktif');
                     return;
                 }
 
@@ -3495,94 +4577,6 @@
             });
         }
 
-        /* ================================================================
-           OTP
-        ================================================================ */
-        async function requestOtpCode() {
-            const emailInput = document.getElementById('otp-email-input').value.trim().toLowerCase();
-            const btnRequest = document.getElementById('btn-request-otp');
-
-            if (!emailInput) {
-                showToast('Silakan masukkan alamat email pendaftaran Anda.', 'warning', 'Email Kosong');
-                return;
-            }
-
-            btnRequest.disabled = true;
-            btnRequest.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Mengirim OTP...';
-
-            try {
-                const res = await fetch(`${BACKEND_BASE_URL}/api/send-otp`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok || !data.success) {
-                    throw new Error(data.error || 'Gagal mengirim kode OTP.');
-                }
-
-                document.getElementById('otp-target-email-label').textContent = emailInput;
-                document.getElementById('otp-step-email').classList.add('hidden');
-                document.getElementById('otp-step-verify').classList.remove('hidden');
-
-                showToast('Kode OTP telah dikirim ke email Anda.', 'success', 'OTP Terkirim');
-
-            } catch (err) {
-                showToast(err.message || 'Gagal mengirim kode OTP.', 'error', 'Gagal Mengirim');
-            } finally {
-                btnRequest.disabled = false;
-                btnRequest.innerHTML = 'Minta Kode OTP';
-            }
-        }
-
-        async function verifyOtpCode() {
-            const emailInput = document.getElementById('otp-email-input').value.trim().toLowerCase();
-            const codeInput = document.getElementById('otp-code-input').value.trim();
-            const btnVerify = document.getElementById('btn-verify-otp');
-
-            if (!codeInput || codeInput.length < 6) {
-                showToast('Silakan masukkan 6 digit kode OTP dengan benar.', 'warning', 'Kode Tidak Valid');
-                return;
-            }
-
-            btnVerify.disabled = true;
-            btnVerify.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Memverifikasi...';
-
-            try {
-                const res = await fetch(`${BACKEND_BASE_URL}/api/verify-otp`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput, code: codeInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok || !data.success) {
-                    throw new Error(data.error || 'Kode OTP tidak valid.');
-                }
-
-                currentUser = data.user;
-                localStorage.setItem('nuqthah_current_user', JSON.stringify(currentUser));
-                updateNavUserBadge();
-
-                const hasAccess = await verifyUserCourseAccess();
-                closeOtpModal();
-
-                if (hasAccess) {
-                    showToast(`Selamat datang kembali, ${currentUser.name || 'Siswa'}! Akses materi Anda telah dibuka.`, 'success', 'Berhasil Masuk');
-                    setTimeout(() => window.location.reload(), 1400);
-                } else {
-                    showToast(`Halo ${currentUser.name || 'Siswa'}, akun ini belum tercatat memiliki akses aktif ke materi ini. Silakan lanjutkan pembayaran.`, 'info', 'Akses Belum Aktif');
-                    openCheckoutModal();
-                }
-
-            } catch (err) {
-                showToast(err.message || 'Kode OTP tidak valid.', 'error', 'Verifikasi Gagal');
-            } finally {
-                btnVerify.disabled = false;
-                btnVerify.innerHTML = 'Verifikasi &amp; Buka Akses Materi';
-            }
-        }
     </script>
 </body>
 

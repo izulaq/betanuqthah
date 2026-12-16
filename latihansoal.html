@@ -8,20 +8,24 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png"
         href="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Midtrans Snap JS -->
-    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-754cMC--NA3n9V3s-gB88I2P"></script>
+    <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-bgr.FUM3wElPD9oBvn8q4mei"></script>
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#2E5E4E',
+                        primary: '#1E4D3E',
+                        primarydark: '#15372C',
                         accent: '#C9A227',
                     }
                 }
@@ -30,6 +34,9 @@
     </script>
 
     <style>
+        body { font-family: 'Inter', sans-serif; background: #F6F7F4; color: #182420; }
+        h1, h2, h3, h4, h5, h6, button { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .option-btn { border-radius: 1rem; }
         /* ============ TOAST ANIMATION ============ */
         .toast-item {
             animation: toastIn .35s cubic-bezier(.21, 1.02, .73, 1) forwards;
@@ -98,10 +105,31 @@
         .option-btn {
             transition: all .18s ease;
         }
+
+        .button-loading-skeleton {
+            display: inline-block;
+            width: 5rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(255,255,255,.25) 25%, rgba(255,255,255,.65) 50%, rgba(255,255,255,.25) 75%);
+            background-size: 200% 100%;
+            animation: loadingSkeletonShimmer 1.4s ease infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes loadingSkeletonShimmer {
+            to { background-position: -200% 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .button-loading-skeleton {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
-<body class="bg-emerald-900/5 text-gray-900 min-h-screen flex flex-col justify-between">
+<body class="text-gray-900 min-h-screen flex flex-col justify-between">
 
     <!-- ================= TOAST CONTAINER ================= -->
     <div id="toast-container" aria-live="polite"
@@ -109,8 +137,8 @@
     </div>
 
     <!-- ================= NAV ================= -->
-    <nav class="bg-primary text-white shadow-md px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-        <a href="index.html" class="flex items-center gap-2 hover:opacity-90 font-bold text-xs sm:text-sm">
+    <nav class="sticky top-0 z-40 bg-white/95 text-[#1E4D3E] border-b border-[#E6EBE8] backdrop-blur shadow-sm px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <a href="index.html" class="flex min-w-0 items-center gap-2 text-[#1E4D3E] hover:text-[#15372C] font-bold text-xs sm:text-sm">
             <i class="fas fa-arrow-left"></i>
             <span class="hidden sm:inline">Kembali ke Materi</span>
             <span class="sm:hidden">Materi</span>
@@ -118,26 +146,31 @@
 
         <div class="flex items-center gap-2">
             <span
-                class="text-[10px] uppercase tracking-widest bg-accent px-2.5 py-1 rounded-full font-bold hidden sm:inline">Trial
+                class="text-[10px] uppercase tracking-widest bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold hidden sm:inline">Trial
                 Kuis</span>
 
-            <button id="nav-login-btn" onclick="openOtpModal()"
-                class="hidden text-[11px] bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full font-bold transition">
-                <i class="fas fa-sign-in-alt mr-1"></i> Masuk
+            <button id="nav-login-btn" onclick="openGoogleLoginModal()"
+                class="hidden text-[11px] bg-primary hover:bg-primarydark text-white px-3 py-1.5 rounded-xl font-bold transition">
+                <i class="fab fa-google mr-1"></i>
+                <span class="sm:hidden">Google</span>
+                <span class="hidden sm:inline">Masuk dengan Google</span>
             </button>
 
             <div id="user-account-badge"
-                class="hidden items-center gap-1.5 text-[11px] bg-white/10 px-2.5 py-1.5 rounded-full font-semibold border border-white/15">
-                <i class="fas fa-user-check text-emerald-300"></i>
+                class="hidden items-center gap-1.5 text-[11px] bg-[#EAF2EF] text-[#1E4D3E] px-2.5 py-1.5 rounded-full font-semibold border border-[#D8E2DD]">
+                <i class="fas fa-user-check text-emerald-700"></i>
                 <span id="nav-user-email" class="max-w-[90px] sm:max-w-[160px] truncate">-</span>
                 <button onclick="logoutUser()"
-                    class="text-red-300 hover:text-red-200 underline ml-0.5 font-bold">Keluar</button>
+                    class="text-red-600 hover:text-red-700 underline ml-0.5 font-bold">Keluar</button>
             </div>
         </div>
+
     </nav>
 
     <!-- ================= MAIN ================= -->
     <main class="max-w-2xl w-full mx-auto px-4 py-8 flex-grow flex flex-col justify-center">
+
+        <div id="quiz-drive-sync-status" class="hidden mb-4"></div>
 
         <!-- STEP 1: PILIH KATEGORI -->
         <div id="step-category" class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 text-center">
@@ -177,15 +210,21 @@
             <p class="text-sm text-gray-500 mb-6">Pilih modul materi spesifik yang tersedia (Non-Paket).</p>
 
             <select id="course-select"
-                class="w-full border border-gray-200 p-3.5 rounded-2xl text-sm focus:outline-none focus:border-primary bg-gray-50 mb-6 font-semibold">
+                onchange="updateStartQuizButton()"
+                class="w-full border border-gray-200 p-3.5 rounded-2xl text-sm focus:outline-none focus:border-primary bg-gray-50 mb-2 font-semibold">
                 <option value="">-- Pilih Materi --</option>
             </select>
 
-            <div class="flex gap-3">
+            <div id="course-progress-info" class="hidden mb-5 text-xs text-emerald-700 font-semibold"></div>
+            <div class="flex flex-col-reverse sm:flex-row gap-3">
                 <button onclick="backToSubfilter()"
-                    class="w-1/3 bg-gray-100 text-gray-700 font-bold py-3.5 rounded-2xl hover:bg-gray-200 transition text-xs">Kembali</button>
+                    class="sm:w-1/3 bg-gray-100 text-gray-700 font-bold py-3.5 rounded-2xl hover:bg-gray-200 transition text-xs">Kembali</button>
+                <button id="course-reset-btn" onclick="requestCourseReset()"
+                    class="hidden sm:w-auto bg-red-100 text-red-700 font-bold px-4 py-3.5 rounded-2xl hover:bg-red-200 transition text-xs whitespace-nowrap">
+                    <i class="fas fa-rotate-left mr-1"></i> Reset Progres
+                </button>
                 <button id="start-quiz-btn" onclick="startQuiz()"
-                    class="w-2/3 bg-primary hover:bg-opacity-90 text-white font-bold py-3.5 rounded-2xl shadow-md transition-all text-sm tracking-wide disabled:opacity-60 disabled:cursor-not-allowed">
+                    class="flex-1 bg-primary hover:bg-opacity-90 text-white font-bold py-3.5 rounded-2xl shadow-md transition-all text-sm tracking-wide disabled:opacity-60 disabled:cursor-not-allowed">
                     Mulai Tantangan Kuis 🚀
                 </button>
             </div>
@@ -218,7 +257,14 @@
             <div
                 class="flex justify-between items-center text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
                 <span id="question-counter">Soal 1 dari 5</span>
-                <span id="score-badge" class="text-accent">Skor: 0</span>
+                <div class="flex items-center gap-2">
+                    <span id="score-badge" class="text-accent">Skor: 0</span>
+                    <button type="button" onclick="requestQuizReset('active')"
+                        class="rounded-lg bg-red-50 px-2 py-1 text-[10px] font-bold normal-case text-red-700 hover:bg-red-100 transition"
+                        aria-label="Reset latihan soal">
+                        <i class="fas fa-rotate-left mr-1"></i>Reset
+                    </button>
+                </div>
             </div>
 
             <h3 id="question-text" class="text-lg md:text-xl font-bold text-gray-800 mb-6 leading-relaxed"></h3>
@@ -254,9 +300,9 @@
                     class="w-full bg-accent text-white font-bold py-3.5 rounded-2xl shadow-md hover:bg-opacity-90 transition text-sm">
                     <i class="fas fa-user-plus mr-1"></i> Daftar &amp; Buka Akses Penuh
                 </button>
-                <button onclick="openOtpModal()"
+                <button onclick="openGoogleLoginModal()"
                     class="w-full bg-white text-primary border border-primary/30 font-bold py-3 rounded-2xl hover:bg-gray-50 transition text-sm">
-                    Sudah Punya Akun? Masuk OTP
+                    Masuk dengan Google
                 </button>
             </div>
 
@@ -264,11 +310,18 @@
                 class="mt-4 text-[11px] text-gray-400 underline hover:text-gray-600 transition">
                 Lihat Hasil Sementara
             </button>
+            <button onclick="restartCurrentQuiz()"
+                class="mt-3 block mx-auto text-[11px] font-bold text-red-600 underline hover:text-red-700 transition">
+                <i class="fas fa-rotate-left mr-1"></i>Reset &amp; Ulangi Trial
+            </button>
         </div>
 
-        <div id="session-complete-modal" class="fixed inset-0 z-[1000000] hidden items-center justify-center bg-black/60 p-4">
-            <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 text-center shadow-2xl sm:p-6">
-                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 text-2xl">
+        <div id="session-complete-modal"
+            class="fixed inset-0 z-[1000000] hidden items-center justify-center bg-black/60 p-4">
+            <div
+                class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 text-center shadow-2xl sm:p-6">
+                <div
+                    class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 text-2xl">
                     <i class="fas fa-check"></i>
                 </div>
                 <h2 id="session-complete-title" class="mb-2 text-2xl font-bold text-primary">Sesi Selesai!</h2>
@@ -312,13 +365,41 @@
                 <button onclick="resetQuiz()"
                     class="flex-1 bg-gray-100 text-gray-700 font-bold py-3 rounded-xl hover:bg-gray-200 transition text-xs">Pilih
                     Kategori Lain</button>
-                <button onclick="startQuiz()"
+                <button onclick="requestQuizReset('active')"
                     class="flex-1 bg-primary text-white font-bold py-3 rounded-xl hover:bg-opacity-90 transition text-xs">Ulangi
                     Kuis</button>
             </div>
         </div>
 
     </main>
+
+    <div id="quiz-reset-modal"
+        class="fixed inset-0 z-[1000002] hidden items-center justify-center bg-black/60 p-4">
+        <div class="modal-fade w-full max-w-md rounded-2xl border border-accent/20 bg-white p-5 shadow-2xl sm:p-6">
+            <div class="mb-4 flex items-start gap-3">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                    <i class="fas fa-rotate-left"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="text-lg font-bold text-primary">Reset Latihan Soal?</h2>
+                    <p class="mt-1 text-sm text-gray-600">Materi: <span id="quiz-reset-course-title" class="font-bold text-gray-800"></span></p>
+                </div>
+            </div>
+            <p class="mb-4 text-sm leading-relaxed text-gray-600">
+                Progres sesi, skor sementara, dan daftar soal salah untuk materi ini akan dihapus.
+            </p>
+            <label id="quiz-reset-history-option" class="mb-5 hidden items-start gap-2.5 rounded-xl border border-amber-100 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                <input id="quiz-reset-include-history" type="checkbox" class="mt-0.5 rounded border-amber-300 text-primary focus:ring-primary">
+                <span>Hapus juga riwayat nilai materi ini dari Evaluasi Pemahaman di Dashboard</span>
+            </label>
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <button type="button" onclick="closeQuizResetModal()"
+                    class="rounded-xl bg-gray-100 px-4 py-3 text-sm font-bold text-gray-700 transition hover:bg-gray-200">Batal</button>
+                <button type="button" onclick="confirmQuizReset()"
+                    class="rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-700">Ya, Reset Latihan</button>
+            </div>
+        </div>
+    </div>
 
     <!-- ================= FOOTER ================= -->
     <footer class="text-center py-6 text-xs text-gray-400">
@@ -333,8 +414,8 @@
             class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-4 shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
-                    <h3 class="font-bold text-primary text-lg">Daftar Akun &amp; Buka Akses</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Akun ini berlaku untuk semua perangkat Anda.</p>
+                    <h3 class="font-bold text-primary text-lg">Lengkapi WhatsApp &amp; Buka Akses</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Nama dan email akun Google digunakan untuk akses materi.</p>
                 </div>
                 <button onclick="closeCheckoutModal()"
                     class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
@@ -343,26 +424,17 @@
             </div>
 
             <form id="checkout-form" onsubmit="handleCheckoutFormSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Alamat Email
-                        Aktif</label>
-                    <input type="email" id="reg-email" required placeholder="contoh@email.com"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
-                    <span class="text-[10px] text-gray-400 mt-1 block">Kode OTP akan dikirim ke email ini saat login di
-                        perangkat lain.</span>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Nama
-                        Lengkap</label>
-                    <input type="text" id="reg-name" required placeholder="Masukkan nama lengkap Anda"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
+                <div class="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                    <p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-gray-500">Akun Google</p>
+                    <p id="checkout-google-name" class="text-sm font-bold text-gray-800"></p>
+                    <p id="checkout-google-email" class="text-xs text-gray-600"></p>
+                    <p class="mt-1 text-[10px] text-gray-500">Nama dan email mengikuti akun Google Anda.</p>
                 </div>
 
                 <div>
                     <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Nomor
                         WhatsApp</label>
-                    <input type="tel" id="reg-whatsapp" required placeholder="cth: 081234567890"
+                    <input type="tel" id="reg-whatsapp" inputmode="tel" autocomplete="tel" required placeholder="cth: 081234567890"
                         class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
                 </div>
 
@@ -377,87 +449,48 @@
                 </button>
             </form>
 
-            <div class="border-t pt-3 text-center">
-                <p class="text-xs text-gray-500">Sudah pernah mendaftar dan membayar sebelumnya?</p>
-                <button type="button" onclick="switchCheckoutToOtp()"
-                    class="text-xs font-bold text-primary underline mt-1 hover:opacity-80">
-                    Masuk Menggunakan Email &amp; Kode OTP
-                </button>
-            </div>
         </div>
     </div>
 
-    <!-- ================= MODAL OTP ================= -->
-    <div id="otp-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+    <div id="google-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
         style="z-index: 999996;">
-        <div
-            class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-4 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <div class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-4 shadow-2xl relative">
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
-                    <h3 class="font-bold text-primary text-lg">Masuk ke Akun Belajar</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Gunakan email yang Anda pakai saat pendaftaran materi.</p>
+                    <h3 class="font-bold text-primary text-lg">Masuk dengan Google</h3>
+                    <p id="google-login-message" class="text-xs text-gray-500 mt-0.5">Nama dan email otomatis mengikuti akun Google Anda.</p>
                 </div>
-                <button onclick="closeOtpModal()"
+                <button onclick="closeGoogleLoginModal()"
                     class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-
-            <div id="otp-step-email" class="space-y-4">
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Email
-                        Terdaftar</label>
-                    <input type="email" id="otp-email-input" placeholder="Masukkan email pendaftaran Anda"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
-                </div>
-                <button type="button" id="btn-request-otp" onclick="requestOtpCode()"
-                    class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-opacity-90 transition disabled:opacity-60 disabled:cursor-not-allowed">
-                    Minta Kode OTP
-                </button>
-            </div>
-
-            <div id="otp-step-verify" class="space-y-4 hidden">
-                <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-800">
-                    Kode OTP 6 digit telah dikirim ke <strong id="otp-target-email-label">-</strong>. Kode berlaku selama 60 detik.
-                </div>
-                <div>
-                    <label
-                        class="block text-[10px] font-bold text-gray-700 uppercase mb-1 text-center tracking-wider">Masukkan
-                        6 Digit Kode OTP</label>
-                    <input type="text" id="otp-code-input" maxlength="6" placeholder="••••••" inputmode="numeric"
-                        class="w-full border border-gray-200 p-3 rounded-xl text-center tracking-[0.5em] font-bold text-lg focus:outline-none focus:border-primary">
-                </div>
-                <button type="button" id="btn-verify-otp" onclick="verifyOtpCode()"
-                    class="w-full bg-accent text-white font-bold py-3 rounded-xl text-sm hover:bg-opacity-90 transition shadow-md disabled:opacity-60 disabled:cursor-not-allowed">
-                    Verifikasi &amp; Buka Akses
-                </button>
-                <button type="button" onclick="resetOtpModalSteps()"
-                    class="w-full text-xs text-gray-500 underline hover:text-gray-700 text-center block">
-                    Ganti Email atau Kirim Ulang OTP
-                </button>
-            </div>
-
-            <div class="border-t pt-3 text-center">
-                <p class="text-xs text-gray-500">Belum punya akun atau belum membeli materi ini?</p>
-                <button type="button" onclick="switchOtpToCheckout()"
-                    class="text-xs font-bold text-accent underline mt-1 hover:opacity-80">
-                    Daftar &amp; Buka Akses Penuh Sekarang
-                </button>
-            </div>
+            <button type="button" onclick="loginWithGoogle()"
+                class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-primarydark transition shadow-md flex items-center justify-center gap-3">
+                <i class="fab fa-google text-lg"></i> <span id="google-login-action-label">Masuk dengan Google</span>
+            </button>
         </div>
     </div>
 
     <!-- ================= SUPABASE SDK ================= -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="google-auth.js"></script>
+    <script src="quiz-drive-sync.js"></script>
     <script>
         /* ================================================================
            KONFIGURASI & STATE
         ================================================================ */
         const SUPABASE_URL = 'https://idwrkzekykarxnuoaysu.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_N96gYsm_jeSntalN3qMVCA_TpXloD4u';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        });
 
-        const BACKEND_BASE_URL = 'https://betanuqthah.vercel.app';
+        const BACKEND_BASE_URL = 'https://markaznuqtoh.vercel.app';
         const TRIAL_LIMIT = 6;
         const SOAL_PER_SESI = 20;
 
@@ -489,11 +522,9 @@
         let hasFullAccess = false;
 
         let currentUser = null;
-        try {
-            currentUser = JSON.parse(localStorage.getItem('nuqthah_current_user')) || null;
-        } catch (e) {
-            currentUser = null;
-        }
+        let googleLoginForCheckout = false;
+        let quizAppReady = false;
+        let pendingQuizResetContext = null;
 
         /* ================================================================
            HELPER PARSE BUNDLING PAKET
@@ -538,12 +569,77 @@
         }
 
         function getQuizProgress(courseId) {
+            const progressId = getQuizProgressId(courseId);
             try {
-                return JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${courseId}`) || 'null');
+                return JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
             } catch (error) {
                 console.warn('Progres kuis tersimpan tidak valid:', error);
                 return null;
             }
+        }
+
+        function getQuizProgressId(courseId) {
+            if (!courseId) return courseId;
+            const course = allCoursesData.find(item => String(item.course_id) === String(courseId));
+            if (!course) return courseId;
+            const title = cleanCourseTitle(course.title);
+            const group = allCoursesData
+                .filter(item =>
+                    item.category === course.category &&
+                    item.subfilter === course.subfilter &&
+                    cleanCourseTitle(item.title) === title
+                )
+                .sort((a, b) =>
+                    (Number(a.position) || 0) - (Number(b.position) || 0) ||
+                    String(a.course_id).localeCompare(String(b.course_id))
+                );
+            return group[0]?.course_id || courseId;
+        }
+
+        function hasQuizProgress(progressId) {
+            let progress = null;
+            let wrongQuestions = [];
+            try {
+                progress = JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
+            } catch (error) {
+                console.warn('Progres kuis tersimpan tidak valid:', error);
+            }
+            try {
+                const storedWrongQuestions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
+                if (Array.isArray(storedWrongQuestions)) wrongQuestions = storedWrongQuestions;
+            } catch (error) {
+                console.warn('Daftar soal yang perlu diulang tidak valid:', error);
+            }
+            return Boolean((Number(progress?.lastIndex) > 0 || progress?.isCompleted === true) || wrongQuestions.length > 0);
+        }
+
+        function resetQuizProgress(progressId, normalizedCourseTitle, includeHistory = false) {
+            if (!progressId) return;
+            localStorage.removeItem(`nuqthah_quiz_progress_${progressId}`);
+            localStorage.removeItem(`nuqthah_quiz_session_start_${progressId}`);
+            localStorage.removeItem(`nuqthah_quiz_wrong_${progressId}`);
+
+            if (includeHistory === true && currentUser?.email) {
+                const email = currentUser.email.trim().toLowerCase();
+                const title = String(normalizedCourseTitle || '').trim().toLowerCase();
+                Object.keys(localStorage).forEach(key => {
+                    const prefix = 'nuqthah_quiz_history_';
+                    if (!key.startsWith(prefix) || key.slice(prefix.length).toLowerCase() !== email) return;
+                    try {
+                        const records = JSON.parse(localStorage.getItem(key) || '[]');
+                        if (!Array.isArray(records)) {
+                            console.warn('Riwayat kuis tersimpan tidak valid:', key);
+                            return;
+                        }
+                        localStorage.setItem(key, JSON.stringify(records.filter(record =>
+                            String(record?.courseTitle || '').trim().toLowerCase() !== title
+                        )));
+                    } catch (error) {
+                        console.warn('Riwayat kuis tersimpan tidak valid:', error);
+                    }
+                });
+            }
+            NuqthahQuizDriveSync.markReset(currentUser?.email, progressId, normalizedCourseTitle, includeHistory);
         }
 
         function getQuizHistory() {
@@ -565,17 +661,20 @@
         }
 
         function getSessionStartScoreStorageKey(courseId) {
-            return `nuqthah_quiz_session_start_${courseId}`;
+            return `nuqthah_quiz_session_start_${getQuizProgressId(courseId)}`;
         }
 
         function saveQuizProgress(courseId, isCompleted = false) {
-            localStorage.setItem(`nuqthah_quiz_progress_${courseId}`, JSON.stringify({
+            const progressId = getQuizProgressId(courseId);
+            localStorage.setItem(`nuqthah_quiz_progress_${progressId}`, JSON.stringify({
                 lastIndex: currentIndex,
                 currentSession: Math.min(totalSessions, Math.floor(currentIndex / SOAL_PER_SESI) + 1),
                 totalCorrect: score,
                 totalAnswered: currentIndex,
-                isCompleted
+                isCompleted,
+                updatedAt: new Date().toISOString()
             }));
+            NuqthahQuizDriveSync.schedulePush(currentUser?.email, progressId);
         }
 
         function saveQuizSessionHistory(session, correct, total) {
@@ -592,6 +691,7 @@
                 date: new Date().toISOString()
             });
             localStorage.setItem(key, JSON.stringify(history));
+            NuqthahQuizDriveSync.pushNow(email);
         }
 
         function getQuestionReviewKey(question) {
@@ -599,8 +699,9 @@
         }
 
         function getWrongQuestions(courseId) {
+            const progressId = getQuizProgressId(courseId);
             try {
-                const questions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${courseId}`) || '[]');
+                const questions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
                 return Array.isArray(questions) ? questions : [];
             } catch (error) {
                 console.warn('Daftar soal yang perlu diulang tidak valid:', error);
@@ -609,7 +710,8 @@
         }
 
         function saveWrongQuestions(courseId, questions) {
-            if (courseId) localStorage.setItem(`nuqthah_quiz_wrong_${courseId}`, JSON.stringify(questions));
+            const progressId = getQuizProgressId(courseId);
+            if (progressId) localStorage.setItem(`nuqthah_quiz_wrong_${progressId}`, JSON.stringify(questions));
         }
 
         function addWrongQuestion(question) {
@@ -620,6 +722,7 @@
             if (!wrongQuestions.some(item => item.key === key)) {
                 wrongQuestions.push({ key, question });
                 saveWrongQuestions(courseId, wrongQuestions);
+                NuqthahQuizDriveSync.schedulePush(currentUser?.email, getQuizProgressId(courseId));
             }
         }
 
@@ -628,6 +731,42 @@
             if (!courseId) return;
             const key = getQuestionReviewKey(question);
             saveWrongQuestions(courseId, getWrongQuestions(courseId).filter(item => item.key !== key));
+            NuqthahQuizDriveSync.schedulePush(currentUser?.email, getQuizProgressId(courseId));
+        }
+
+        function renderQuizDriveStatus() {
+            const container = document.getElementById('quiz-drive-sync-status');
+            if (!container) return;
+            if (!currentUser?.email) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            const status = NuqthahQuizDriveSync.getStatus();
+            if (status === 'synced') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700"><i class="fas fa-cloud-check"></i>Tersinkron ke Google Drive</span>';
+            } else if (status === 'needs_reconnect') {
+                container.innerHTML = '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Drive</button>';
+            } else if (status === 'syncing') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan...</span>';
+            } else if (status === 'error') {
+                container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-700"><i class="fas fa-cloud-arrow-up"></i>Progres tersimpan di perangkat ini</span>';
+            } else {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+        }
+
+        async function reconnectQuizDrive() {
+            if (!currentUser?.email) return;
+            try {
+                await NuqthahGoogleAuth.reconnectDrive(supabaseClient, currentUser.email);
+            } catch (error) {
+                console.error('Gagal menghubungkan Google Drive:', error);
+                showToast(error.message || 'Tidak dapat menghubungkan Google Drive.', 'error', 'Sinkronisasi Drive');
+            }
         }
 
         function getCorrectOptionText(question) {
@@ -649,15 +788,15 @@
                 <p class="text-xs font-bold text-gray-700">Soal yang perlu diulang (${wrongQuestions.length})</p>
                 <div class="max-h-44 space-y-2 overflow-y-auto pr-1">
                     ${wrongQuestions.map((item, index) => {
-                        const question = item.question || {};
-                        const explanation = getQuestionExplanation(question);
-                        const optionText = getCorrectOptionText(question);
-                        return `<article class="rounded-xl border border-amber-100 bg-amber-50/60 p-3">
+                const question = item.question || {};
+                const explanation = getQuestionExplanation(question);
+                const optionText = getCorrectOptionText(question);
+                return `<article class="rounded-xl border border-amber-100 bg-amber-50/60 p-3">
                             <p class="text-xs font-semibold text-gray-800">${index + 1}. ${escapeHtml(question.question || 'Soal')}</p>
                             <p class="mt-1 text-[11px] font-bold text-emerald-700">Kunci: ${escapeHtml(String(question.correct_answer || '').toUpperCase())}${optionText ? ` · ${escapeHtml(optionText)}` : ''}</p>
                             ${explanation ? `<p class="mt-1 text-[11px] leading-relaxed text-gray-600">Pembahasan: ${escapeHtml(explanation)}</p>` : ''}
                         </article>`;
-                    }).join('')}
+            }).join('')}
                 </div>
             ` : '<p class="text-xs text-emerald-700">Tidak ada soal yang perlu diulang.</p>';
         }
@@ -665,10 +804,96 @@
         function updateStartQuizButton() {
             const courseId = document.getElementById('course-select').value;
             const button = document.getElementById('start-quiz-btn');
+            const progressInfo = document.getElementById('course-progress-info');
+            const resetButton = document.getElementById('course-reset-btn');
+            const progressId = courseId ? getQuizProgressId(courseId) : '';
             const progress = courseId ? getQuizProgress(courseId) : null;
             const canResume = progress && !progress.isCompleted && progress.lastIndex > 0;
 
             button.textContent = canResume ? 'Lanjut' : 'Mulai Tantangan Kuis 🚀';
+            const hasProgress = courseId && hasQuizProgress(progressId);
+            resetButton.classList.toggle('hidden', !hasProgress);
+            progressInfo.classList.toggle('hidden', !hasProgress);
+            if (hasProgress) {
+                progressInfo.textContent = progress?.isCompleted
+                    ? 'Latihan pernah diselesaikan'
+                    : Number(progress?.lastIndex) > 0
+                        ? `Progres tersimpan: Soal ${progress.lastIndex} · Sesi ${progress.currentSession || 1}`
+                        : 'Ada soal salah yang tersimpan untuk diulang';
+            } else {
+                progressInfo.textContent = '';
+            }
+        }
+
+        function requestCourseReset() {
+            requestQuizReset('step');
+        }
+
+        function requestQuizReset(context) {
+            const selectedId = context === 'step'
+                ? document.getElementById('course-select').value
+                : selectedCourseObj?.course_id || document.getElementById('course-select').value;
+            if (!selectedId) return;
+            if (!selectedCourseObj || String(selectedCourseObj.course_id) !== String(selectedId)) {
+                selectedCourseObj = allCoursesData.find(course => String(course.course_id) === String(selectedId)) || null;
+            }
+            const title = selectedCourseObj ? cleanCourseTitle(selectedCourseObj.title) : 'Latihan Soal';
+            pendingQuizResetContext = {
+                context,
+                progressId: getQuizProgressId(selectedId),
+                normalizedCourseTitle: title
+            };
+            document.getElementById('quiz-reset-course-title').textContent = title;
+            const historyOption = document.getElementById('quiz-reset-history-option');
+            const historyCheckbox = document.getElementById('quiz-reset-include-history');
+            historyCheckbox.checked = false;
+            historyOption.classList.toggle('hidden', !currentUser?.email);
+            historyOption.classList.toggle('flex', Boolean(currentUser?.email));
+            const modal = document.getElementById('quiz-reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuizResetModal() {
+            const modal = document.getElementById('quiz-reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingQuizResetContext = null;
+        }
+
+        function confirmQuizReset() {
+            if (!pendingQuizResetContext) return;
+            const { context, progressId, normalizedCourseTitle } = pendingQuizResetContext;
+            const includeHistory = Boolean(
+                currentUser?.email &&
+                document.getElementById('quiz-reset-include-history').checked
+            );
+            resetQuizProgress(progressId, normalizedCourseTitle, includeHistory);
+            closeQuizResetModal();
+
+            if (context === 'step') {
+                updateStartQuizButton();
+            } else {
+                currentIndex = 0;
+                score = 0;
+                sessionStartScore = 0;
+                isReviewMode = false;
+                reviewQuestions = [];
+                reviewIndex = 0;
+                pendingSessionResult = null;
+                selectedOption = null;
+                closeSessionCompleteModal();
+                document.getElementById('result-container').classList.add('hidden');
+                document.getElementById('quiz-locked').classList.add('hidden');
+                document.getElementById('step-course').classList.add('hidden');
+                document.getElementById('quiz-container').classList.remove('hidden');
+                renderQuestion();
+            }
+            showToast(`Progres latihan "${normalizedCourseTitle}" telah direset${includeHistory ? ' beserta riwayat nilainya' : ''}.`, 'success', 'Latihan Direset');
+        }
+
+        function restartCurrentQuiz() {
+            requestQuizReset('active');
         }
 
         function showToast(message, type = 'info', title = '') {
@@ -728,17 +953,20 @@
             }
         }
 
-        function logoutUser() {
-            localStorage.removeItem('nuqthah_current_user');
-            Object.keys(localStorage).forEach(key => {
-                if (key.startsWith('nuqthah_access_')) {
-                    localStorage.removeItem(key);
-                }
-            });
-            currentUser = null;
-            hasFullAccess = false;
-            updateNavUserBadge();
-            showToast('Anda telah keluar dari akun pada perangkat ini.', 'info', 'Berhasil Keluar');
+        async function logoutUser() {
+            try {
+                await NuqthahGoogleAuth.signOut(supabaseClient);
+                currentUser = null;
+                hasFullAccess = false;
+                updateNavUserBadge();
+                showToast('Anda telah keluar dari akun.', 'info', 'Berhasil Keluar');
+            } catch (error) {
+                console.error('Gagal keluar dari akun Google:', error);
+                currentUser = null;
+                hasFullAccess = false;
+                updateNavUserBadge();
+                showToast('Tidak dapat keluar dari akun. Silakan coba lagi.', 'error', 'Gagal Keluar');
+            }
         }
 
         /* ================================================================
@@ -897,10 +1125,10 @@
                 if (courseDifference !== 0) return courseDifference;
 
                 const questionA = [a.question, a.option_a || a['option_-a'], a.option_b || a['option_-b'],
-                    a.option_c || a['option_-c'], a.option_d || a['option_-d'], a.correct_answer]
+                a.option_c || a['option_-c'], a.option_d || a['option_-d'], a.correct_answer]
                     .map(value => String(value || '')).join('|');
                 const questionB = [b.question, b.option_a || b['option_-a'], b.option_b || b['option_-b'],
-                    b.option_c || b['option_-c'], b.option_d || b['option_-d'], b.correct_answer]
+                b.option_c || b['option_-c'], b.option_d || b['option_-d'], b.correct_answer]
                     .map(value => String(value || '')).join('|');
                 return questionA.localeCompare(questionB);
             });
@@ -960,7 +1188,7 @@
 
             const startBtn = document.getElementById('start-quiz-btn');
             startBtn.disabled = true;
-            startBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Memuat Soal...';
+            startBtn.innerHTML = '<span class="button-loading-skeleton mr-1" aria-hidden="true"></span> Memuat Soal...';
 
             try {
                 selectedCourseObj = allCoursesData.find(c => c.course_id === courseId) || null;
@@ -1305,11 +1533,18 @@
            MODAL: CHECKOUT / DAFTAR & BAYAR
         ================================================================ */
         function openCheckoutModal() {
-            if (currentUser) {
-                document.getElementById('reg-email').value = currentUser.email || '';
-                document.getElementById('reg-name').value = currentUser.name || '';
-                document.getElementById('reg-whatsapp').value = currentUser.whatsapp || '';
+            if (!currentUser) {
+                sessionStorage.setItem('nuqthah_resume_checkout', JSON.stringify({
+                    course_id: selectedCourseObj?.course_id || '',
+                    target_course_ids: targetCourseIds,
+                    page: `${window.location.pathname}${window.location.search}`
+                }));
+                openGoogleLoginModal(true);
+                return;
             }
+            document.getElementById('checkout-google-name').textContent = currentUser.name || '';
+            document.getElementById('checkout-google-email').textContent = currentUser.email || '';
+            document.getElementById('reg-whatsapp').value = currentUser.whatsapp || '';
             document.getElementById('modal-checkout-price').textContent = selectedCourseObj?.price || '-';
             document.getElementById('checkout-modal').classList.remove('hidden');
         }
@@ -1321,13 +1556,18 @@
         async function handleCheckoutFormSubmit(e) {
             e.preventDefault();
 
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const name = document.getElementById('reg-name').value.trim();
+            if (!currentUser || !currentUser.email) {
+                closeCheckoutModal();
+                openGoogleLoginModal(true);
+                return;
+            }
+            const email = currentUser.email.trim().toLowerCase();
+            const name = currentUser.name || email.split('@')[0];
             const whatsapp = document.getElementById('reg-whatsapp').value.trim();
             const submitBtn = document.getElementById('btn-submit-checkout');
 
-            if (!email || !name || !whatsapp) {
-                showToast('Harap lengkapi semua kolom pendaftaran.', 'warning', 'Data Belum Lengkap');
+            if (whatsapp.replace(/\D/g, '').length < 9) {
+                showToast('Nomor WhatsApp wajib diisi dan minimal 9 digit angka.', 'warning', 'Nomor WhatsApp Tidak Valid');
                 return;
             }
 
@@ -1337,18 +1577,26 @@
             }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Memproses Akun...';
+            submitBtn.innerHTML = '<span class="button-loading-skeleton mr-1" aria-hidden="true"></span> Memproses Akun...';
 
             try {
                 const { data: savedUser, error: userErr } = await supabaseClient
                     .from('users')
-                    .upsert([{ email, name, whatsapp }], { onConflict: 'email' })
-                    .select()
+                    .update({ name, whatsapp })
+                    .eq('email', email)
+                    .select('*')
                     .single();
 
                 if (userErr) throw new Error('Gagal menyimpan data akun: ' + userErr.message);
 
-                currentUser = savedUser || { email, name, whatsapp };
+                currentUser = {
+                    id: savedUser.id,
+                    auth_id: currentUser.auth_id,
+                    email,
+                    name: savedUser.name || name,
+                    whatsapp: savedUser.whatsapp || whatsapp,
+                    avatar_url: currentUser.avatar_url || ''
+                };
                 localStorage.setItem('nuqthah_current_user', JSON.stringify(currentUser));
                 updateNavUserBadge();
 
@@ -1356,9 +1604,8 @@
 
                 if (alreadyHasAccess) {
                     closeCheckoutModal();
-                    showToast('Email ini sudah memiliki akses penuh. Silakan masuk dengan kode OTP untuk verifikasi.', 'info', 'Akses Sudah Aktif');
-                    openOtpModal();
-                    document.getElementById('otp-email-input').value = email;
+                    hasFullAccess = true;
+                    showToast('Akun Google ini sudah memiliki akses penuh ke materi.', 'success', 'Akses Sudah Aktif');
                     return;
                 }
 
@@ -1448,7 +1695,9 @@
                         saveAccessCache(selectedCourseObj.course_id, userToUse.email);
 
                         showToast('Pembayaran berhasil! Seluruh soal dan materi kini terbuka untuk akun Anda.', 'success', 'Alhamdulillah');
-                        resumeQuizAfterAccess();
+                        const learningUrl = new URL('halaman_belajar.html', window.location.href);
+                        learningUrl.searchParams.set('course_id', selectedCourseObj.course_id);
+                        window.location.assign(learningUrl.toString());
                     },
                     onPending: function () {
                         showToast('Pembayaran Anda sedang menunggu penyelesaian. Akses terbuka otomatis setelah pembayaran dikonfirmasi.', 'warning', 'Menunggu Pembayaran');
@@ -1464,131 +1713,122 @@
             }
         }
 
-        /* ================================================================
-           MODAL: LOGIN OTP
-        ================================================================ */
-        function openOtpModal() {
-            resetOtpModalSteps();
-            document.getElementById('otp-modal').classList.remove('hidden');
+        function openGoogleLoginModal(forCheckout = false) {
+            googleLoginForCheckout = forCheckout;
+            document.getElementById('google-login-message').textContent = forCheckout
+                ? 'Masuk dengan Google untuk melanjutkan pembelian. Nama dan email otomatis mengikuti akun Google Anda.'
+                : 'Nama dan email otomatis mengikuti akun Google Anda.';
+            document.getElementById('google-login-action-label').textContent = forCheckout
+                ? 'Masuk dengan Google untuk Melanjutkan Pembelian'
+                : 'Masuk dengan Google';
+            document.getElementById('google-login-modal').classList.remove('hidden');
         }
 
-        function closeOtpModal() {
-            document.getElementById('otp-modal').classList.add('hidden');
+        function closeGoogleLoginModal() {
+            document.getElementById('google-login-modal').classList.add('hidden');
         }
 
-        function switchCheckoutToOtp() {
-            closeCheckoutModal();
-            openOtpModal();
+        async function loginWithGoogle() {
+            if (googleLoginForCheckout) {
+                sessionStorage.setItem('nuqthah_resume_checkout', JSON.stringify({
+                    course_id: selectedCourseObj?.course_id || '',
+                    target_course_ids: targetCourseIds,
+                    page: `${window.location.pathname}${window.location.search}`
+                }));
+            }
+            try {
+                await NuqthahGoogleAuth.signIn(supabaseClient);
+            } catch (error) {
+                console.error('Gagal memulai login Google:', error);
+                showToast(error.message || 'Tidak dapat memulai login Google.', 'error', 'Login Gagal');
+            }
         }
 
-        function switchOtpToCheckout() {
-            closeOtpModal();
-            openCheckoutModal();
-        }
-
-        function resetOtpModalSteps() {
-            document.getElementById('otp-step-email').classList.remove('hidden');
-            document.getElementById('otp-step-verify').classList.add('hidden');
-            document.getElementById('otp-code-input').value = '';
-        }
-
-        async function requestOtpCode() {
-            const emailInput = document.getElementById('otp-email-input').value.trim().toLowerCase();
-            const btnRequest = document.getElementById('btn-request-otp');
-
-            if (!emailInput) {
-                showToast('Silakan masukkan alamat email pendaftaran Anda.', 'warning', 'Email Kosong');
+        async function resumeGoogleCheckout() {
+            if (!quizAppReady || !currentUser) return;
+            const saved = sessionStorage.getItem('nuqthah_resume_checkout');
+            if (!saved) return;
+            let resume;
+            try {
+                resume = JSON.parse(saved);
+            } catch (error) {
+                console.error('Penanda checkout tidak valid:', error);
+                sessionStorage.removeItem('nuqthah_resume_checkout');
                 return;
             }
-
-            btnRequest.disabled = true;
-            btnRequest.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Mengirim OTP...';
-
-            try {
-                const res = await fetch(`${BACKEND_BASE_URL}/api/send-otp`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok || !data.success) {
-                    throw new Error(data.error || 'Gagal mengirim kode OTP.');
-                }
-
-                document.getElementById('otp-target-email-label').textContent = emailInput;
-                document.getElementById('otp-step-email').classList.add('hidden');
-                document.getElementById('otp-step-verify').classList.remove('hidden');
-
-                showToast('Kode OTP telah dikirim ke email Anda.', 'success', 'OTP Terkirim');
-
-            } catch (err) {
-                showToast(err.message || 'Gagal mengirim kode OTP.', 'error', 'Gagal Mengirim OTP');
-            } finally {
-                btnRequest.disabled = false;
-                btnRequest.innerHTML = 'Minta Kode OTP';
-            }
-        }
-
-        async function verifyOtpCode() {
-            const emailInput = document.getElementById('otp-email-input').value.trim().toLowerCase();
-            const codeInput = document.getElementById('otp-code-input').value.trim();
-            const btnVerify = document.getElementById('btn-verify-otp');
-
-            if (!codeInput || codeInput.length < 6) {
-                showToast('Silakan masukkan 6 digit kode OTP dengan benar.', 'warning', 'Kode OTP Tidak Valid');
+            if (resume.page !== `${window.location.pathname}${window.location.search}`) return;
+            const course = allCoursesData.find(item => String(item.course_id) === String(resume.course_id));
+            if (!course) {
+                sessionStorage.removeItem('nuqthah_resume_checkout');
+                showToast('Materi checkout tidak dapat ditemukan. Silakan pilih kembali dari katalog.', 'warning', 'Materi Tidak Ditemukan');
                 return;
             }
-
-            btnVerify.disabled = true;
-            btnVerify.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Memverifikasi...';
-
-            try {
-                const res = await fetch(`${BACKEND_BASE_URL}/api/verify-otp`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput, code: codeInput })
-                });
-                const data = await res.json();
-
-                if (!res.ok || !data.success) {
-                    throw new Error(data.error || 'Kode OTP tidak valid.');
-                }
-
-                currentUser = data.user;
-                localStorage.setItem('nuqthah_current_user', JSON.stringify(currentUser));
-                updateNavUserBadge();
-
-                const hasAccess = await checkCourseAccess(targetCourseIds);
-                closeOtpModal();
-
-                if (hasAccess) {
-                    hasFullAccess = true;
-                    showToast(`Selamat datang kembali, ${currentUser.name || 'Siswa'}! Akses penuh Anda telah dibuka.`, 'success', 'Berhasil Masuk');
-
-                    if (currentQuestions.length > 0) {
-                        resumeQuizAfterAccess();
-                    }
-                } else {
-                    showToast(`Halo ${currentUser.name || 'Siswa'}, akun ini belum memiliki akses aktif ke materi ini. Silakan daftar & buka akses.`, 'info', 'Akses Belum Aktif');
-                    openCheckoutModal();
-                }
-
-            } catch (err) {
-                showToast(err.message || 'Kode OTP tidak valid.', 'error', 'Verifikasi Gagal');
-            } finally {
-                btnVerify.disabled = false;
-                btnVerify.innerHTML = 'Verifikasi &amp; Buka Akses';
+            sessionStorage.removeItem('nuqthah_resume_checkout');
+            selectedCourseObj = course;
+            selectedCategory = course.category;
+            selectedSubfilter = course.subfilter;
+            targetCourseIds = Array.isArray(resume.target_course_ids) && resume.target_course_ids.length
+                ? resume.target_course_ids
+                : [course.course_id];
+            selectCategory(course.category);
+            selectSubfilter(course.subfilter);
+            const select = document.getElementById('course-select');
+            if (![...select.options].some(option => option.value === String(course.course_id))) {
+                const option = document.createElement('option');
+                option.value = course.course_id;
+                option.textContent = cleanCourseTitle(course.title);
+                select.appendChild(option);
+            }
+            select.value = course.course_id;
+            const hasAccess = await checkCourseAccess(targetCourseIds);
+            if (hasAccess) {
+                hasFullAccess = true;
+                await startQuiz();
+                showToast(`Selamat datang, ${currentUser.name || currentUser.email}! Akses kuis Anda sudah aktif.`, 'success', 'Akses Aktif');
+            } else {
+                openCheckoutModal();
             }
         }
 
         /* ================================================================
            BOOTSTRAP
         ================================================================ */
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('course-select').addEventListener('change', updateStartQuizButton);
+            NuqthahQuizDriveSync.onStatusChange(renderQuizDriveStatus);
+            NuqthahGoogleAuth.watch(supabaseClient, async (user, error) => {
+                currentUser = user;
+                updateNavUserBadge();
+                if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
+                if (user) {
+                    await NuqthahQuizDriveSync.syncFromDrive(user.email);
+                    updateStartQuizButton();
+                    renderQuizDriveStatus();
+                } else {
+                    renderQuizDriveStatus();
+                }
+                if (!quizAppReady) return;
+                if (user && selectedCourseObj) {
+                    hasFullAccess = await checkCourseAccess(targetCourseIds);
+                } else if (!user) {
+                    hasFullAccess = false;
+                }
+                await resumeGoogleCheckout();
+            });
+            try {
+                currentUser = await NuqthahGoogleAuth.getCurrentUser(supabaseClient);
+            } catch (error) {
+                console.error('Gagal memuat sesi Google:', error);
+                showToast(error.message || 'Sesi akun belum dapat dimuat. Coba muat ulang halaman.', 'error', 'Sesi Akun');
+            }
+            if (currentUser?.email) {
+                await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
+            }
             updateNavUserBadge();
-            initQuizApp();
+            await initQuizApp();
+            quizAppReady = true;
+            updateStartQuizButton();
+            await resumeGoogleCheckout();
         });
     </script>
 </body>

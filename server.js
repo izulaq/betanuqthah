@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { timingSafeEqual } = require('crypto');
 require('dotenv').config();
 const midtransClient = require('midtrans-client');
 const isMidtransProduction = process.env.MIDTRANS_IS_PRODUCTION === 'true';
@@ -11,8 +12,7 @@ const MAX_PDF_SIZE = 4 * 1024 * 1024;
 const MAX_COVER_SIZE = 3 * 1024 * 1024;
 const GDRIVE_COVER_SCRIPT_VERSION = 2;
 const OTP_TTL_MS = 60 * 1000;
-const OTP_WARNING_THRESHOLD = 3;
-const OTP_WARNING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+const OTP_LOGIN_ENABLED = false;
 
 app.use(cors());
 app.use(express.json({ limit: '18mb' }));
@@ -336,7 +336,6 @@ let snap = new midtransClient.Snap({
     clientKey: process.env.MIDTRANS_CLIENT_KEY
 });
 
-// Konfigurasi Pengirim Email (Gmail SMTP)
 const mailTransporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
@@ -362,7 +361,8 @@ function parseBundleIdsFromLink(rawLink) {
 
 async function getPurchasedWhatsAppGroupLinks(courseId, courseData) {
     const rawLink = String(courseData?.link || '');
-    const courseIds = Array.from(new Set((rawLink.startsWith('BUNDLE::')
+    const isBundle = rawLink.startsWith('BUNDLE::');
+    const courseIds = Array.from(new Set((isBundle
         ? parseBundleIdsFromLink(rawLink)
         : [courseId]
     ).filter(id => typeof id === 'string' && id.trim()).map(id => id.trim())));
@@ -373,7 +373,6 @@ async function getPurchasedWhatsAppGroupLinks(courseId, courseData) {
         .select('course_id, title')
         .in('course_id', courseIds);
     if (courseError) throw courseError;
-
     const { data: groups, error: groupError } = await supabaseAdmin
         .from('course_whatsapp_groups')
         .select('course_id, whatsapp_group_link')
@@ -385,7 +384,8 @@ async function getPurchasedWhatsAppGroupLinks(courseId, courseData) {
     return courseIds.flatMap(id => {
         const course = coursesById.get(id);
         const url = String(groupLinksByCourseId.get(id) || '').trim();
-        return url && course ? [{ title: course.title || id, url }] : [];
+        if (!url || !course) return [];
+        return [{ title: course.title || id, url }];
     });
 }
 
@@ -403,7 +403,7 @@ function parseMidtransExpiryTime(value) {
 }
 
 function getLearningUrl(courseId) {
-    const url = new URL('https://test.nuqthahlearning.my.id/halaman_belajar.html');
+    const url = new URL('https://markaz.nuqthahlearning.my.id/halaman_belajar.html');
     url.searchParams.set('course_id', String(courseId));
     return url.toString();
 }
@@ -460,6 +460,392 @@ async function sendFonnteWhatsApp(targetPhone, messageText) {
         return false;
     }
 }
+
+function formatClassReminderTime(startTime) {
+    return new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Africa/Cairo',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+    }).format(new Date(startTime)) + ' CLT';
+}
+
+async function sendFonnteGroupReminder(groupIds, messageText) {
+    const token = process.env.FONNTE_TOKEN;
+    if (!token) throw new Error('FONNTE_TOKEN belum diatur pada environment backend.');
+
+    const response = await fetch('https://api.fonnte.com/send', {
+        method: 'POST',
+        headers: {
+            Authorization: token,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            target: groupIds,
+            message: messageText,
+            countryCode: '0'
+        }),
+        signal: AbortSignal.timeout(10000)
+    });
+
+    let result;
+    try {
+        result = await response.json();
+    } catch (error) {
+        throw new Error(`Respons Fonnte bukan JSON (HTTP ${response.status}).`);
+    }
+    if (!response.ok || result?.status !== true) {
+        throw new Error(result?.detail || result?.reason || `Fonnte gagal mengirim pesan (HTTP ${response.status}).`);
+    }
+    return result;
+}
+
+async function processClassRescheduleNotices() {
+    const now = new Date();
+    const retrySince = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
+    const [{ data: pending, error: pendingError }, { data: expired, error: expiredError }] = await Promise.all([
+        supabaseAdmin
+            .from('class_reschedule_notices')
+            .select('id, course_id, changes, reason')
+            .eq('status', 'pending')
+            .gte('created_at', retrySince)
+            .limit(10),
+        supabaseAdmin
+            .from('class_reschedule_notices')
+            .select('id, course_id, changes, reason')
+            .eq('status', 'processing')
+            .lt('locked_until', now.toISOString())
+            .gte('created_at', retrySince)
+            .limit(10)
+    ]);
+    if (pendingError) throw pendingError;
+    if (expiredError) throw expiredError;
+
+    const noticesById = new Map([...(pending || []), ...(expired || [])].map(notice => [notice.id, notice]));
+    const notices = [...noticesById.values()];
+    if (notices.length === 0) return { sent: 0, skipped: 0, failures: [] };
+
+    const courseIds = [...new Set(notices.map(notice => notice.course_id))];
+    const [{ data: groups, error: groupError }, { data: courses, error: courseError }] = await Promise.all([
+        supabaseAdmin
+            .from('course_whatsapp_groups')
+            .select('course_id, whatsapp_group_id')
+            .in('course_id', courseIds),
+        supabaseAdmin
+            .from('courses')
+            .select('course_id, title')
+            .in('course_id', courseIds)
+    ]);
+    if (groupError) throw groupError;
+    if (courseError) throw courseError;
+
+    const groupsByCourse = new Map((groups || []).map(group => [
+        group.course_id,
+        String(group.whatsapp_group_id || '').split(',').map(id => id.trim()).filter(Boolean)
+    ]));
+    const coursesById = new Map((courses || []).map(course => [course.course_id, course]));
+    let sent = 0;
+    let skipped = 0;
+    const failures = [];
+
+    for (const notice of notices) {
+        const groupIds = groupsByCourse.get(notice.course_id) || [];
+        if (groupIds.length === 0) {
+            skipped++;
+            console.warn(`[CLASS RESCHEDULE] ID grup Fonnte belum diatur untuk materi ${notice.course_id}.`);
+            continue;
+        }
+        if (groupIds.some(groupId => !/^[A-Za-z0-9._-]+@g\.us$/.test(groupId))) {
+            failures.push({ notice_id: notice.id, error: `ID grup Fonnte untuk materi ${notice.course_id} tidak valid.` });
+            continue;
+        }
+
+        const { data: claimed, error: claimError } = await supabaseAdmin.rpc('claim_class_reschedule_notice', {
+            p_notice_id: notice.id
+        });
+        if (claimError) {
+            failures.push({ notice_id: notice.id, error: claimError.message });
+            continue;
+        }
+        if (!claimed) {
+            skipped++;
+            continue;
+        }
+
+        const courseTitle = coursesById.get(notice.course_id)?.title || notice.course_id;
+        const changes = Array.isArray(notice.changes) ? notice.changes.slice(0, 1) : [];
+        const messageLines = [
+            '📢 PEMBERITAHUAN PERUBAHAN JADWAL BIMBEL',
+            `Materi: ${courseTitle}`,
+            ...changes.flatMap(change => [
+                `${change.title || 'Pertemuan'}:`,
+                `Sebelumnya: ${formatClassReminderTime(change.old_start_time)}`,
+                `Jadwal baru: ${formatClassReminderTime(change.new_start_time)}`
+            ]),
+            `Alasan: ${notice.reason}`,
+            'Pengingat akan dikirim mengikuti jadwal baru.'
+        ];
+
+        let messageSent = false;
+        try {
+            await sendFonnteGroupReminder(groupIds.join(','), messageLines.join('\n'));
+            messageSent = true;
+            const { data: updated, error: updateError } = await supabaseAdmin
+                .from('class_reschedule_notices')
+                .update({
+                    status: 'sent',
+                    sent_at: new Date().toISOString(),
+                    locked_until: null,
+                    last_error: null,
+                    updated_at: new Date().toISOString()
+                })
+                .eq('id', notice.id)
+                .eq('status', 'processing')
+                .select('id')
+                .maybeSingle();
+            if (updateError) throw updateError;
+            if (!updated) throw new Error('Status pengumuman tidak dapat disimpan setelah Fonnte menerima pesan.');
+            sent++;
+        } catch (error) {
+            if (!messageSent) {
+                const { error: resetError } = await supabaseAdmin
+                    .from('class_reschedule_notices')
+                    .update({
+                        status: 'pending',
+                        locked_until: null,
+                        last_error: String(error.message || error).slice(0, 1000),
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', notice.id)
+                    .eq('status', 'processing');
+                if (resetError) console.error('[CLASS RESCHEDULE] Gagal mereset status pengumuman:', resetError.message);
+            }
+            failures.push({ notice_id: notice.id, error: error.message });
+        }
+    }
+
+    return { sent, skipped, failures };
+}
+
+app.get('/api/cron/class-reminders', async (req, res) => {
+    const cronSecret = process.env.CRON_SECRET;
+    if (!cronSecret) {
+        return res.status(503).json({ success: false, error: 'CRON_SECRET belum diatur pada environment backend.' });
+    }
+    const expectedAuthorization = Buffer.from(`Bearer ${cronSecret}`);
+    const actualAuthorization = Buffer.from(req.get('authorization') || '');
+    if (actualAuthorization.length !== expectedAuthorization.length
+        || !timingSafeEqual(actualAuthorization, expectedAuthorization)) {
+        return res.status(401).json({ success: false, error: 'Unauthorized.' });
+    }
+    if (!process.env.FONNTE_TOKEN) {
+        return res.status(503).json({ success: false, error: 'FONNTE_TOKEN belum diatur pada environment backend.' });
+    }
+
+    const now = new Date();
+    const reminderTypes = [
+        { type: '60m', minutesBefore: 60, label: '1 jam lagi' },
+        { type: '15m', minutesBefore: 15, label: '15 menit lagi' }
+    ];
+
+    try {
+        const noticeResults = await processClassRescheduleNotices();
+        const dueSchedulesByKey = new Map();
+        for (const reminder of reminderTypes) {
+            const threshold = new Date(now.getTime() + reminder.minutesBefore * 60 * 1000);
+            const windowStart = new Date(threshold.getTime() - 2 * 60 * 1000);
+            const { data, error } = await supabaseAdmin
+                .from('schedules')
+                .select('id, course_id, title, start_time, meeting_link, status')
+                .eq('status', 'scheduled')
+                .gte('start_time', windowStart.toISOString())
+                .lte('start_time', threshold.toISOString());
+            if (error) throw error;
+            for (const schedule of data || []) {
+                dueSchedulesByKey.set(`${schedule.id}:${reminder.type}`, { schedule, reminder });
+            }
+
+            const retrySince = new Date(now.getTime() - 10 * 60 * 1000).toISOString();
+            const [{ data: pendingDeliveries, error: pendingError }, { data: expiredClaims, error: expiredError }] = await Promise.all([
+                supabaseAdmin
+                    .from('class_reminder_deliveries')
+                    .select('schedule_id')
+                    .eq('reminder_type', reminder.type)
+                    .eq('status', 'pending')
+                    .gte('created_at', retrySince),
+                supabaseAdmin
+                    .from('class_reminder_deliveries')
+                    .select('schedule_id')
+                    .eq('reminder_type', reminder.type)
+                    .eq('status', 'processing')
+                    .lt('locked_until', now.toISOString())
+                    .gte('created_at', retrySince)
+            ]);
+            if (pendingError) throw pendingError;
+            if (expiredError) throw expiredError;
+
+            const retryScheduleIds = [...new Set([
+                ...(pendingDeliveries || []).map(delivery => delivery.schedule_id),
+                ...(expiredClaims || []).map(delivery => delivery.schedule_id)
+            ])];
+            if (retryScheduleIds.length > 0) {
+                const { data: retrySchedules, error: retryError } = await supabaseAdmin
+                    .from('schedules')
+                    .select('id, course_id, title, start_time, meeting_link, status')
+                    .in('id', retryScheduleIds)
+                    .eq('status', 'scheduled')
+                    .gt('start_time', now.toISOString());
+                if (retryError) throw retryError;
+                for (const schedule of retrySchedules || []) {
+                    dueSchedulesByKey.set(`${schedule.id}:${reminder.type}`, { schedule, reminder });
+                }
+            }
+        }
+        const dueSchedules = [...dueSchedulesByKey.values()];
+
+        if (dueSchedules.length === 0) {
+            return res.status(noticeResults.failures.length > 0 ? 500 : 200).json({
+                success: noticeResults.failures.length === 0,
+                checked: 0,
+                sent: 0,
+                skipped: 0,
+                reschedule_notices_sent: noticeResults.sent,
+                reschedule_notices_skipped: noticeResults.skipped,
+                failures: noticeResults.failures
+            });
+        }
+
+        const courseIds = [...new Set(dueSchedules.map(({ schedule }) => schedule.course_id))];
+        const [{ data: groups, error: groupError }, { data: courses, error: courseError }] = await Promise.all([
+            supabaseAdmin
+                .from('course_whatsapp_groups')
+                .select('course_id, whatsapp_group_id')
+                .in('course_id', courseIds),
+            supabaseAdmin
+                .from('courses')
+                .select('course_id, title, mode')
+                .in('course_id', courseIds)
+        ]);
+        if (groupError) throw groupError;
+        if (courseError) throw courseError;
+
+        const groupIdsByCourse = new Map((groups || []).map(group => [
+            group.course_id,
+            String(group.whatsapp_group_id || '').split(',').map(id => id.trim()).filter(Boolean)
+        ]));
+        const coursesById = new Map((courses || []).map(course => [course.course_id, course]));
+        let sent = 0;
+        let skipped = 0;
+        const failures = [...noticeResults.failures];
+
+        for (const { schedule, reminder } of dueSchedules) {
+            const groupIds = groupIdsByCourse.get(schedule.course_id) || [];
+            if (groupIds.length === 0) {
+                skipped++;
+                console.warn(`[CLASS REMINDER] ID grup Fonnte belum diatur untuk materi ${schedule.course_id}.`);
+                continue;
+            }
+            if (groupIds.some(groupId => !/^[A-Za-z0-9._-]+@g\.us$/.test(groupId))) {
+                failures.push({
+                    schedule_id: schedule.id,
+                    reminder_type: reminder.type,
+                    error: `ID grup Fonnte untuk materi ${schedule.course_id} tidak valid.`
+                });
+                continue;
+            }
+
+            const { data: claimed, error: claimError } = await supabaseAdmin.rpc('claim_class_reminder', {
+                p_schedule_id: String(schedule.id),
+                p_reminder_type: reminder.type
+            });
+            if (claimError) {
+                failures.push({ schedule_id: schedule.id, reminder_type: reminder.type, error: claimError.message });
+                continue;
+            }
+            if (!claimed) {
+                skipped++;
+                continue;
+            }
+
+            const course = coursesById.get(schedule.course_id);
+            const messageLines = [
+                `🔔 Pengingat bimbel: kelas dimulai ${reminder.label}.`,
+                `Materi: ${course?.title || schedule.course_id}`,
+                `Pertemuan: ${schedule.title}`,
+                `Jadwal: ${formatClassReminderTime(schedule.start_time)}`,
+                course?.mode ? `Mode: ${course.mode}` : '',
+                schedule.meeting_link ? `Link kelas: ${schedule.meeting_link}` : ''
+            ].filter(Boolean);
+
+            let messageSent = false;
+            try {
+                await sendFonnteGroupReminder(groupIds.join(','), messageLines.join('\n'));
+                messageSent = true;
+                const { data: updated, error: updateError } = await supabaseAdmin
+                    .from('class_reminder_deliveries')
+                    .update({
+                        status: 'sent',
+                        sent_at: new Date().toISOString(),
+                        locked_until: null,
+                        last_error: null,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('schedule_id', String(schedule.id))
+                    .eq('reminder_type', reminder.type)
+                    .eq('status', 'processing')
+                    .select('schedule_id')
+                    .maybeSingle();
+                if (updateError) throw updateError;
+                if (!updated) throw new Error('Status pengiriman tidak dapat disimpan setelah Fonnte menerima pesan.');
+                sent++;
+            } catch (error) {
+                if (!messageSent) {
+                    const { error: resetError } = await supabaseAdmin
+                        .from('class_reminder_deliveries')
+                        .update({
+                            status: 'pending',
+                            locked_until: null,
+                            last_error: String(error.message || error).slice(0, 1000),
+                            updated_at: new Date().toISOString()
+                        })
+                        .eq('schedule_id', String(schedule.id))
+                        .eq('reminder_type', reminder.type)
+                        .eq('status', 'processing');
+                    if (resetError) console.error('[CLASS REMINDER] Gagal mereset status pengiriman:', resetError.message);
+                }
+                failures.push({ schedule_id: schedule.id, reminder_type: reminder.type, error: error.message });
+            }
+        }
+
+        if (failures.length > 0) {
+            console.error('[CLASS REMINDER] Sebagian pengingat gagal:', failures);
+            return res.status(500).json({
+                success: false,
+                checked: dueSchedules.length,
+                sent,
+                skipped,
+                reschedule_notices_sent: noticeResults.sent,
+                reschedule_notices_skipped: noticeResults.skipped,
+                failures
+            });
+        }
+        return res.json({
+            success: true,
+            checked: dueSchedules.length,
+            sent,
+            skipped,
+            reschedule_notices_sent: noticeResults.sent,
+            reschedule_notices_skipped: noticeResults.skipped
+        });
+    } catch (error) {
+        console.error('[CLASS REMINDER] Gagal memproses pengingat:', error);
+        return res.status(500).json({ success: false, error: error.message || 'Gagal memproses pengingat kelas.' });
+    }
+});
 
 // ================= HELPER: GRANT ACCESS ANTI-DUPLIKAT =================
 async function grantUserAccessSafely({ userId, userEmail, courseId, orderId }) {
@@ -524,6 +910,7 @@ async function grantTransactionAccessSafely({ userId, userEmail, courseId, order
 app.post('/api/create-transaction', async (req, res) => {
     try {
         const { course_id, price, user_id, user_email } = req.body;
+        const userEmail = String(user_email || '').trim().toLowerCase();
         const orderId = 'NUQTHAH-' + Date.now();
         
         const cleanPrice = parseInt(String(price).replace(/[^0-9]/g, '')) || 10000;
@@ -531,7 +918,7 @@ app.post('/api/create-transaction', async (req, res) => {
         const { data: userData } = await supabaseAdmin
             .from('users')
             .select('*')
-            .eq('email', user_email)
+            .eq('email', userEmail)
             .single();
 
         const { data: courseData } = await supabaseAdmin
@@ -552,7 +939,7 @@ app.post('/api/create-transaction', async (req, res) => {
             },
             customer_details: {
                 first_name: studentName,
-                email: user_email || 'student@nuqthah.com',
+                email: userEmail || 'student@nuqthah.com',
                 phone: studentWa
             },
             callbacks: {
@@ -565,7 +952,7 @@ app.post('/api/create-transaction', async (req, res) => {
         const { error: transactionError } = await supabaseAdmin.from('transactions').insert([{
             order_id: orderId,
             user_id: user_id || userData?.id || null,
-            user_email: user_email || null,
+            user_email: userEmail || null,
             course_id: course_id,
             gross_amount: cleanPrice,
             status: 'pending',
@@ -621,7 +1008,7 @@ app.get('/api/pending-transaction', async (req, res) => {
 
         const { data: transactions, error: transactionsError } = await supabaseAdmin
             .from('transactions')
-            .select('order_id, user_id, user_email, course_id, status, payment_type, gross_amount, snap_token')
+            .select('order_id, user_id, status, payment_type, gross_amount, snap_token')
             .eq('user_email', email)
             .eq('course_id', courseId)
             .in('status', ['pending', 'success'])
@@ -813,10 +1200,11 @@ app.post('/api/midtrans-notification', async (req, res) => {
             return res.status(200).json({ status: 'OK', message: 'Transaksi tidak ditemukan di DB' });
         }
 
+        const userEmail = String(trx.user_email || '').trim().toLowerCase();
         const { data: userData } = await supabaseAdmin
             .from('users')
             .select('*')
-            .eq('email', trx.user_email)
+            .eq('email', userEmail)
             .single();
 
         const { data: courseData } = await supabaseAdmin
@@ -845,7 +1233,7 @@ app.post('/api/midtrans-notification', async (req, res) => {
 
                 await grantTransactionAccessSafely({
                     userId: trx.user_id || userData?.id || null,
-                    userEmail: trx.user_email,
+                    userEmail,
                     courseId: trx.course_id,
                     orderId
                 });
@@ -870,13 +1258,13 @@ Pembayaran Anda telah *BERHASIL* kami terima:
 🧾 *ID Pesanan:* ${orderId}
 ✅ *Status:* LUNAS (Akses Penuh Terbuka)
 
-Seluruh sesi video pembelajaran dan kuis interaktif kini telah aktif untuk akun Anda (${trx.user_email}).
+Seluruh sesi video pembelajaran dan kuis interaktif kini telah aktif untuk akun Anda (${userEmail}).
 
 Silakan mulai belajar melalui tautan berikut:
 👉 ${learningUrl}
 ${groupLinksMessage}
 
-*(Tips: Jika Anda ingin membuka materi di perangkat atau HP lain, cukup klik tombol "Masuk Akun" di pojok kanan atas dan masukkan email Anda untuk menerima kode OTP).*
+*(Tips: Untuk membuka materi di perangkat atau HP lain, masuklah menggunakan Akun Google dengan email yang sama: ${userEmail}.)*
 
 Selamat belajar, semoga ilmunya bermanfaat dan berkah! 🌟
 *#MumtazBarengNuqthah*`;
@@ -932,6 +1320,13 @@ Jika Anda mengalami kesulitan saat melakukan pembayaran, silakan balas pesan ini
 // ================= ROUTE AUTENTIKASI & OTP (MULTI-DEVICE) =================
 
 app.post('/api/send-otp', async (req, res) => {
+    if (!OTP_LOGIN_ENABLED) {
+        return res.status(503).json({
+            success: false,
+            error: 'Login dengan kode OTP sementara dinonaktifkan. Silakan masuk dengan Google.'
+        });
+    }
+
     const { email } = req.body;
     if (!email) {
         return res.status(400).json({ success: false, error: 'Email wajib diisi.' });
@@ -951,60 +1346,77 @@ app.post('/api/send-otp', async (req, res) => {
             });
         }
 
-        const emailForOtp = String(email).trim().toLowerCase();
-        const warningWindowStart = new Date(Date.now() - OTP_WARNING_WINDOW_MS).toISOString();
-        const { data: recentOtps, error: recentOtpsError } = await supabaseAdmin
-            .from('otps')
-            .select('id')
-            .eq('email', emailForOtp)
-            .gte('created_at', warningWindowStart);
-
-        if (recentOtpsError) throw recentOtpsError;
-        const otpRequestsLastWeek = recentOtps?.length || 0;
-
-        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-            throw new Error('Pengiriman email belum dikonfigurasi.');
-        }
-
         const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
         const expiresAt = new Date(Date.now() + OTP_TTL_MS);
 
-        const { error: otpErr } = await supabaseAdmin
+        const { data: otpRecord, error: otpErr } = await supabaseAdmin
             .from('otps')
-            .insert([{ email, code: otpCode, expires_at: expiresAt, used: false }]);
+            .insert([{ email, code: otpCode, expires_at: expiresAt, used: false }])
+            .select('id')
+            .single();
 
         if (otpErr) throw otpErr;
 
-        await mailTransporter.sendMail({
-            from: `"Nuqthah Learning Center" <${process.env.EMAIL_USER}>`,
-            to: email,
-            subject: `${otpCode} adalah Kode Masuk OTP Nuqthah Learning Anda`,
-            html: `
-                <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 16px;">
-                    <h2 style="color: #234B36; margin-top: 0;">Nuqthah Learning Center</h2>
-                    <p style="color: #374151; font-size: 14px;">Assalamu'alaikum <strong>${userExist.name}</strong>,</p>
-                    <p style="color: #374151; font-size: 14px;">Berikut adalah kode OTP untuk masuk dan membuka akses materi pembelajaran Anda:</p>
-                    <div style="background-color: #f3f4f6; padding: 16px; border-radius: 12px; text-align: center; margin: 20px 0;">
-                        <span style="font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #234B36;">${otpCode}</span>
-                    </div>
-                    <p style="color: #6b7280; font-size: 12px;">Kode ini berlaku selama 60 detik. Jangan berikan kode ini kepada siapa pun.</p>
-                </div>
-            `
-        });
+        const successfulChannels = [];
+        const deliveryFailures = [];
+        const greetingName = userExist.name || 'Sahabat Nuqthah';
+        const messageText = `Assalamu'alaikum ${greetingName},\n\nKode OTP untuk masuk ke akun Nuqthah Learning Center Anda: *${otpCode}*\n\nKode ini berlaku selama 60 detik. Jangan berikan kode ini kepada siapa pun.`;
 
-        // Kirim tepat saat permintaan ke-4 pada jendela 7 hari, agar tidak
-        // mengirim peringatan berulang pada setiap permintaan berikutnya.
-        if (otpRequestsLastWeek === OTP_WARNING_THRESHOLD && userExist.whatsapp) {
-            const warningMessage = `Assalamu'alaikum *${userExist.name || 'Sahabat Nuqthah'}*,\n\nKami melihat ada lebih dari 3 permintaan kode OTP untuk akun Anda dalam 7 hari terakhir. Jika ini bukan aktivitas Anda, segera hubungi admin Nuqthah Learning Center. Jangan bagikan kode OTP kepada siapa pun. 🙏`;
-            try {
-                await sendFonnteWhatsApp(userExist.whatsapp, warningMessage);
-            } catch (whatsappError) {
-                // Kegagalan WhatsApp tidak boleh menggagalkan pengiriman OTP melalui email.
-                console.error('[OTP WHATSAPP WARNING] Gagal mengirim peringatan:', whatsappError.message);
-            }
+        await Promise.all([
+            (async () => {
+                if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+                    throw new Error('Konfigurasi email belum lengkap.');
+                }
+                await mailTransporter.sendMail({
+                    from: `"Nuqthah Learning Center" <${process.env.EMAIL_USER}>`,
+                    to: email,
+                    subject: `${otpCode} adalah Kode Masuk OTP Nuqthah Learning Anda`,
+                    text: messageText.replace(/\*/g, '')
+                });
+                successfulChannels.push('email');
+            })().catch(err => {
+                deliveryFailures.push(`email: ${err.message}`);
+            }),
+            (async () => {
+                if (!userExist.whatsapp) {
+                    throw new Error('Nomor WhatsApp belum terdaftar.');
+                }
+                if (!process.env.FONNTE_TOKEN) {
+                    throw new Error('Konfigurasi Fonnte belum tersedia.');
+                }
+                const whatsappResult = await sendFonnteWhatsApp(userExist.whatsapp, messageText);
+                if (!whatsappResult || whatsappResult.status !== true) {
+                    throw new Error(whatsappResult?.detail || whatsappResult?.reason || 'Fonnte gagal mengirim pesan.');
+                }
+                successfulChannels.push('WhatsApp');
+            })().catch(err => {
+                deliveryFailures.push(`WhatsApp: ${err.message}`);
+            })
+        ]);
+
+        if (deliveryFailures.length > 0) {
+            console.warn('[OTP DELIVERY] Kanal pengiriman gagal:', deliveryFailures);
         }
 
-        res.json({ success: true, message: 'Kode OTP berhasil dikirim.' });
+        if (successfulChannels.length === 0) {
+            const { error: invalidateError } = await supabaseAdmin
+                .from('otps')
+                .update({ used: true })
+                .eq('id', otpRecord.id);
+            if (invalidateError) {
+                console.error('Gagal menonaktifkan OTP yang tidak terkirim:', invalidateError);
+            }
+            return res.status(503).json({
+                success: false,
+                error: 'Kode OTP gagal dikirim. Pastikan email atau nomor WhatsApp terdaftar dan layanan pengiriman aktif.'
+            });
+        }
+
+        res.json({
+            success: true,
+            channels: successfulChannels,
+            message: `Kode OTP berhasil dikirim ke ${successfulChannels.join(' dan ')}.`
+        });
     } catch (err) {
         console.error('Error send-otp:', err);
         res.status(500).json({ success: false, error: 'Gagal mengirim kode OTP: ' + err.message });
@@ -1012,6 +1424,13 @@ app.post('/api/send-otp', async (req, res) => {
 });
 
 app.post('/api/verify-otp', async (req, res) => {
+    if (!OTP_LOGIN_ENABLED) {
+        return res.status(503).json({
+            success: false,
+            error: 'Login dengan kode OTP sementara dinonaktifkan. Silakan masuk dengan Google.'
+        });
+    }
+
     const { email, code } = req.body;
     if (!email || !code) {
         return res.status(400).json({ success: false, error: 'Email dan kode OTP wajib diisi.' });
