@@ -1324,12 +1324,37 @@
         let pendingPracticeReset = null;
 
         let playerSyncInterval = null;
+        let lastVideoPushAt = 0;
+        let videoProgressSaveFailed = false;
         let controlsHideTimeout = null;
         let isDraggingTimeline = false;
 
         const urlParams = new URLSearchParams(window.location.search);
         const courseId = urlParams.get('course_id');
         const pendingPaymentStorageKey = `nuqthah_pending_payment_${courseId}`;
+        let recentMaterialRecordedFor = '';
+
+        function recordRecentlyOpenedCourse(user = currentUser) {
+            const email = String(user?.email || '').trim().toLowerCase();
+            if (!email || !courseData || recentMaterialRecordedFor === email) return;
+            try {
+                const key = `nuqthah_recent_materials_${email}`;
+                const history = JSON.parse(localStorage.getItem(key) || '[]');
+                if (!Array.isArray(history) || history.some(item =>
+                    !item || typeof item.courseId !== 'string' || !item.courseId || !Number.isFinite(Date.parse(item.openedAt))
+                )) throw new Error('Format riwayat materi tidak valid.');
+                const updated = [
+                    { courseId: String(courseId), openedAt: new Date().toISOString() },
+                    ...history.filter(item => item.courseId !== String(courseId))
+                ].slice(0, 50);
+                localStorage.setItem(key, JSON.stringify(updated));
+                NuqthahQuizDriveSync.schedulePush(email);
+                recentMaterialRecordedFor = email;
+            } catch (error) {
+                console.error('Gagal menyimpan riwayat materi:', error);
+                showToast('Riwayat materi belum dapat disimpan di perangkat ini.', 'error', 'Riwayat Materi');
+            }
+        }
 
         /* Player UI refs */
         const playerContainer = document.getElementById('nuqthah-player-container');
@@ -1688,6 +1713,17 @@
             } else {
                 moduleLayoutQuery.addListener(updateModuleSidebarPosition);
             }
+            window.addEventListener('pageshow', async event => {
+                if (!event.persisted) return;
+                try {
+                    const user = await NuqthahGoogleAuth.getCurrentUser(supabaseClient);
+                    recentMaterialRecordedFor = '';
+                    recordRecentlyOpenedCourse(user);
+                } catch (error) {
+                    console.error('Gagal memperbarui riwayat materi:', error);
+                    showToast('Riwayat materi belum dapat diperbarui.', 'error', 'Riwayat Materi');
+                }
+            });
 
             if (!courseId) {
                 showToast('Course ID tidak ditemukan. Mengalihkan ke katalog materi...', 'error', 'Kesalahan');
@@ -1695,15 +1731,34 @@
                 return;
             }
             NuqthahQuizDriveSync.onStatusChange(renderPracticeDriveStatus);
+            window.addEventListener('nuqthah:drive-synced', event => {
+                if (!pageReady || event.detail.email !== String(currentUser?.email || '').trim().toLowerCase()) return;
+                loadCompletedModules();
+                renderModulesList();
+                updateModuleWatchProgress(player?.getCurrentTime?.() || 0, player?.getDuration?.() || 0);
+                renderPracticeSection();
+            });
             NuqthahGoogleAuth.watch(supabaseClient, async (user, error) => {
+                const previousEmail = String(currentUser?.email || '').trim().toLowerCase();
+                const nextEmail = String(user?.email || '').trim().toLowerCase();
+                if (pageReady && previousEmail !== nextEmail && !error) {
+                    stopPlayerSync();
+                    if (player?.pauseVideo) player.pauseVideo();
+                    window.location.reload();
+                    return;
+                }
                 currentUser = user;
+                if (user) recordRecentlyOpenedCourse();
+                else recentMaterialRecordedFor = '';
                 updateNavUserBadge();
                 if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
                 if (user) {
+                    NuqthahQuizDriveSync.startAutoSync(user.email);
                     await NuqthahQuizDriveSync.syncFromDrive(user.email);
                     renderPracticeDriveStatus();
                     if (pageReady) renderPracticeSection();
                 } else {
+                    NuqthahQuizDriveSync.stopAutoSync();
                     renderPracticeDriveStatus();
                 }
                 if (!pageReady) return;
@@ -1716,6 +1771,7 @@
                     document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-lock text-amber-700 mr-1"></i> Free Trial';
                 }
                 await resumeGoogleCheckout();
+                loadCompletedModules();
                 renderModulesList();
                 updateModuleWatchProgress();
             });
@@ -1726,6 +1782,7 @@
                 showToast(error.message || 'Sesi akun belum dapat dimuat. Coba muat ulang halaman.', 'error', 'Sesi Akun');
             }
             if (currentUser?.email) {
+                NuqthahQuizDriveSync.startAutoSync(currentUser.email);
                 await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
             }
             updateNavUserBadge();
@@ -1751,6 +1808,7 @@
                 const course = allCourses.find(c => c.course_id === courseId);
                 if (!course) throw new Error('Materi tidak ditemukan.');
                 courseData = course;
+                recordRecentlyOpenedCourse();
 
                 // Simpan map semua course
                 allCourses.forEach(c => {
@@ -2182,13 +2240,17 @@
             return `nuqthah_resume_${courseId}_${modId}`;
         }
 
+        function learningStorageKey(key) {
+            return NuqthahQuizDriveSync.userStorageKey(currentUser?.email, key);
+        }
+
         function getModuleCompletionId(mod, index) {
             return String(mod?.id ?? `${mod?.course_id || courseId}:${index}`);
         }
 
         function loadCompletedModules() {
             try {
-                const stored = JSON.parse(localStorage.getItem(`nuqthah_completed_modules_${courseId}`) || '[]');
+                const stored = JSON.parse(localStorage.getItem(learningStorageKey(`nuqthah_completed_modules_${courseId}`)) || '[]');
                 completedModuleIds = new Set(Array.isArray(stored) ? stored.map(String) : []);
             } catch (error) {
                 console.warn('Daftar sesi selesai tersimpan tidak valid:', error);
@@ -2244,7 +2306,9 @@
             if (completed) completedModuleIds.add(moduleId);
             else completedModuleIds.delete(moduleId);
             try {
-                localStorage.setItem(`nuqthah_completed_modules_${courseId}`, JSON.stringify([...completedModuleIds]));
+                const key = `nuqthah_completed_modules_${courseId}`;
+                localStorage.setItem(learningStorageKey(key), JSON.stringify([...completedModuleIds]));
+                NuqthahQuizDriveSync.recordVideoCompletion(currentUser?.email, key, moduleId, completed);
             } catch (error) {
                 console.error('Gagal menyimpan progres sesi:', error);
                 showToast('Progres sesi belum dapat disimpan di perangkat ini.', 'warning', 'Progres Belum Tersimpan');
@@ -2318,7 +2382,7 @@
             showLoader(true);
 
             const ytId = extractYouTubeId(mod.youtube_url);
-            const savedTime = parseFloat(localStorage.getItem(getResumeKey(mod.id || index))) || 0;
+            const savedTime = parseFloat(localStorage.getItem(learningStorageKey(getResumeKey(mod.id || index)))) || 0;
             updateModuleWatchProgress(savedTime, 0);
 
             if (isYtApiReady || (window.YT && window.YT.Player)) {
@@ -2578,6 +2642,7 @@
                     iconCenterPlay.className = 'fas fa-play ml-0.5 text-xl sm:text-2xl';
                     iconPlayPause.className = 'fas fa-play text-xs sm:text-sm';
                     stopPlayerSync();
+                    NuqthahQuizDriveSync.pushNow(currentUser?.email);
                     showControls();
                     break;
                 case YT.PlayerState.BUFFERING:
@@ -2595,8 +2660,14 @@
                     showControls();
                     const currentMod = currentModules[activeModuleIndex];
                     if (currentMod) {
-                        localStorage.removeItem(getResumeKey(currentMod.id || activeModuleIndex));
+                        try {
+                            NuqthahQuizDriveSync.recordVideoPosition(currentUser?.email, getResumeKey(currentMod.id || activeModuleIndex), null);
+                        } catch (error) {
+                            console.error('Gagal memperbarui posisi video:', error);
+                            showToast('Posisi video belum dapat diperbarui di perangkat ini.', 'warning', 'Progres Belum Tersimpan');
+                        }
                         setModuleCompleted(currentMod, activeModuleIndex, true);
+                        NuqthahQuizDriveSync.pushNow(currentUser?.email);
                         updateModuleWatchProgress(player.getDuration ? player.getDuration() : 0, player.getDuration ? player.getDuration() : 0);
                     }
                     break;
@@ -2788,7 +2859,24 @@
 
                 const currentMod = currentModules[activeModuleIndex];
                 if (currentMod && currentTime > 3) {
-                    localStorage.setItem(getResumeKey(currentMod.id || activeModuleIndex), Math.floor(currentTime));
+                    const key = getResumeKey(currentMod.id || activeModuleIndex);
+                    const position = Math.floor(currentTime);
+                    try {
+                        if (localStorage.getItem(learningStorageKey(key)) !== String(position)) {
+                            NuqthahQuizDriveSync.recordVideoPosition(currentUser?.email, key, position);
+                        }
+                        videoProgressSaveFailed = false;
+                        if (currentUser?.email && Date.now() - lastVideoPushAt >= 15000) {
+                            lastVideoPushAt = Date.now();
+                            NuqthahQuizDriveSync.schedulePush(currentUser.email);
+                        }
+                    } catch (error) {
+                        if (!videoProgressSaveFailed) {
+                            console.error('Gagal menyimpan posisi video:', error);
+                            showToast('Posisi video belum dapat disimpan di perangkat ini.', 'warning', 'Progres Belum Tersimpan');
+                            videoProgressSaveFailed = true;
+                        }
+                    }
                 }
 
                 if (currentMod) {
@@ -3442,7 +3530,7 @@
 
         function getPracticeProgress(courseId) {
             try {
-                return JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${courseId}`) || 'null');
+                return JSON.parse(localStorage.getItem(learningStorageKey(`nuqthah_quiz_progress_${courseId}`)) || 'null');
             } catch (error) {
                 console.warn('Progres latihan tersimpan tidak valid:', error);
                 return null;
@@ -3453,12 +3541,12 @@
             let progress = null;
             let wrongQuestions = [];
             try {
-                progress = JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
+                progress = JSON.parse(localStorage.getItem(learningStorageKey(`nuqthah_quiz_progress_${progressId}`)) || 'null');
             } catch (error) {
                 console.warn('Progres latihan tersimpan tidak valid:', error);
             }
             try {
-                const storedWrongQuestions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
+                const storedWrongQuestions = JSON.parse(localStorage.getItem(learningStorageKey(`nuqthah_quiz_wrong_${progressId}`)) || '[]');
                 if (Array.isArray(storedWrongQuestions)) wrongQuestions = storedWrongQuestions;
             } catch (error) {
                 console.warn('Daftar soal latihan yang salah tidak valid:', error);
@@ -3468,9 +3556,9 @@
 
         function resetPracticeProgress(progressId, normalizedCourseTitle, includeHistory = false) {
             if (!progressId) return;
-            localStorage.removeItem(`nuqthah_quiz_progress_${progressId}`);
-            localStorage.removeItem(`nuqthah_quiz_session_start_${progressId}`);
-            localStorage.removeItem(`nuqthah_quiz_wrong_${progressId}`);
+            localStorage.removeItem(learningStorageKey(`nuqthah_quiz_progress_${progressId}`));
+            localStorage.removeItem(learningStorageKey(`nuqthah_quiz_session_start_${progressId}`));
+            localStorage.removeItem(learningStorageKey(`nuqthah_quiz_wrong_${progressId}`));
 
             if (includeHistory === true && currentUser?.email) {
                 const email = currentUser.email.trim().toLowerCase();
@@ -3508,7 +3596,7 @@
         }
 
         function getPracticeStartScore(courseId) {
-            const storedScore = Number(localStorage.getItem(`nuqthah_quiz_session_start_${courseId}`));
+            const storedScore = Number(localStorage.getItem(learningStorageKey(`nuqthah_quiz_session_start_${courseId}`)));
             return Number.isFinite(storedScore) ? storedScore : 0;
         }
 
@@ -3520,7 +3608,7 @@
 
         function savePracticeProgress(isCompleted = false) {
             if (!activePracticeCourseId) return;
-            localStorage.setItem(`nuqthah_quiz_progress_${activePracticeCourseId}`, JSON.stringify({
+            localStorage.setItem(learningStorageKey(`nuqthah_quiz_progress_${activePracticeCourseId}`), JSON.stringify({
                 lastIndex: pqIndex,
                 currentSession: Math.min(pqTotalSessions, Math.floor(pqIndex / SOAL_PER_SESI) + 1),
                 totalCorrect: pqScore,
@@ -3561,7 +3649,7 @@
 
         function getPracticeWrongQuestions() {
             try {
-                const questions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${activePracticeCourseId}`) || '[]');
+                const questions = JSON.parse(localStorage.getItem(learningStorageKey(`nuqthah_quiz_wrong_${activePracticeCourseId}`)) || '[]');
                 return Array.isArray(questions) ? questions : [];
             } catch (error) {
                 console.warn('Daftar soal latihan yang salah tidak valid:', error);
@@ -3571,7 +3659,7 @@
 
         function savePracticeWrongQuestions(questions) {
             if (activePracticeCourseId) {
-                localStorage.setItem(`nuqthah_quiz_wrong_${activePracticeCourseId}`, JSON.stringify(questions));
+                localStorage.setItem(learningStorageKey(`nuqthah_quiz_wrong_${activePracticeCourseId}`), JSON.stringify(questions));
             }
         }
 
@@ -3603,7 +3691,7 @@
             if (status === 'synced') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700"><i class="fas fa-cloud-check"></i>Tersinkron ke Google Drive</span>';
             } else if (status === 'needs_reconnect') {
-                container.innerHTML = '<button type="button" onclick="reconnectPracticeDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Drive</button>';
+                container.innerHTML = '<button type="button" onclick="reconnectPracticeDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Hubungkan ulang Drive</button>';
             } else if (status === 'syncing') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan...</span>';
             } else if (status === 'error') {
@@ -4031,7 +4119,7 @@
             pqIndex++;
             savePracticeProgress();
             if (activePracticeCourseId) {
-                localStorage.setItem(`nuqthah_quiz_session_start_${activePracticeCourseId}`, String(pqSessionStartScore));
+                localStorage.setItem(learningStorageKey(`nuqthah_quiz_session_start_${activePracticeCourseId}`), String(pqSessionStartScore));
             }
             if (pqIndex < activePracticeQuizzes.length && pqIndex % SOAL_PER_SESI !== 0) {
                 renderPracticeQuestion();
@@ -4048,7 +4136,7 @@
                 if (pqPendingSessionResult.isFinal) savePracticeProgress(true);
                 pqSessionStartScore = pqScore;
                 if (activePracticeCourseId) {
-                    localStorage.setItem(`nuqthah_quiz_session_start_${activePracticeCourseId}`, String(pqScore));
+                    localStorage.setItem(learningStorageKey(`nuqthah_quiz_session_start_${activePracticeCourseId}`), String(pqScore));
                 }
                 showPracticeSessionComplete(session, pqPendingSessionResult.correct, totalInSession, pqPendingSessionResult.isFinal);
             }
