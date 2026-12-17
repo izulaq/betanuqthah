@@ -50,6 +50,12 @@
         const token = session?.provider_token;
         const email = String(session?.user?.email || '').trim().toLowerCase();
         if (!token || !email) return;
+        try {
+            const existing = JSON.parse(localStorage.getItem(DRIVE_TOKEN_KEY) || 'null');
+            if (existing?.token === token && existing?.email === email) return;
+        } catch (error) {
+            console.warn('Token Google Drive tersimpan tidak valid:', error);
+        }
         localStorage.setItem(DRIVE_TOKEN_KEY, JSON.stringify({
             token,
             email,
