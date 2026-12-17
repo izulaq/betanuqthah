@@ -571,7 +571,7 @@
         function getQuizProgress(courseId) {
             const progressId = getQuizProgressId(courseId);
             try {
-                return JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
+                return JSON.parse(localStorage.getItem(quizStorageKey(`nuqthah_quiz_progress_${progressId}`)) || 'null');
             } catch (error) {
                 console.warn('Progres kuis tersimpan tidak valid:', error);
                 return null;
@@ -596,16 +596,20 @@
             return group[0]?.course_id || courseId;
         }
 
+        function quizStorageKey(key) {
+            return NuqthahQuizDriveSync.userStorageKey(currentUser?.email, key);
+        }
+
         function hasQuizProgress(progressId) {
             let progress = null;
             let wrongQuestions = [];
             try {
-                progress = JSON.parse(localStorage.getItem(`nuqthah_quiz_progress_${progressId}`) || 'null');
+                progress = JSON.parse(localStorage.getItem(quizStorageKey(`nuqthah_quiz_progress_${progressId}`)) || 'null');
             } catch (error) {
                 console.warn('Progres kuis tersimpan tidak valid:', error);
             }
             try {
-                const storedWrongQuestions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
+                const storedWrongQuestions = JSON.parse(localStorage.getItem(quizStorageKey(`nuqthah_quiz_wrong_${progressId}`)) || '[]');
                 if (Array.isArray(storedWrongQuestions)) wrongQuestions = storedWrongQuestions;
             } catch (error) {
                 console.warn('Daftar soal yang perlu diulang tidak valid:', error);
@@ -615,9 +619,9 @@
 
         function resetQuizProgress(progressId, normalizedCourseTitle, includeHistory = false) {
             if (!progressId) return;
-            localStorage.removeItem(`nuqthah_quiz_progress_${progressId}`);
-            localStorage.removeItem(`nuqthah_quiz_session_start_${progressId}`);
-            localStorage.removeItem(`nuqthah_quiz_wrong_${progressId}`);
+            localStorage.removeItem(quizStorageKey(`nuqthah_quiz_progress_${progressId}`));
+            localStorage.removeItem(quizStorageKey(`nuqthah_quiz_session_start_${progressId}`));
+            localStorage.removeItem(quizStorageKey(`nuqthah_quiz_wrong_${progressId}`));
 
             if (includeHistory === true && currentUser?.email) {
                 const email = currentUser.email.trim().toLowerCase();
@@ -661,12 +665,12 @@
         }
 
         function getSessionStartScoreStorageKey(courseId) {
-            return `nuqthah_quiz_session_start_${getQuizProgressId(courseId)}`;
+            return quizStorageKey(`nuqthah_quiz_session_start_${getQuizProgressId(courseId)}`);
         }
 
         function saveQuizProgress(courseId, isCompleted = false) {
             const progressId = getQuizProgressId(courseId);
-            localStorage.setItem(`nuqthah_quiz_progress_${progressId}`, JSON.stringify({
+            localStorage.setItem(quizStorageKey(`nuqthah_quiz_progress_${progressId}`), JSON.stringify({
                 lastIndex: currentIndex,
                 currentSession: Math.min(totalSessions, Math.floor(currentIndex / SOAL_PER_SESI) + 1),
                 totalCorrect: score,
@@ -701,7 +705,7 @@
         function getWrongQuestions(courseId) {
             const progressId = getQuizProgressId(courseId);
             try {
-                const questions = JSON.parse(localStorage.getItem(`nuqthah_quiz_wrong_${progressId}`) || '[]');
+                const questions = JSON.parse(localStorage.getItem(quizStorageKey(`nuqthah_quiz_wrong_${progressId}`)) || '[]');
                 return Array.isArray(questions) ? questions : [];
             } catch (error) {
                 console.warn('Daftar soal yang perlu diulang tidak valid:', error);
@@ -711,7 +715,7 @@
 
         function saveWrongQuestions(courseId, questions) {
             const progressId = getQuizProgressId(courseId);
-            if (progressId) localStorage.setItem(`nuqthah_quiz_wrong_${progressId}`, JSON.stringify(questions));
+            if (progressId) localStorage.setItem(quizStorageKey(`nuqthah_quiz_wrong_${progressId}`), JSON.stringify(questions));
         }
 
         function addWrongQuestion(question) {
@@ -746,7 +750,7 @@
             if (status === 'synced') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700"><i class="fas fa-cloud-check"></i>Tersinkron ke Google Drive</span>';
             } else if (status === 'needs_reconnect') {
-                container.innerHTML = '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Drive</button>';
+                container.innerHTML = '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Hubungkan ulang Drive</button>';
             } else if (status === 'syncing') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan...</span>';
             } else if (status === 'error') {
@@ -956,9 +960,15 @@
         async function logoutUser() {
             try {
                 await NuqthahGoogleAuth.signOut(supabaseClient);
+                if (selectedCourseObj) {
+                    closeSessionCompleteModal();
+                    closeQuizResetModal();
+                    resetQuiz();
+                }
                 currentUser = null;
                 hasFullAccess = false;
                 updateNavUserBadge();
+                updateStartQuizButton();
                 showToast('Anda telah keluar dari akun.', 'info', 'Berhasil Keluar');
             } catch (error) {
                 console.error('Gagal keluar dari akun Google:', error);
@@ -1796,15 +1806,31 @@
         document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('course-select').addEventListener('change', updateStartQuizButton);
             NuqthahQuizDriveSync.onStatusChange(renderQuizDriveStatus);
+            window.addEventListener('nuqthah:drive-synced', event => {
+                if (quizAppReady && event.detail.email === String(currentUser?.email || '').trim().toLowerCase()) {
+                    updateStartQuizButton();
+                }
+            });
             NuqthahGoogleAuth.watch(supabaseClient, async (user, error) => {
+                const previousEmail = String(currentUser?.email || '').trim().toLowerCase();
+                const nextEmail = String(user?.email || '').trim().toLowerCase();
+                if (quizAppReady && previousEmail !== nextEmail && selectedCourseObj) {
+                    closeSessionCompleteModal();
+                    closeQuizResetModal();
+                    resetQuiz();
+                    showToast('Akun berubah. Pilih kembali materi untuk melanjutkan kuis.', 'info', 'Akun Berubah');
+                }
                 currentUser = user;
                 updateNavUserBadge();
+                if (quizAppReady && previousEmail !== nextEmail) updateStartQuizButton();
                 if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
                 if (user) {
+                    NuqthahQuizDriveSync.startAutoSync(user.email);
                     await NuqthahQuizDriveSync.syncFromDrive(user.email);
                     updateStartQuizButton();
                     renderQuizDriveStatus();
                 } else {
+                    NuqthahQuizDriveSync.stopAutoSync();
                     renderQuizDriveStatus();
                 }
                 if (!quizAppReady) return;
@@ -1822,6 +1848,7 @@
                 showToast(error.message || 'Sesi akun belum dapat dimuat. Coba muat ulang halaman.', 'error', 'Sesi Akun');
             }
             if (currentUser?.email) {
+                NuqthahQuizDriveSync.startAutoSync(currentUser.email);
                 await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
             }
             updateNavUserBadge();
