@@ -229,93 +229,6 @@
             }
         }
 
-        .nuqthah-player-wrapper.mobile-player-layout {
-            display: flex;
-            flex-direction: column;
-            height: auto;
-            aspect-ratio: auto;
-            overflow: visible;
-            cursor: auto;
-        }
-
-        .mobile-player-layout .video-iframe-layer {
-            position: relative;
-            flex: none;
-            width: 100%;
-            height: auto;
-            min-height: 200px;
-            aspect-ratio: 16 / 9;
-            transform: none;
-            pointer-events: auto !important;
-        }
-
-        .mobile-player-layout .video-iframe-layer iframe {
-            pointer-events: auto !important;
-        }
-
-        .mobile-player-layout #video-click-area {
-            display: none;
-        }
-
-        .mobile-player-layout #player-controls {
-            position: relative;
-            inset: auto;
-            z-index: auto;
-            flex: none;
-            padding-top: 0.5rem;
-            background: #111713;
-            opacity: 1;
-            transform: none;
-            pointer-events: auto;
-        }
-
-        .mobile-player-layout #player-settings-menu:not(.hidden) {
-            position: relative !important;
-            inset: auto !important;
-            z-index: auto;
-            width: 100% !important;
-            max-height: none;
-            margin: 0 !important;
-            border-radius: 0;
-        }
-
-        .mobile-player-layout .player-settings-backdrop {
-            display: none !important;
-        }
-
-        .mobile-player-layout > #player-loader:not(.hidden),
-        .mobile-player-layout > #player-error:not(.hidden) {
-            position: relative;
-            inset: auto;
-            z-index: auto;
-            width: 100%;
-            border-radius: 0;
-            background: #111713;
-        }
-
-        .mobile-player-layout:fullscreen .video-iframe-layer,
-        .mobile-player-layout:-webkit-full-screen .video-iframe-layer,
-        .mobile-player-layout.is-pseudo-fullscreen .video-iframe-layer,
-        .mobile-player-layout.is-forced-landscape .video-iframe-layer {
-            flex: 1 1 auto;
-            min-height: 200px;
-            aspect-ratio: auto;
-        }
-
-        .mobile-player-layout:fullscreen > #player-settings-menu:not(.hidden),
-        .mobile-player-layout:-webkit-full-screen > #player-settings-menu:not(.hidden),
-        .mobile-player-layout.is-pseudo-fullscreen > #player-settings-menu:not(.hidden),
-        .mobile-player-layout.is-forced-landscape > #player-settings-menu:not(.hidden),
-        .mobile-player-layout:fullscreen > #player-error:not(.hidden),
-        .mobile-player-layout:-webkit-full-screen > #player-error:not(.hidden),
-        .mobile-player-layout.is-pseudo-fullscreen > #player-error:not(.hidden),
-        .mobile-player-layout.is-forced-landscape > #player-error:not(.hidden) {
-            flex: 0 1 auto;
-            min-height: 0;
-            max-height: 25%;
-            overflow-y: auto;
-        }
-
         .custom-range {
             -webkit-appearance: none;
             appearance: none;
@@ -1453,26 +1366,6 @@
         const videoQualityHelpGuide = document.getElementById('video-quality-help-guide');
         const videoQualityHelpToggleLabel = document.getElementById('video-quality-help-toggle-label');
         const openNuqthahInLemurButton = document.getElementById('open-nuqthah-in-lemur');
-        const playerControls = document.getElementById('player-controls');
-        const mobilePlayerQuery = window.matchMedia('(max-width: 767px), (pointer: coarse)');
-        const playerUiOrigins = [playerLoader, playerError, playerSettingsMenu].map(element => {
-            const marker = document.createComment('player-ui-position');
-            element.before(marker);
-            return { element, marker };
-        });
-
-        function updateMobilePlayerLayout() {
-            const mobile = mobilePlayerQuery.matches;
-            playerSettingsMenu.classList.add('hidden');
-            playerContainer.classList.remove('settings-open');
-            btnSettings.setAttribute('aria-expanded', 'false');
-            playerContainer.classList.toggle('mobile-player-layout', mobile);
-            playerUiOrigins.forEach(({ element, marker }) => {
-                if (mobile) playerContainer.insertBefore(element, playerControls);
-                else marker.parentNode.insertBefore(element, marker.nextSibling);
-            });
-            updatePlayerScrollMode();
-        }
 
         /* ================================================================
            HELPER PARSE BUNDLING PAKET
@@ -1762,12 +1655,6 @@
 
         document.addEventListener('DOMContentLoaded', async () => {
             initializeVideoQualityGuide();
-            updateMobilePlayerLayout();
-            if (mobilePlayerQuery.addEventListener) {
-                mobilePlayerQuery.addEventListener('change', updateMobilePlayerLayout);
-            } else {
-                mobilePlayerQuery.addListener(updateMobilePlayerLayout);
-            }
             if ('ResizeObserver' in window) {
                 playerResizeObserver = new ResizeObserver(syncYoutubeViewportScale);
                 playerResizeObserver.observe(playerContainer);
@@ -2510,7 +2397,7 @@
             pendingRateRestore = true;
             const playerVars = {
                 autoplay: shouldAutoplay ? 1 : 0,
-                controls: mobilePlayerQuery.matches ? 1 : 0,
+                controls: 0,
                 disablekb: 1,
                 enablejsapi: 1,
                 fs: 0,
@@ -2620,7 +2507,7 @@
                 iframe.setAttribute('allow', allow ? `${allow}; fullscreen` : 'fullscreen');
             }
             iframe.setAttribute('allowfullscreen', '');
-            iframe.tabIndex = mobilePlayerQuery.matches ? 0 : -1;
+            iframe.tabIndex = -1;
         }
 
         function onPlayerReady(event) {
@@ -2635,7 +2522,7 @@
             configurePlayerIframe(event.target.getIframe());
             disablePlayerCaptions();
             syncAvailablePlaybackRates();
-            updatePlaybackQualityLabel('auto');
+            updatePlaybackQualityLabel(player.getPlaybackQuality ? player.getPlaybackQuality() : 'auto');
             updateDurationDisplay();
             const currentVol = playerRestoreSettings?.volume ?? (player.getVolume ? player.getVolume() : 100);
             if (playerRestoreSettings) {
@@ -2789,15 +2676,18 @@
             }
         }
 
+        // YouTube memilih kualitas ABR berdasarkan ukuran iframe (CSS px). Di HP portrait iframe hanya
+        // ~210px sehingga terjebak di 360p. Iframe dirender pada ukuran virtual 1280px lalu
+        // diperkecil dengan transform agar YouTube memilih 720p+ tanpa mengubah tampilan.
         function syncYoutubeViewportScale() {
             const containerWidth = playerContainer.clientWidth;
             const containerHeight = playerContainer.clientHeight;
             const iframeLayer = playerContainer.querySelector('.video-iframe-layer');
             if (!containerWidth || !containerHeight || !iframeLayer) return;
 
-            if (mobilePlayerQuery.matches || containerWidth >= PLAYER_VIRTUAL_WIDTH) {
+            if (containerWidth >= PLAYER_VIRTUAL_WIDTH) {
                 iframeLayer.style.width = '100%';
-                iframeLayer.style.height = mobilePlayerQuery.matches ? '' : '100%';
+                iframeLayer.style.height = '100%';
                 iframeLayer.style.transform = 'none';
             } else {
                 const scale = containerWidth / PLAYER_VIRTUAL_WIDTH;
@@ -2828,7 +2718,7 @@
                 player.getPlayerState() === YT.PlayerState.PLAYING
             );
 
-            if (mobilePlayerQuery.matches || !desktopLandscape) {
+            if (!desktopLandscape) {
                 playerContainer.classList.remove('is-mini-player');
                 removePlayerPlaceholder();
                 syncYoutubeViewportScale();
