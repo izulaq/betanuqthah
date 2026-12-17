@@ -1035,8 +1035,11 @@
 
                 <section id="continue-learning-section" class="mb-4 hidden">
                     <div class="mb-3 flex items-center justify-between gap-3 px-1">
-                        <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i class="fas fa-play-circle text-primary"></i> Lanjutkan Belajar</h2>
-                        <button onclick="navigateApp('kelas-saya')" class="text-xs font-bold text-primary hover:underline">Lihat Semua</button>
+                        <div>
+                            <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i class="fas fa-clock-rotate-left text-primary"></i> Materi Terakhir Dibuka</h2>
+                            <p class="mt-1 text-[10px] text-gray-500">Tersimpan di perangkat dan otomatis disinkronkan saat Drive terhubung.</p>
+                        </div>
+                        <button id="recent-materials-toggle" type="button" onclick="toggleRecentMaterials()" class="hidden text-xs font-bold text-primary hover:underline">Lihat Semua</button>
                     </div>
                     <div id="continue-learning-container" class="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3"></div>
                 </section>
@@ -1156,7 +1159,24 @@
                 <button id="library-tab-pdf" onclick="switchLibraryTab('pdf')" class="border-b-2 border-primary px-4 py-3 text-sm font-bold text-primary">Modul PDF Saya</button>
                 <button id="library-tab-saved" onclick="switchLibraryTab('saved')" class="border-b-2 border-transparent px-4 py-3 text-sm font-bold text-gray-500">Bookmark &amp; Materimu</button>
             </div>
-            <div id="pdf-library-panel"><div id="pdf-library-grid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div><div id="pdf-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada modul PDF pada materi yang Anda miliki.</div></div>
+            <div id="pdf-library-panel">
+                <section id="pdf-library-viewer-section" class="app-surface mb-4 hidden p-4" aria-label="Pembaca modul PDF">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h3 id="pdf-library-viewer-title" class="break-words text-sm font-bold text-gray-800"></h3>
+                            <p id="pdf-library-viewer-course" class="text-xs text-gray-500"></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a id="pdf-library-viewer-download" class="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white"><i class="fas fa-download mr-1"></i> Unduh PDF</a>
+                            <button type="button" onclick="closePdfLibraryViewer()" class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600">Tutup</button>
+                        </div>
+                    </div>
+                    <iframe id="pdf-library-viewer" title="Pembaca modul PDF" class="h-[65vh] min-h-[420px] w-full rounded-xl border border-gray-200" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+                    <p class="mt-2 text-xs text-gray-500">Jika pratinjau tidak tersedia, gunakan tombol Unduh PDF.</p>
+                </section>
+                <div id="pdf-library-grid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+                <div id="pdf-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada modul PDF pada materi yang Anda miliki.</div>
+            </div>
             <div id="saved-library-panel" class="hidden">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3"><p class="text-sm text-gray-500">Bookmark, materi terbuka, dan tautan manual tersimpan di sini.</p><button onclick="toggleLibraryManualForm()" class="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white"><i class="fas fa-plus mr-1"></i>Tambah tautan</button></div>
                 <div class="app-surface mb-4 p-4"><div id="library-manual-form" class="hidden grid gap-2 sm:grid-cols-[1fr_1.5fr_auto]"><input id="library-manual-name" type="text" placeholder="Nama materi" class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><input id="library-manual-link" type="url" placeholder="https://..." class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><button onclick="saveManualMaterialFromLibrary()" class="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white">Simpan</button></div></div>
@@ -1485,37 +1505,45 @@
 
         function parseBundleInfo(course) {
             const { mainPart, metadata } = parseCourseLinkMetadata(course?.link);
+            const pdfs = Array.isArray(metadata.pdfs) && metadata.pdfs.length
+                ? metadata.pdfs : (metadata.pdf ? [metadata.pdf] : []);
             if (mainPart.startsWith('BUNDLE::')) {
                 const withoutPrefix = mainPart.substring(8);
                 const divider = withoutPrefix.indexOf('||');
                 try {
                     const ids = JSON.parse(divider === -1 ? withoutPrefix : withoutPrefix.slice(0, divider));
                     const externalLink = divider === -1 ? '' : withoutPrefix.slice(divider + 2);
-                    return { isBundle: true, bundledIds: Array.isArray(ids) ? ids : [], externalLink, pdf: metadata.pdf || null };
-                } catch (e) { return { isBundle: true, bundledIds: [], externalLink: '', pdf: metadata.pdf || null }; }
+                    return { isBundle: true, bundledIds: Array.isArray(ids) ? ids : [], externalLink, pdf: metadata.pdf || null, pdfs };
+                } catch (e) { return { isBundle: true, bundledIds: [], externalLink: '', pdf: metadata.pdf || null, pdfs }; }
             }
-            return { isBundle: false, bundledIds: [], externalLink: mainPart, pdf: metadata.pdf || null };
+            return { isBundle: false, bundledIds: [], externalLink: mainPart, pdf: metadata.pdf || null, pdfs };
+        }
+
+        function getCoursePdfInfos(bundleInfo) {
+            const storedPdfs = Array.isArray(bundleInfo?.pdfs) && bundleInfo.pdfs.length
+                ? bundleInfo.pdfs : (bundleInfo?.pdf ? [bundleInfo.pdf] : []);
+            const pdfs = storedPdfs
+                .filter(pdf => pdf?.fileId && /^[A-Za-z0-9_-]+$/.test(pdf.fileId))
+                .map(pdf => ({
+                    fileId: pdf.fileId,
+                    name: pdf.name || 'Modul PDF',
+                    viewUrl: `https://drive.google.com/file/d/${encodeURIComponent(pdf.fileId)}/preview`
+                }));
+            if (pdfs.length) return pdfs;
+            try {
+                const url = new URL(bundleInfo?.externalLink || '');
+                if (url.hostname !== 'drive.google.com') return [];
+                const fileId = url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1] || url.searchParams.get('id');
+                return fileId && /^[A-Za-z0-9_-]+$/.test(fileId)
+                    ? [{ fileId, name: 'Modul PDF', viewUrl: `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview` }]
+                    : [];
+            } catch (error) {
+                return [];
+            }
         }
 
         function getCoursePdfInfo(bundleInfo) {
-            const storedPdf = bundleInfo?.pdf;
-            if (storedPdf?.fileId && /^[A-Za-z0-9_-]+$/.test(storedPdf.fileId)) {
-                return {
-                    fileId: storedPdf.fileId,
-                    name: storedPdf.name || 'Modul PDF',
-                    viewUrl: `https://drive.google.com/file/d/${encodeURIComponent(storedPdf.fileId)}/preview`
-                };
-            }
-            try {
-                const url = new URL(bundleInfo?.externalLink || '');
-                if (url.hostname !== 'drive.google.com') return null;
-                const fileId = url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1] || url.searchParams.get('id');
-                return fileId && /^[A-Za-z0-9_-]+$/.test(fileId)
-                    ? { fileId, name: 'Modul PDF', viewUrl: `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview` }
-                    : null;
-            } catch (error) {
-                return null;
-            }
+            return getCoursePdfInfos(bundleInfo)[0] || null;
         }
 
         function escapeHtml(str) {
@@ -1712,6 +1740,9 @@
                 currentUser = null;
                 isLoggedIn = false;
                 sessionStorage.removeItem('nuqthah_welcome_shown');
+                closePdfLibraryViewer();
+                libraryPdfItems = [];
+                if (activeAppView === 'pdf-saya') renderLibrary();
                 updateAuthUI();
                 showToast('Tidak dapat keluar dari akun. Silakan coba lagi.', 'error', 'Gagal Keluar');
                 return;
@@ -1719,6 +1750,8 @@
             currentUser = null;
             isLoggedIn = false;
             sessionStorage.removeItem('nuqthah_welcome_shown');
+            closePdfLibraryViewer();
+            libraryPdfItems = [];
 
             // LANGSUNG KOSONGKAN TAMPILAN DRAWER SAAT LOGOUT
             savedItems = [];
@@ -1802,6 +1835,8 @@
                     scheduleDashboardRefresh();
                 } else if (event.key?.startsWith('nuqthah_quiz_history_')) {
                     renderQuizEvaluation();
+                } else if (event.key === `nuqthah_recent_materials_${String(currentUser?.email || '').trim().toLowerCase()}`) {
+                    renderDashboardWidgets();
                 }
             });
         }
@@ -2173,6 +2208,13 @@
         // ================================================================
         // RENDER DASHBOARD WIDGETS
         // ================================================================
+        let showAllRecentMaterials = false;
+
+        function toggleRecentMaterials() {
+            showAllRecentMaterials = !showAllRecentMaterials;
+            renderDashboardWidgets();
+        }
+
         function renderDashboardWidgets() {
             const statPurchased = document.getElementById('stat-purchased');
             const continueSection = document.getElementById('continue-learning-section');
@@ -2229,26 +2271,45 @@
             if (ownedBadge) ownedBadge.textContent = String(purchasedItems.length);
             updateNotificationIndicator();
 
-            if (purchasedItems.length > 0 && isLoggedIn) {
+            const recentToggle = document.getElementById('recent-materials-toggle');
+            if (isLoggedIn && currentUser?.email) {
                 continueSection.classList.remove('hidden');
                 continueContainer.innerHTML = '';
-                const recentItems = [...purchasedItems].sort((a, b) => {
-                    const dateFor = item => {
-                        const course = allCourses.find(entry => String(entry.course_id) === String(item.course_id));
-                        return Date.parse(course?.created_at || item.created_at || item.updated_at || '') || 0;
-                    };
-                    return dateFor(b) - dateFor(a);
-                }).slice(0, 4);
+                let recentItems = [];
+                let historyError = false;
+                try {
+                    const email = currentUser.email.trim().toLowerCase();
+                    const history = JSON.parse(localStorage.getItem(`nuqthah_recent_materials_${email}`) || '[]');
+                    if (!Array.isArray(history) || history.some(item =>
+                        !item || typeof item.courseId !== 'string' || !item.courseId || !Number.isFinite(Date.parse(item.openedAt))
+                    )) throw new Error('Format riwayat materi tidak valid.');
+                    recentItems = history
+                        .sort((a, b) => Date.parse(b.openedAt) - Date.parse(a.openedAt))
+                        .map(item => {
+                            const course = allCourses.find(entry => String(entry.course_id) === item.courseId);
+                            return course ? { ...course, openedAt: item.openedAt } : null;
+                        })
+                        .filter(Boolean);
+                } catch (error) {
+                    console.error('Gagal membaca riwayat materi:', error);
+                    historyError = true;
+                }
 
-                recentItems.forEach(item => {
+                recentToggle.classList.toggle('hidden', recentItems.length <= 4);
+                recentToggle.textContent = showAllRecentMaterials ? 'Tampilkan Lebih Sedikit' : 'Lihat Semua';
+                if (!recentItems.length) {
+                    continueContainer.innerHTML = `<p class="col-span-full rounded-xl border border-dashed border-gray-200 bg-white p-4 text-xs text-gray-500">${historyError ? 'Riwayat materi belum dapat dibaca di perangkat ini.' : 'Belum ada riwayat. Buka materi dari katalog untuk mulai mencatat riwayat.'}</p>`;
+                }
+
+                (showAllRecentMaterials ? recentItems : recentItems.slice(0, 4)).forEach(item => {
                     const card = document.createElement('a');
-                    card.href = item.link || `halaman_belajar.html?course_id=${item.course_id}`;
+                    card.href = courseLearningUrl(item.course_id);
                     card.className = 'app-surface group flex min-w-0 items-center gap-3 p-3 transition-all hover:shadow-md';
-                    const course = allCourses.find(entry => String(entry.course_id) === String(item.course_id));
-                    const mode = course?.mode || item.mode || 'Online';
-                    const instructor = course?.instructor || item.instructor || '';
-                    const meetingValue = String(course?.meetings || item.meetings || '').replace(/\s*pertemuan\s*$/i, '').trim();
+                    const mode = item.mode || 'Online';
+                    const instructor = item.instructor || '';
+                    const meetingValue = String(item.meetings || '').replace(/\s*pertemuan\s*$/i, '').trim();
                     const detail = [instructor, meetingValue && meetingValue !== '-' ? `${meetingValue} pertemuan` : ''].filter(Boolean).join(' · ');
+                    const openedAt = new Date(item.openedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
                     card.innerHTML = `
                         <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
                             <img src="${escapeHtml(item.image || DEFAULT_IMG)}" alt="${escapeHtml(item.title || 'Materi')}" loading="lazy" class="w-full h-full object-cover">
@@ -2258,11 +2319,12 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="mb-1 flex flex-wrap items-center gap-1">
-                                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">Terbuka</span>
+                                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">${purchasedCourseIds.has(item.course_id) ? 'Terbuka' : 'Trial'}</span>
                                 <span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">${escapeHtml(mode)}</span>
                             </div>
                             <h4 class="text-xs font-bold text-gray-800 line-clamp-2 leading-tight">${escapeHtml(item.title)}</h4>
                             ${detail ? `<p class="mt-1 truncate text-[10px] text-gray-500">${escapeHtml(detail)}</p>` : ''}
+                            <p class="mt-1 text-[10px] text-gray-500">Dibuka ${escapeHtml(openedAt)}</p>
                             <div class="mt-2 text-[10px] font-bold text-primary">Lanjut <span aria-hidden="true">→</span>
                             </div>
                         </div>
@@ -2596,7 +2658,7 @@
             const badge = status === 'synced'
                 ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700"><i class="fas fa-cloud"></i>Google Drive tersinkron</span>'
                 : status === 'needs_reconnect'
-                    ? '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Google Drive</button>'
+                    ? '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Hubungkan ulang Google Drive</button>'
                     : status === 'syncing'
                         ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-semibold text-sky-700"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan Drive...</span>'
                         : status === 'error'
@@ -2606,7 +2668,7 @@
                 const dashboardBadge = status === 'synced'
                     ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700"><i class="fas fa-cloud"></i>Google Drive tersinkron</span>'
                     : status === 'needs_reconnect'
-                        ? '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Google Drive</button>'
+                        ? '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Hubungkan ulang Google Drive</button>'
                         : status === 'syncing'
                             ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-1 text-[10px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan Drive...</span>'
                             : status === 'error'
@@ -2619,7 +2681,7 @@
             if (status === 'synced') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700"><i class="fas fa-cloud"></i>Tersinkron ke Google Drive</span>';
             } else if (status === 'needs_reconnect') {
-                container.innerHTML = '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Sinkronkan Google Drive</button>';
+                container.innerHTML = '<button type="button" onclick="reconnectQuizDrive()" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"><i class="fas fa-rotate mr-1"></i>Hubungkan ulang Google Drive</button>';
             } else if (status === 'syncing') {
                 container.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-[11px] font-semibold text-gray-600"><i class="fas fa-spinner fa-spin"></i>Menyinkronkan...</span>';
             } else if (status === 'error') {
@@ -3307,18 +3369,71 @@
             document.getElementById('library-manual-form')?.classList.toggle('hidden');
         }
 
+        let libraryPdfItems = [];
+        let activeLibraryPdfFileId = null;
+
+        function pdfLibraryDownloadUrl(pdf) {
+            const params = new URLSearchParams({ fileId: pdf.fileId, fileName: pdf.name || 'Modul.pdf' });
+            return `${BACKEND_BASE_URL}/api/download-google-drive?${params.toString()}`;
+        }
+
+        function closePdfLibraryViewer() {
+            activeLibraryPdfFileId = null;
+            document.getElementById('pdf-library-viewer').removeAttribute('src');
+            document.getElementById('pdf-library-viewer-section').classList.add('hidden');
+            document.getElementById('pdf-library-viewer-download').removeAttribute('href');
+        }
+
+        function openPdfLibraryViewer(index) {
+            const item = libraryPdfItems[index];
+            if (!item || !isLoggedIn || !purchasedCourseIds.has(item.courseId)) return;
+            activeLibraryPdfFileId = item.fileId;
+            document.getElementById('pdf-library-viewer-title').textContent = item.name;
+            document.getElementById('pdf-library-viewer-course').textContent = item.courseTitle;
+            document.getElementById('pdf-library-viewer-download').href = pdfLibraryDownloadUrl(item);
+            const viewer = document.getElementById('pdf-library-viewer');
+            viewer.src = item.viewUrl;
+            viewer.title = `Pembaca PDF ${item.name}`;
+            const section = document.getElementById('pdf-library-viewer-section');
+            section.classList.remove('hidden');
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function renderLibrary() {
             const pdfGrid = document.getElementById('pdf-library-grid');
             const pdfEmpty = document.getElementById('pdf-library-empty');
             const savedGrid = document.getElementById('saved-library-grid');
             const savedEmpty = document.getElementById('saved-library-empty');
             if (!pdfGrid || !savedGrid) return;
-            const pdfCourses = allCourses.filter(course => purchasedCourseIds.has(course.course_id) && getCoursePdfInfo(parseBundleInfo(course)));
-            pdfGrid.innerHTML = pdfCourses.map(course => {
-                const pdf = getCoursePdfInfo(parseBundleInfo(course));
-                return `<a href="${courseLearningUrl(course.course_id)}" class="app-surface flex items-center gap-3 p-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"><i class="fas fa-file-pdf"></i></span><span class="min-w-0 flex-1"><strong class="block truncate text-sm text-gray-800">${escapeHtml(course.title)}</strong><small class="block truncate text-xs text-gray-500">${escapeHtml(pdf.name)} · Buka ruang belajar</small></span><i class="fas fa-arrow-right text-xs text-primary"></i></a>`;
+            const seenFileIds = new Set();
+            libraryPdfItems = [];
+            if (isLoggedIn && currentUser?.email) {
+                allCourses.filter(course => purchasedCourseIds.has(course.course_id)).forEach(course => {
+                    getCoursePdfInfos(parseBundleInfo(course)).forEach(pdf => {
+                        if (seenFileIds.has(pdf.fileId)) return;
+                        seenFileIds.add(pdf.fileId);
+                        libraryPdfItems.push({ ...pdf, courseId: course.course_id, courseTitle: course.title || 'Materi' });
+                    });
+                });
+            }
+            if (activeLibraryPdfFileId && !libraryPdfItems.some(item => item.fileId === activeLibraryPdfFileId)) {
+                closePdfLibraryViewer();
+            }
+            pdfGrid.innerHTML = libraryPdfItems.map((item, index) => {
+                const name = escapeHtml(item.name);
+                return `<article class="app-surface flex min-w-0 flex-col gap-3 p-4">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"><i class="fas fa-file-pdf"></i></span>
+                        <span class="min-w-0"><strong class="block truncate text-sm text-gray-800">${escapeHtml(item.courseTitle)}</strong><small class="block truncate text-xs text-gray-500" title="${name}">${name}</small></span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-library-pdf-open="${index}" aria-label="Baca ${name}" class="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white"><i class="fas fa-book-open mr-1"></i> Baca PDF</button>
+                        <a href="${escapeHtml(pdfLibraryDownloadUrl(item))}" aria-label="Unduh ${name}" class="rounded-lg border border-primary px-3 py-2 text-xs font-bold text-primary"><i class="fas fa-download mr-1"></i> Unduh</a>
+                    </div>
+                </article>`;
             }).join('');
-            if (pdfEmpty) pdfEmpty.classList.toggle('hidden', pdfCourses.length > 0);
+            pdfGrid.querySelectorAll('[data-library-pdf-open]').forEach(button => button.addEventListener('click', () => openPdfLibraryViewer(Number(button.dataset.libraryPdfOpen))));
+            if (pdfEmpty) pdfEmpty.classList.toggle('hidden', libraryPdfItems.length > 0);
             savedGrid.innerHTML = savedItems.map(item => `<article class="app-surface flex min-w-0 items-center gap-3 p-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary/5 text-primary">${item.image ? `<img src="${escapeHtml(item.image)}" alt="" class="h-full w-full object-cover">` : '<i class="fas fa-link"></i>'}</span><span class="min-w-0 flex-1"><strong class="block truncate text-sm text-gray-800">${escapeHtml(item.title)}</strong><small class="block truncate text-xs text-gray-500">${item.purchased ? 'Materi terbuka' : 'Bookmark / tautan manual'}</small></span><span class="flex shrink-0 gap-1"><a href="${escapeHtml(safeMaterialHref(item.link || courseLearningUrl(item.course_id)))}" class="rounded-lg bg-primary px-2.5 py-2 text-[10px] font-bold text-white">${item.purchased ? 'Buka' : 'Lihat'}</a>${item.purchased ? '' : `<button type="button" data-library-edit="${escapeHtml(item.id)}" class="rounded-lg border border-gray-200 px-2.5 py-2 text-[10px] font-bold text-gray-600" aria-label="Edit ${escapeHtml(item.title)}"><i class="fas fa-pen"></i></button><button type="button" data-library-remove="${escapeHtml(item.id)}" class="rounded-lg border border-red-100 px-2.5 py-2 text-[10px] font-bold text-red-600" aria-label="Hapus ${escapeHtml(item.title)}"><i class="fas fa-trash"></i></button>`}</span></article>`).join('');
             if (savedEmpty) savedEmpty.classList.toggle('hidden', savedItems.length > 0);
             savedGrid.querySelectorAll('[data-library-edit]').forEach(button => button.addEventListener('click', () => {
@@ -3455,13 +3570,28 @@
             window.setInterval(updateDashboardClock, 1000);
             setupDashboardRefreshListeners();
             NuqthahQuizDriveSync.onStatusChange(renderQuizDriveStatus);
+            window.addEventListener('nuqthah:drive-synced', event => {
+                if (!dashboardInitialized || event.detail.email !== String(currentUser?.email || '').trim().toLowerCase()) return;
+                renderDashboardWidgets();
+            });
             NuqthahGoogleAuth.watch(supabaseClient, async (user, error) => {
+                const previousEmail = String(currentUser?.email || '').trim().toLowerCase();
+                const nextEmail = String(user?.email || '').trim().toLowerCase();
                 currentUser = user;
                 isLoggedIn = Boolean(user);
+                if (previousEmail !== nextEmail) {
+                    purchasedCourseIds.clear();
+                    closePdfLibraryViewer();
+                    libraryPdfItems = [];
+                    if (activeAppView === 'pdf-saya') renderLibrary();
+                }
                 updateAuthUI();
                 if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
                 if (user) {
+                    NuqthahQuizDriveSync.startAutoSync(user.email);
                     await NuqthahQuizDriveSync.syncFromDrive(user.email);
+                } else {
+                    NuqthahQuizDriveSync.stopAutoSync();
                 }
                 renderQuizEvaluation();
                 if (!dashboardInitialized) return;
@@ -3474,6 +3604,7 @@
             });
             await checkSession();
             if (currentUser?.email) {
+                NuqthahQuizDriveSync.startAutoSync(currentUser.email);
                 await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
                 renderQuizEvaluation();
             }
