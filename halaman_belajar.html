@@ -18,12 +18,13 @@
     <script src="./pwa-install.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Midtrans Snap JS -->
-    <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-bgr.FUM3wElPD9oBvn8q4mei"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -38,8 +39,22 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; background: #F6F7F4; color: #182420; }
-        h1, h2, h3, h4, h5, h6, button { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F6F7F4;
+            color: #182420;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        button {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
         #nuqthah-player-container {
             position: relative;
             width: 100%;
@@ -48,6 +63,7 @@
             background: #000;
             overflow: hidden;
         }
+
         #access-loading-overlay {
             position: fixed;
             inset: 0;
@@ -164,6 +180,23 @@
             -webkit-user-select: none;
         }
 
+        .nuqthah-quality-banner {
+            animation: nuqthah-quality-banner-in 260ms ease-out both;
+            pointer-events: auto;
+        }
+
+        @keyframes nuqthah-quality-banner-in {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .nuqthah-player-wrapper:fullscreen,
         .nuqthah-player-wrapper:-webkit-full-screen {
             border-radius: 0 !important;
@@ -223,6 +256,7 @@
         }
 
         @media (max-width: 359px) {
+
             #nuqthah-player-container,
             .nuqthah-player-wrapper {
                 min-height: 0;
@@ -529,7 +563,8 @@
     <!-- Top Navigation -->
     <nav
         class="learning-top-nav sticky top-0 z-50 h-14 bg-white/95 text-[#1E4D3E] border-b border-[#E6EBE8] backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-2 shadow-sm">
-        <a href="index.html" class="flex min-w-0 flex-1 items-center gap-2 font-bold text-xs sm:text-sm text-[#1E4D3E] hover:text-[#15372C]">
+        <a href="index.html"
+            class="flex min-w-0 flex-1 items-center gap-2 font-bold text-xs sm:text-sm text-[#1E4D3E] hover:text-[#15372C]">
             <i class="fas fa-arrow-left shrink-0"></i>
             <span class="sm:hidden">Kembali</span>
             <span class="hidden sm:inline">Kembali ke Katalog</span>
@@ -565,200 +600,252 @@
 
         <div id="course-content-column" class="lg:col-span-2 space-y-6">
 
-            <section id="learning-player-card" class="overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white shadow-sm">
-            <div id="nuqthah-player-container" class="nuqthah-player-wrapper group">
-
-                <div class="video-iframe-layer">
-                    <div id="youtube-player"></div>
-                </div>
-
-                <div id="video-click-area"
-                    class="absolute inset-0 z-10 flex items-center justify-center cursor-pointer">
-
-                    <div id="player-loader"
-                        class="hidden flex-col items-center gap-2 rounded-2xl bg-black/60 p-4 backdrop-blur-sm">
-                        <span class="access-skeleton-bar-dark h-3 w-28 rounded" aria-hidden="true"></span>
-                        <span class="sr-only">Memuat video...</span>
-                    </div>
-
-                    <div id="player-center-controls"
-                        class="player-center-controls pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-                        <div class="flex items-center justify-center gap-5 sm:gap-7">
-                            <button id="btn-center-back" type="button" title="Mundur 10 detik"
-                                class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
-                                <span class="flex flex-col items-center leading-none"><i class="fas fa-rotate-left text-xs"></i><span class="mt-0.5 text-[9px] font-bold">10</span></span>
-                            </button>
-                            <button id="center-play-btn" type="button" aria-label="Putar Video"
-                                class="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/25 bg-[#1E4D3E]/95 text-white shadow-xl transition hover:bg-[#15372C] sm:h-16 sm:w-16">
-                                <i id="icon-center-play" class="fas fa-play ml-0.5 text-xl sm:text-2xl"></i>
-                            </button>
-                            <button id="btn-center-forward" type="button" title="Maju 10 detik"
-                                class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
-                                <span class="flex flex-col items-center leading-none"><i class="fas fa-rotate-right text-xs"></i><span class="mt-0.5 text-[9px] font-bold">10</span></span>
-                            </button>
+            <section id="learning-player-card"
+                class="overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white shadow-sm">
+                <div id="nuqthah-player-container" class="nuqthah-player-wrapper group">
+                    <div id="nuqthah-video-quality-banner"
+                        class="nuqthah-quality-banner hidden absolute left-2 right-2 top-2 z-[35] flex items-center justify-between gap-2 rounded-lg border border-white/20 bg-black/80 px-2.5 py-2 text-[10px] font-semibold text-white shadow-lg backdrop-blur-sm sm:left-3 sm:right-auto sm:max-w-[calc(100%-1.5rem)] sm:text-xs">
+                        <span id="nuqthah-video-quality-banner-text" class="min-w-0"></span>
+                        <div class="flex shrink-0 items-center gap-1.5">
+                            <button id="nuqthah-video-quality-banner-action" type="button"
+                                class="rounded-md bg-amber-400 px-2 py-1 text-[10px] font-bold text-amber-950 hover:bg-amber-300"></button>
+                            <button id="nuqthah-video-quality-banner-close" type="button"
+                                aria-label="Tutup pesan kualitas video"
+                                class="flex h-6 w-6 items-center justify-center rounded-md text-base leading-none text-white/80 hover:bg-white/10 hover:text-white">&times;</button>
                         </div>
                     </div>
 
-                    <div id="player-error"
-                        class="hidden flex-col items-center justify-center text-center p-6 bg-black/90 inset-0 absolute z-30">
-                        <i class="fas fa-exclamation-triangle text-amber-400 text-3xl sm:text-4xl mb-3"></i>
-                        <h4 class="text-white font-bold text-sm sm:text-base mb-1">Video Tidak Dapat Diputar</h4>
-                        <p id="player-error-msg" class="text-gray-300 text-xs max-w-md mb-4">Terjadi kesalahan saat
-                            memuat sumber video pembelajaran ini.</p>
-                        <button onclick="retryLoadVideo()"
-                            class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
-                            <i class="fas fa-redo mr-1"></i> Coba Muat Ulang
-                        </button>
-                    </div>
-                </div>
-
-                <div id="player-controls"
-                    class="player-controls-bar absolute bottom-0 left-0 right-0 z-20 flex flex-col gap-1 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-3 pt-8 pb-2.5 sm:px-4">
-
-                    <div class="relative flex h-5 w-full items-center">
-                        <div class="player-progress-track absolute left-0 right-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full">
-                            <div id="player-buffer-progress" class="absolute inset-y-0 left-0 bg-white/70" style="width:0%"></div>
-                            <div id="player-played-progress" class="absolute inset-y-0 left-0 bg-[#C9A227]" style="width:0%"></div>
-                        </div>
-                        <input id="progress-slider" type="range" min="0" max="100" step="0.1" value="0"
-                            aria-label="Timeline Video" class="custom-range relative z-10 w-full">
+                    <div class="video-iframe-layer">
+                        <div id="youtube-player"></div>
                     </div>
 
-                    <div class="flex w-full items-center justify-between gap-1.5 text-white sm:gap-2">
-                        <div class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
+                    <div id="video-click-area"
+                        class="absolute inset-0 z-10 flex items-center justify-center cursor-pointer">
 
-                            <button id="btn-play-pause" type="button" title="Putar / Jeda (Spasi)"
-                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9">
-                                <i id="icon-play-pause" class="fas fa-play text-xs sm:text-sm"></i>
-                            </button>
-
-                            <button id="btn-skip-back" type="button" title="Mundur 10 Detik (Panah Kiri)"
-                                class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
-                                <i class="fas fa-undo-alt mr-0.5"></i>10
-                            </button>
-
-                            <button id="btn-skip-forward" type="button" title="Maju 10 Detik (Panah Kanan)"
-                                class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
-                                10<i class="fas fa-redo-alt ml-0.5"></i>
-                            </button>
-
-                            <div class="ml-1 truncate font-mono text-[10px] tabular-nums text-gray-200 sm:ml-2 sm:text-xs">
-                                <span id="time-current">00:00</span> <span class="text-gray-400">/</span> <span
-                                    id="time-duration">00:00</span>
-                            </div>
+                        <div id="player-loader"
+                            class="hidden flex-col items-center gap-2 rounded-2xl bg-black/60 p-4 backdrop-blur-sm">
+                            <span class="access-skeleton-bar-dark h-3 w-28 rounded" aria-hidden="true"></span>
+                            <span class="sr-only">Memuat video...</span>
                         </div>
 
-                        <div class="ml-1 flex shrink-0 items-center gap-1 sm:gap-1.5">
-                            <div class="relative">
-                                <div id="player-settings-menu"
-                                    class="player-settings-menu hidden absolute bottom-full right-0 z-30 mb-2 w-64 rounded-xl border border-white/15 bg-[#111713]/95 p-3 text-white shadow-2xl backdrop-blur-md">
-                                    <label for="speed-select" class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-white/65">Kecepatan Putar</label>
-                                    <select id="speed-select" aria-label="Kecepatan Putar"
-                                        class="mb-3 w-full rounded-lg border border-white/15 bg-[#1E4D3E] px-2.5 py-2 text-xs font-bold text-white focus:outline-none">
-                                        <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
-                                    </select>
-                                    <div class="mb-3 rounded-lg bg-white/10 px-2.5 py-2">
-                                        <p class="text-[9px] font-bold uppercase tracking-wide text-white/55">Kualitas Video</p>
-                                        <p id="player-quality-label" class="mt-0.5 text-xs font-semibold">Otomatis · Menunggu video</p>
-                                    </div>
-                                    <a href="#video-quality-help-button" class="mb-3 block text-[10px] font-semibold text-amber-300 underline underline-offset-2">Video buram? Buka panduan kualitas</a>
-                                    <div class="border-t border-white/15 pt-2.5">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="text-[10px] font-bold uppercase tracking-wide text-white/65">Suara</span>
-                                            <button id="btn-mute" type="button" title="Suara / Bisu (M)" aria-label="Bisu"
-                                                class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white/20">
-                                                <i id="icon-volume" class="fas fa-volume-up text-xs"></i>
-                                            </button>
-                                        </div>
-                                        <input id="volume-slider" type="range" min="0" max="100" value="100"
-                                            aria-label="Volume Suara" class="custom-range mt-1 h-6 w-full">
-                                        <p id="ios-volume-note" class="hidden mt-1 text-[10px] leading-relaxed text-white/65">Di iPhone/iPad, volume mengikuti tombol fisik perangkat.</p>
-                                    </div>
-                                </div>
-                                <div class="player-settings-backdrop" aria-hidden="true"></div>
-                                <button id="btn-settings" type="button" aria-label="Pengaturan pemutar" aria-expanded="false" title="Pengaturan"
-                                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 sm:h-9 sm:w-9">
-                                    <i class="fas fa-cog text-xs sm:text-sm"></i>
+                        <div id="player-center-controls"
+                            class="player-center-controls pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                            <div class="flex items-center justify-center gap-5 sm:gap-7">
+                                <button id="btn-center-back" type="button" title="Mundur 10 detik"
+                                    class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
+                                    <span class="flex flex-col items-center leading-none"><i
+                                            class="fas fa-rotate-left text-xs"></i><span
+                                            class="mt-0.5 text-[9px] font-bold">10</span></span>
+                                </button>
+                                <button id="center-play-btn" type="button" aria-label="Putar Video"
+                                    class="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/25 bg-[#1E4D3E]/95 text-white shadow-xl transition hover:bg-[#15372C] sm:h-16 sm:w-16">
+                                    <i id="icon-center-play" class="fas fa-play ml-0.5 text-xl sm:text-2xl"></i>
+                                </button>
+                                <button id="btn-center-forward" type="button" title="Maju 10 detik"
+                                    class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75 sm:h-12 sm:w-12">
+                                    <span class="flex flex-col items-center leading-none"><i
+                                            class="fas fa-rotate-right text-xs"></i><span
+                                            class="mt-0.5 text-[9px] font-bold">10</span></span>
                                 </button>
                             </div>
+                        </div>
 
-                            <button id="btn-rotate" type="button" title="Putar Layar Lanskap" aria-label="Putar Layar"
-                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
-                                <i class="fas fa-mobile-alt fa-rotate-90 text-xs sm:text-sm"></i>
-                            </button>
-
-                            <button id="btn-fullscreen" type="button" title="Layar Penuh (F)" aria-label="Layar Penuh"
-                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
-                                <i id="icon-fullscreen" class="fas fa-expand text-xs sm:text-sm"></i>
+                        <div id="player-error"
+                            class="hidden flex-col items-center justify-center text-center p-6 bg-black/90 inset-0 absolute z-30">
+                            <i class="fas fa-exclamation-triangle text-amber-400 text-3xl sm:text-4xl mb-3"></i>
+                            <h4 class="text-white font-bold text-sm sm:text-base mb-1">Video Tidak Dapat Diputar</h4>
+                            <p id="player-error-msg" class="text-gray-300 text-xs max-w-md mb-4">Terjadi kesalahan saat
+                                memuat sumber video pembelajaran ini.</p>
+                            <button onclick="retryLoadVideo()"
+                                class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
+                                <i class="fas fa-redo mr-1"></i> Coba Muat Ulang
                             </button>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="space-y-4 p-4 sm:p-6">
-                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div class="min-w-0">
-                        <div class="mb-1.5 flex flex-wrap items-center gap-2">
-                            <span id="current-module-badge" class="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#B08B1B]">SESI KE-1 DARI 1</span>
-                            <span id="current-module-subject-badge" class="hidden max-w-full truncate rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800"></span>
+                    <div id="player-controls"
+                        class="player-controls-bar absolute bottom-0 left-0 right-0 z-20 flex flex-col gap-1 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-3 pt-8 pb-2.5 sm:px-4">
+
+                        <div class="relative flex h-5 w-full items-center">
+                            <div
+                                class="player-progress-track absolute left-0 right-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full">
+                                <div id="player-buffer-progress" class="absolute inset-y-0 left-0 bg-white/70"
+                                    style="width:0%"></div>
+                                <div id="player-played-progress" class="absolute inset-y-0 left-0 bg-[#C9A227]"
+                                    style="width:0%"></div>
+                            </div>
+                            <input id="progress-slider" type="range" min="0" max="100" step="0.1" value="0"
+                                aria-label="Timeline Video" class="custom-range relative z-10 w-full">
                         </div>
-                        <h2 id="current-module-title" class="text-lg font-extrabold leading-snug text-[#182420] sm:text-xl">
-                            <span class="access-skeleton-bar inline-block h-5 w-40 max-w-full rounded align-middle" aria-label="Memuat judul sesi"></span>
-                        </h2>
-                    </div>
-                    <div class="flex shrink-0 items-center gap-2">
-                        <button id="btn-previous-module" type="button" onclick="navigateModule(-1)"
-                            class="rounded-xl border border-[#D8E2DD] bg-white px-3 py-2 text-xs font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40">
-                            <i class="fas fa-chevron-left mr-1"></i>Sebelumnya
-                        </button>
-                        <button id="btn-next-module" type="button" onclick="navigateModule(1)"
-                            class="rounded-xl bg-[#1E4D3E] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#15372C] disabled:cursor-not-allowed disabled:opacity-40">
-                            Selanjutnya<i class="fas fa-chevron-right ml-1"></i>
-                        </button>
+
+                        <div class="flex w-full items-center justify-between gap-1.5 text-white sm:gap-2">
+                            <div class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
+
+                                <button id="btn-play-pause" type="button" title="Putar / Jeda (Spasi)"
+                                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9">
+                                    <i id="icon-play-pause" class="fas fa-play text-xs sm:text-sm"></i>
+                                </button>
+
+                                <button id="btn-skip-back" type="button" title="Mundur 10 Detik (Panah Kiri)"
+                                    class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
+                                    <i class="fas fa-undo-alt mr-0.5"></i>10
+                                </button>
+
+                                <button id="btn-skip-forward" type="button" title="Maju 10 Detik (Panah Kanan)"
+                                    class="flex h-8 shrink-0 items-center justify-center rounded-lg px-1.5 text-[10px] font-bold transition hover:bg-white/15 active:bg-white/25 sm:h-9 sm:w-9 sm:text-xs">
+                                    10<i class="fas fa-redo-alt ml-0.5"></i>
+                                </button>
+
+                                <div
+                                    class="ml-1 truncate font-mono text-[10px] tabular-nums text-gray-200 sm:ml-2 sm:text-xs">
+                                    <span id="time-current">00:00</span> <span class="text-gray-400">/</span> <span
+                                        id="time-duration">00:00</span>
+                                </div>
+                            </div>
+
+                            <div class="ml-1 flex shrink-0 items-center gap-1 sm:gap-1.5">
+                                <div class="relative">
+                                    <div id="player-settings-menu"
+                                        class="player-settings-menu hidden absolute bottom-full right-0 z-30 mb-2 w-64 rounded-xl border border-white/15 bg-[#111713]/95 p-3 text-white shadow-2xl backdrop-blur-md">
+                                        <label for="speed-select"
+                                            class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-white/65">Kecepatan
+                                            Putar</label>
+                                        <select id="speed-select" aria-label="Kecepatan Putar"
+                                            class="mb-3 w-full rounded-lg border border-white/15 bg-[#1E4D3E] px-2.5 py-2 text-xs font-bold text-white focus:outline-none">
+                                            <option value="0.5">0.5×</option>
+                                            <option value="0.75">0.75×</option>
+                                            <option value="1" selected>1×</option>
+                                            <option value="1.25">1.25×</option>
+                                            <option value="1.5">1.5×</option>
+                                            <option value="1.75">1.75×</option>
+                                            <option value="2">2×</option>
+                                        </select>
+                                        <div class="mb-3 rounded-lg bg-white/10 px-2.5 py-2">
+                                            <p class="text-[9px] font-bold uppercase tracking-wide text-white/55">
+                                                Kualitas Video</p>
+                                            <p id="player-quality-label" class="mt-0.5 text-xs font-semibold">Otomatis ·
+                                                Menunggu video</p>
+                                        </div>
+                                        <a href="#video-quality-help-button"
+                                            class="mb-3 block text-[10px] font-semibold text-amber-300 underline underline-offset-2">Video
+                                            buram? Buka panduan kualitas</a>
+                                        <div class="border-t border-white/15 pt-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span
+                                                    class="text-[10px] font-bold uppercase tracking-wide text-white/65">Suara</span>
+                                                <button id="btn-mute" type="button" title="Suara / Bisu (M)"
+                                                    aria-label="Bisu"
+                                                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white/20">
+                                                    <i id="icon-volume" class="fas fa-volume-up text-xs"></i>
+                                                </button>
+                                            </div>
+                                            <input id="volume-slider" type="range" min="0" max="100" value="100"
+                                                aria-label="Volume Suara" class="custom-range mt-1 h-6 w-full">
+                                            <p id="ios-volume-note"
+                                                class="hidden mt-1 text-[10px] leading-relaxed text-white/65">Di
+                                                iPhone/iPad, volume mengikuti tombol fisik perangkat.</p>
+                                        </div>
+                                    </div>
+                                    <div class="player-settings-backdrop" aria-hidden="true"></div>
+                                    <button id="btn-settings" type="button" aria-label="Pengaturan pemutar"
+                                        aria-expanded="false" title="Pengaturan"
+                                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 sm:h-9 sm:w-9">
+                                        <i class="fas fa-cog text-xs sm:text-sm"></i>
+                                    </button>
+                                </div>
+
+                                <button id="btn-rotate" type="button" title="Putar Layar Lanskap"
+                                    aria-label="Putar Layar"
+                                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
+                                    <i class="fas fa-mobile-alt fa-rotate-90 text-xs sm:text-sm"></i>
+                                </button>
+
+                                <button id="btn-fullscreen" type="button" title="Layar Penuh (F)"
+                                    aria-label="Layar Penuh"
+                                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 transition hover:bg-white/20 active:bg-white/30 sm:h-9 sm:w-9">
+                                    <i id="icon-fullscreen" class="fas fa-expand text-xs sm:text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="h-px bg-[#E6EBE8]"></div>
-
-                <div>
-                    <div class="mb-2 flex flex-wrap items-center gap-2">
-                        <span id="course-category-badge" class="rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold uppercase text-[#1E4D3E]">Kategori</span>
-                        <span id="course-bundle-badge" class="hidden rounded-lg border border-amber-200 bg-amber-100 px-3 py-1 text-xs font-bold uppercase text-amber-800">
-                            <i class="fas fa-boxes-stacked mr-1"></i>Paket Bundling
-                        </span>
+                <div class="space-y-4 p-4 sm:p-6">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div class="min-w-0">
+                            <div class="mb-1.5 flex flex-wrap items-center gap-2">
+                                <span id="current-module-badge"
+                                    class="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#B08B1B]">SESI
+                                    KE-1 DARI 1</span>
+                                <span id="current-module-subject-badge"
+                                    class="hidden max-w-full truncate rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800"></span>
+                            </div>
+                            <h2 id="current-module-title"
+                                class="text-lg font-extrabold leading-snug text-[#182420] sm:text-xl">
+                                <span class="access-skeleton-bar inline-block h-5 w-40 max-w-full rounded align-middle"
+                                    aria-label="Memuat judul sesi"></span>
+                            </h2>
+                        </div>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <button id="btn-previous-module" type="button" onclick="navigateModule(-1)"
+                                class="rounded-xl border border-[#D8E2DD] bg-white px-3 py-2 text-xs font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40">
+                                <i class="fas fa-chevron-left mr-1"></i>Sebelumnya
+                            </button>
+                            <button id="btn-next-module" type="button" onclick="navigateModule(1)"
+                                class="rounded-xl bg-[#1E4D3E] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#15372C] disabled:cursor-not-allowed disabled:opacity-40">
+                                Selanjutnya<i class="fas fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
                     </div>
-                    <h1 id="course-title" class="text-xl font-extrabold text-[#182420] sm:text-2xl">
-                        <span class="access-skeleton-bar inline-block h-6 w-56 max-w-full rounded align-middle" aria-label="Memuat judul materi"></span>
-                    </h1>
-                    <p class="mt-1 text-sm text-[#556560]">Pengajar: <span id="course-instructor" class="font-semibold text-[#1E4D3E]">-</span></p>
+
+                    <div class="h-px bg-[#E6EBE8]"></div>
+
+                    <div>
+                        <div class="mb-2 flex flex-wrap items-center gap-2">
+                            <span id="course-category-badge"
+                                class="rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold uppercase text-[#1E4D3E]">Kategori</span>
+                            <span id="course-bundle-badge"
+                                class="hidden rounded-lg border border-amber-200 bg-amber-100 px-3 py-1 text-xs font-bold uppercase text-amber-800">
+                                <i class="fas fa-boxes-stacked mr-1"></i>Paket Bundling
+                            </span>
+                        </div>
+                        <h1 id="course-title" class="text-xl font-extrabold text-[#182420] sm:text-2xl">
+                            <span class="access-skeleton-bar inline-block h-6 w-56 max-w-full rounded align-middle"
+                                aria-label="Memuat judul materi"></span>
+                        </h1>
+                        <p class="mt-1 text-sm text-[#556560]">Pengajar: <span id="course-instructor"
+                                class="font-semibold text-[#1E4D3E]">-</span></p>
+                    </div>
+
+                    <div class="rounded-xl border border-[#E6EBE8] bg-[#F8FAF8] p-3.5">
+                        <div class="mb-2 flex items-center justify-between gap-3">
+                            <span class="text-xs font-bold text-[#34443D]">Progres Menonton Sesi</span>
+                            <span id="module-watch-progress-label"
+                                class="text-xs font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
+                        </div>
+                        <div class="h-2 overflow-hidden rounded-full bg-[#E3E9E5]">
+                            <div id="module-watch-progress-bar" class="h-full rounded-full bg-[#1E4D3E]"
+                                style="width:0%"></div>
+                        </div>
+                        <p id="current-module-description" class="mt-3 hidden text-sm leading-relaxed text-[#556560]">
+                        </p>
+                        <p id="course-facility" class="mt-3 text-sm leading-relaxed text-[#556560]">-</p>
+                    </div>
+
+                    <div id="bundle-included-container"
+                        class="hidden space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                        <div class="flex items-center gap-1.5 text-xs font-bold uppercase text-amber-900">
+                            <i class="fas fa-layer-group text-accent"></i>Daftar Materi yang Termasuk dalam Paket Ini:
+                        </div>
+                        <div id="bundle-included-list" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+                    </div>
+
+                    <button id="btn-complete-session" type="button" onclick="toggleCurrentModuleCompletion()"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1E4D3E] bg-white px-4 py-3 text-sm font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
+                        <i id="icon-complete-session" class="far fa-circle-check"></i>
+                        <span id="complete-session-label">Tandai Sesi Selesai</span>
+                    </button>
                 </div>
-
-                <div class="rounded-xl border border-[#E6EBE8] bg-[#F8FAF8] p-3.5">
-                    <div class="mb-2 flex items-center justify-between gap-3">
-                        <span class="text-xs font-bold text-[#34443D]">Progres Menonton Sesi</span>
-                        <span id="module-watch-progress-label" class="text-xs font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
-                    </div>
-                    <div class="h-2 overflow-hidden rounded-full bg-[#E3E9E5]">
-                        <div id="module-watch-progress-bar" class="h-full rounded-full bg-[#1E4D3E]" style="width:0%"></div>
-                    </div>
-                    <p id="current-module-description" class="mt-3 hidden text-sm leading-relaxed text-[#556560]"></p>
-                    <p id="course-facility" class="mt-3 text-sm leading-relaxed text-[#556560]">-</p>
-                </div>
-
-                <div id="bundle-included-container" class="hidden space-y-2.5 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-                    <div class="flex items-center gap-1.5 text-xs font-bold uppercase text-amber-900">
-                        <i class="fas fa-layer-group text-accent"></i>Daftar Materi yang Termasuk dalam Paket Ini:
-                    </div>
-                    <div id="bundle-included-list" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
-                </div>
-
-                <button id="btn-complete-session" type="button" onclick="toggleCurrentModuleCompletion()"
-                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1E4D3E] bg-white px-4 py-3 text-sm font-bold text-[#1E4D3E] transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
-                    <i id="icon-complete-session" class="far fa-circle-check"></i>
-                    <span id="complete-session-label">Tandai Sesi Selesai</span>
-                </button>
-            </div>
             </section>
 
             <section class="overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50 shadow-sm">
@@ -784,7 +871,8 @@
                         </a>
                     </div>
 
-                    <div id="video-guide-android" class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+                    <div id="video-guide-android"
+                        class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
                         <h3 class="font-bold text-emerald-950">Untuk Android</h3>
                         <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-gray-700">
                             <li>Buka video ini di Lemur Browser.</li>
@@ -795,10 +883,12 @@
                             <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                             Buka Video Ini di Lemur Browser
                         </a>
-                        <p class="mt-2 text-xs leading-relaxed text-gray-600">Jika Lemur belum terpasang, tombol akan membuka Play Store.</p>
+                        <p class="mt-2 text-xs leading-relaxed text-gray-600">Jika Lemur belum terpasang, tombol akan
+                            membuka Play Store.</p>
                     </div>
 
-                    <div id="video-guide-lemur" class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+                    <div id="video-guide-lemur"
+                        class="hidden rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
                         <h3 class="font-bold text-emerald-950">Anda sudah membuka Lemur Browser</h3>
                         <ol class="mt-2 list-inside list-decimal space-y-1.5 text-sm leading-relaxed text-gray-700">
                             <li>Pasang ekstensi Auto HD + FPS.</li>
@@ -836,15 +926,19 @@
 
             <div id="lemur-hd-setup-modal" role="dialog" aria-modal="true" aria-labelledby="lemur-hd-setup-title"
                 class="fixed inset-0 z-[999998] hidden items-center justify-center bg-black/70 p-3 sm:p-4">
-                <div class="modal-fade max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+                <div
+                    class="modal-fade max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
                     <div class="mb-4 flex items-start gap-3">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                        <div
+                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                             <i class="fas fa-video"></i>
                         </div>
                         <div>
-                            <h2 id="lemur-hd-setup-title" class="text-lg font-bold text-primary">Tinggal 1 Langkah Lagi untuk Video HD</h2>
+                            <h2 id="lemur-hd-setup-title" class="text-lg font-bold text-primary">Tinggal 1 Langkah Lagi
+                                untuk Video HD</h2>
                             <p class="mt-2 text-sm leading-relaxed text-gray-600">
-                                Ketuk tombol di bawah, lalu pilih <strong>“Tambahkan ke Chrome”</strong>. Setelah selesai, kembali ke tab ini dan tekan <strong>“Sudah Terpasang”</strong>.
+                                Ketuk tombol di bawah, lalu pilih <strong>“Tambahkan ke Chrome”</strong>. Setelah
+                                selesai, kembali ke tab ini dan tekan <strong>“Sudah Terpasang”</strong>.
                             </p>
                         </div>
                     </div>
@@ -959,11 +1053,13 @@
             <div class="rounded-xl border border-[#E6EBE8] bg-[#F8FAF8] p-3.5">
                 <div class="mb-2 flex items-center justify-between gap-2">
                     <span class="text-[11px] font-bold text-[#34443D]">Progres Belajar Materi</span>
-                    <span id="module-completion-percent" class="text-[11px] font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
+                    <span id="module-completion-percent"
+                        class="text-[11px] font-extrabold tabular-nums text-[#1E4D3E]">0%</span>
                 </div>
                 <p id="module-completion-count" class="mb-2 text-[10px] text-[#556560]">0 dari 0 sesi selesai</p>
                 <div class="h-2 overflow-hidden rounded-full bg-[#E3E9E5]">
-                    <div id="module-completion-progress-bar" class="h-full rounded-full bg-[#1E4D3E]" style="width:0%"></div>
+                    <div id="module-completion-progress-bar" class="h-full rounded-full bg-[#1E4D3E]" style="width:0%">
+                    </div>
                 </div>
             </div>
 
@@ -1005,7 +1101,8 @@
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
                     <h3 class="font-bold text-primary text-lg">Lengkapi WhatsApp &amp; Buka Akses</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Nama dan email akun Google digunakan untuk akses materi di semua perangkat.</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Nama dan email akun Google digunakan untuk akses materi di
+                        semua perangkat.</p>
                 </div>
                 <button onclick="closeCheckoutModal()"
                     class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
@@ -1024,7 +1121,8 @@
                 <div>
                     <label class="block text-[10px] font-bold text-gray-700 uppercase mb-1 tracking-wider">Nomor
                         WhatsApp</label>
-                    <input type="tel" id="reg-whatsapp" inputmode="tel" autocomplete="tel" required placeholder="cth: 081234567890"
+                    <input type="tel" id="reg-whatsapp" inputmode="tel" autocomplete="tel" required
+                        placeholder="cth: 081234567890"
                         class="w-full border border-gray-200 p-3 rounded-xl text-sm focus:outline-none focus:border-primary">
                 </div>
 
@@ -1042,13 +1140,15 @@
         </div>
     </div>
 
-    <div id="google-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+    <div id="google-login-modal"
+        class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
         style="z-index: 99996;">
         <div class="modal-fade bg-white w-full max-w-md rounded-2xl p-6 space-y-5 shadow-2xl relative">
             <div class="flex items-center justify-between border-b pb-3">
                 <div>
                     <h3 class="font-bold text-primary text-lg">Masuk dengan Google</h3>
-                    <p id="google-login-message" class="text-xs text-gray-500 mt-0.5">Nama dan email otomatis mengikuti akun Google Anda.</p>
+                    <p id="google-login-message" class="text-xs text-gray-500 mt-0.5">Nama dan email otomatis mengikuti
+                        akun Google Anda.</p>
                 </div>
                 <button onclick="closeGoogleLoginModal()"
                     class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
@@ -1290,6 +1390,8 @@
         let currentModuleSections = [];
         let completedModuleIds = new Set();
         let activeModuleIndex = 0;
+        let qualityBannerShownForVideo = '';
+        let qualityBannerDismissedForVideo = false;
         let isUserHasAccess = false;
         let userAccessibleCourseIds = [];
         let currentCoursePdfInfos = [];
@@ -1754,7 +1856,7 @@
                 if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
                 if (user) {
                     NuqthahQuizDriveSync.startAutoSync(user.email);
-                    await NuqthahQuizDriveSync.syncFromDrive(user.email);
+                    NuqthahQuizDriveSync.syncFromDrive(user.email).catch(error => console.warn('Sinkronisasi Drive gagal:', error));
                     renderPracticeDriveStatus();
                     if (pageReady) renderPracticeSection();
                 } else {
@@ -1783,7 +1885,7 @@
             }
             if (currentUser?.email) {
                 NuqthahQuizDriveSync.startAutoSync(currentUser.email);
-                await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
+                NuqthahQuizDriveSync.syncFromDrive(currentUser.email).catch(error => console.warn('Sinkronisasi Drive gagal:', error));
             }
             updateNavUserBadge();
             setupCustomPlayerEvents();
@@ -1878,10 +1980,27 @@
                     });
                 }
 
-                // Verifikasi Akses
-                isUserHasAccess = await verifyUserCourseAccess();
+                // Verifikasi akses paralel dengan modul dan bagian modul.
+                const targetIdsForContent = isBundleCourse
+                    ? [courseId, ...bundledCourseIds]
+                    : [courseId];
+                const practiceCourseIds = [...new Set(targetIdsForContent.flatMap(getPracticeCourseGroupIds))];
+                const [accessResult, modulesResult, sectionsResult] = await Promise.all([
+                    verifyUserCourseAccess(),
+                    supabaseClient
+                        .from('modules')
+                        .select('*')
+                        .in('course_id', targetIdsForContent)
+                        .order('position', { ascending: true }),
+                    supabaseClient
+                        .from('module_sections')
+                        .select('*')
+                        .in('course_id', targetIdsForContent)
+                        .order('position', { ascending: true })
+                        .order('id', { ascending: true })
+                ]);
+                isUserHasAccess = accessResult;
                 if (isUserHasAccess) clearPendingPayment();
-                else await restorePendingPayment();
 
                 if (isUserHasAccess) {
                     document.getElementById('user-status-badge').innerHTML = '<i class="fas fa-check-circle text-emerald-700 mr-1"></i> Akses Penuh';
@@ -1979,19 +2098,8 @@
                     pdfSection.classList.add('hidden');
                 }
 
-                // Target ID untuk mengambil Modul Video & Kuis
-                const targetIdsForContent = isBundleCourse
-                    ? [courseId, ...bundledCourseIds]
-                    : [courseId];
-                const practiceCourseIds = [...new Set(targetIdsForContent.flatMap(getPracticeCourseGroupIds))];
-
                 // Muat Modul Video
-                const { data: modules, error: mErr } = await supabaseClient
-                    .from('modules')
-                    .select('*')
-                    .in('course_id', targetIdsForContent)
-                    .order('position', { ascending: true });
-
+                const { data: modules, error: mErr } = modulesResult;
                 if (!mErr && modules) {
                     // Urutkan agar sesuai urutan materi di dalam paket, lalu urutan position modul
                     currentModules = modules.sort((a, b) => {
@@ -2005,12 +2113,7 @@
                 }
                 loadCompletedModules();
 
-                const { data: moduleSections, error: sectionErr } = await supabaseClient
-                    .from('module_sections')
-                    .select('*')
-                    .in('course_id', targetIdsForContent)
-                    .order('position', { ascending: true })
-                    .order('id', { ascending: true });
+                const { data: moduleSections, error: sectionErr } = sectionsResult;
                 if (sectionErr) throw sectionErr;
                 currentModuleSections = moduleSections || [];
 
@@ -2031,8 +2134,9 @@
                     document.getElementById('current-module-title').textContent = 'Belum ada sesi';
                 }
 
-                // Muat Latihan Soal (untuk satuan maupun paket)
-                await loadPracticeQuizzes(practiceCourseIds);
+                // Latihan soal dan pembayaran tertunda dimuat di background.
+                loadPracticeQuizzes(practiceCourseIds).catch(error => console.warn('Soal latihan gagal dimuat:', error));
+                restorePendingPayment(true).catch(error => console.warn('Pembayaran tertunda gagal dipulihkan:', error));
                 updateAccessActionButtons();
 
             } catch (err) {
@@ -2348,6 +2452,10 @@
             activeModuleIndex = index;
             quizTriggeredForCurrentModule = false;
             const mod = currentModules[index];
+            qualityBannerShownForVideo = '';
+            qualityBannerDismissedForVideo = false;
+            const qualityBanner = document.getElementById('nuqthah-video-quality-banner');
+            if (qualityBanner) qualityBanner.classList.add('hidden');
             renderModulesList();
 
             renderCurrentModuleDetails(mod, index);
@@ -2625,6 +2733,7 @@
                     break;
                 case YT.PlayerState.PLAYING:
                     disablePlayerCaptions();
+                    showVideoQualityBannerOnce();
                     updatePlayerScrollMode();
                     showLoader(false);
                     iconCenterPlay.className = 'fas fa-pause text-xl sm:text-2xl';
@@ -2997,11 +3106,63 @@
             return 'desktop';
         }
 
+        function getCurrentQualityBannerVideoKey() {
+            const currentMod = currentModules[activeModuleIndex];
+            const videoId = activePlayerVideoId || extractYouTubeId(currentMod?.youtube_url);
+            return `${currentMod?.id || activeModuleIndex}:${videoId || ''}`;
+        }
+
+        function showVideoQualityBannerOnce() {
+            const key = getCurrentQualityBannerVideoKey();
+            if (!key || qualityBannerShownForVideo === key || qualityBannerDismissedForVideo) return;
+            qualityBannerShownForVideo = key;
+
+            const banner = document.getElementById('nuqthah-video-quality-banner');
+            const text = document.getElementById('nuqthah-video-quality-banner-text');
+            const action = document.getElementById('nuqthah-video-quality-banner-action');
+            if (!banner || !text || !action) return;
+
+            const device = detectVideoGuideDevice();
+            if (device === 'android-lemur' &&
+                localStorage.getItem('nuqthah_auto_hd_setup_done') === '1') {
+                return;
+            }
+            if (device === 'android') {
+                text.textContent = 'Video buram? Tonton lebih jernih (HD) di Lemur Browser';
+                action.textContent = 'Buka di Lemur';
+                action.onclick = event => openNuqthahWithLemur(event);
+            } else if (device === 'android-lemur' &&
+                localStorage.getItem('nuqthah_auto_hd_setup_done') !== '1') {
+                text.textContent = 'Video masih buram? Aktifkan ekstensi Auto HD di Lemur';
+                action.textContent = 'Pasang Auto HD';
+                action.onclick = () => showLemurHdSetupModal();
+            } else {
+                text.textContent = 'Video buram?';
+                action.textContent = 'Lihat Panduan';
+                action.onclick = () => {
+                    if (videoQualityHelpGuide) videoQualityHelpGuide.classList.remove('hidden');
+                    if (videoQualityHelpButton) videoQualityHelpButton.setAttribute('aria-expanded', 'true');
+                    if (videoQualityHelpToggleLabel) videoQualityHelpToggleLabel.textContent = 'Sembunyikan';
+                    videoQualityHelpButton?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+            }
+
+            banner.classList.remove('hidden');
+        }
+
         function initializeVideoQualityGuide() {
             if (videoQualityHelpButton && videoQualityHelpGuide && videoQualityHelpToggleLabel) {
                 videoQualityHelpButton.setAttribute('aria-expanded', 'false');
                 videoQualityHelpGuide.classList.add('hidden');
                 videoQualityHelpToggleLabel.textContent = 'Tampilkan';
+            }
+
+            const qualityBannerClose = document.getElementById('nuqthah-video-quality-banner-close');
+            if (qualityBannerClose) {
+                qualityBannerClose.addEventListener('click', () => {
+                    qualityBannerDismissedForVideo = true;
+                    document.getElementById('nuqthah-video-quality-banner')?.classList.add('hidden');
+                });
             }
 
             const guideByDevice = {
@@ -4622,7 +4783,39 @@
             }
         }
 
-        function launchMidtransPayment(paymentInfo, userToUse) {
+        let midtransSnapLoadPromise = null;
+        function ensureMidtransSnapLoaded() {
+            if (window.snap?.pay) return Promise.resolve(window.snap);
+            if (midtransSnapLoadPromise) return midtransSnapLoadPromise;
+            midtransSnapLoadPromise = new Promise((resolve, reject) => {
+                const existing = document.querySelector('script[data-nuqthah-midtrans-snap]');
+                if (existing) {
+                    existing.addEventListener('load', () => resolve(window.snap), { once: true });
+                    existing.addEventListener('error', () => reject(new Error('Midtrans Snap gagal dimuat.')), { once: true });
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = 'https://app.midtrans.com/snap/snap.js';
+                script.setAttribute('data-nuqthah-midtrans-snap', 'true');
+                script.setAttribute('data-client-key', 'Mid-client-bgr.FUM3wElPD9oBvn8q4mei');
+                script.async = true;
+                script.onload = () => resolve(window.snap);
+                script.onerror = () => {
+                    midtransSnapLoadPromise = null;
+                    reject(new Error('Midtrans Snap gagal dimuat.'));
+                };
+                document.head.appendChild(script);
+            });
+            return midtransSnapLoadPromise;
+        }
+
+        async function launchMidtransPayment(paymentInfo, userToUse) {
+            try {
+                await ensureMidtransSnapLoaded();
+            } catch (error) {
+                showToast(error.message, 'error', 'Pembayaran');
+                return;
+            }
             window.snap.pay(paymentInfo.token, {
                 onSuccess: function () {
                     savePendingPayment({

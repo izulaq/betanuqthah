@@ -108,7 +108,9 @@
             z-index: 89999 !important;
         }
 
-        nav.main-nav { z-index: 40; }
+        nav.main-nav {
+            z-index: 40;
+        }
 
         body.app-shell-page {
             padding-top: 3.5rem;
@@ -136,11 +138,25 @@
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
         }
-        .app-sidebar-menu::-webkit-scrollbar { width: 5px; }
-        .app-sidebar-menu::-webkit-scrollbar-thumb { border-radius: 999px; background: #D1D5DB; }
+
+        .app-sidebar-menu::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .app-sidebar-menu::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: #D1D5DB;
+        }
+
         .app-sidebar [hidden],
-        .app-mobile-drawer [hidden] { display: none !important; }
-        [data-pwa-install-trigger][hidden] { display: none !important; }
+        .app-mobile-drawer [hidden] {
+            display: none !important;
+        }
+
+        [data-pwa-install-trigger][hidden] {
+            display: none !important;
+        }
+
         .app-side-link {
             display: flex;
             align-items: center;
@@ -161,21 +177,36 @@
             background: #F9FAFB;
             color: #1E4D3E;
         }
+
         .app-side-link.active {
             border-left-color: #C9A227;
             background: #EAF2EF;
             color: #1E4D3E;
             font-weight: 800;
         }
+
         #sidebar-profile.active {
             background: #EAF2EF;
             color: #1E4D3E;
         }
-        #sidebar-profile.active strong { color: #1E4D3E; }
-        #sidebar-profile.active small { color: #475569; }
-        #sidebar-profile.active > span:first-child { background: #fff; color: #1E4D3E; }
 
-        .app-side-link i { width: 1rem; text-align: center; }
+        #sidebar-profile.active strong {
+            color: #1E4D3E;
+        }
+
+        #sidebar-profile.active small {
+            color: #475569;
+        }
+
+        #sidebar-profile.active>span:first-child {
+            background: #fff;
+            color: #1E4D3E;
+        }
+
+        .app-side-link i {
+            width: 1rem;
+            text-align: center;
+        }
 
         .main-nav {
             position: sticky;
@@ -185,19 +216,26 @@
             width: 100%;
             height: 3.5rem;
             padding: 0 1rem;
-            background: rgba(255,255,255,.94);
+            background: rgba(255, 255, 255, .94);
             color: #182420;
             border-bottom: 1px solid #E6EBE8;
-            box-shadow: 0 2px 12px -4px rgba(21,55,44,.06);
+            box-shadow: 0 2px 12px -4px rgba(21, 55, 44, .06);
             backdrop-filter: blur(14px);
         }
+
         #whatsapp-help-link {
             right: 1.25rem !important;
             bottom: 1.25rem !important;
         }
-        .mobile-app-brand { display: none; }
+
+        .mobile-app-brand {
+            display: none;
+        }
+
         @media (max-width: 1023px) {
-            .mobile-app-brand { display: flex; }
+            .mobile-app-brand {
+                display: flex;
+            }
         }
 
         .app-mobile-drawer {
@@ -216,16 +254,27 @@
             background: #fff;
             color: #182420;
         }
-        .app-mobile-drawer.open { transform: translateX(0); }
+
+        .app-mobile-drawer.open {
+            transform: translateX(0);
+        }
+
         #app-drawer-overlay {
             position: fixed;
             inset: 0;
             z-index: 90000;
             background: rgba(15, 23, 42, .48);
         }
-        #app-drawer-overlay[hidden] { display: none; }
+
+        #app-drawer-overlay[hidden] {
+            display: none;
+        }
+
         #notification-panel-backdrop[hidden],
-        #notification-panel[hidden] { display: none !important; }
+        #notification-panel[hidden] {
+            display: none !important;
+        }
+
         #notification-panel {
             position: fixed;
             top: 4.25rem;
@@ -239,13 +288,19 @@
             background: #fff;
             box-shadow: 0 20px 50px rgba(15, 23, 42, .18);
         }
+
         #notification-panel-backdrop {
             position: fixed;
             inset: 0;
             z-index: 90001;
             background: rgba(15, 23, 42, .28);
         }
-        #notification-list { max-height: min(23rem, calc(100dvh - 13rem)); overflow-y: auto; }
+
+        #notification-list {
+            max-height: min(23rem, calc(100dvh - 13rem));
+            overflow-y: auto;
+        }
+
         @media (max-width: 639px) {
             #notification-panel {
                 inset: auto 0 0;
@@ -254,8 +309,12 @@
                 border-radius: 1.25rem 1.25rem 0 0;
                 padding-bottom: env(safe-area-inset-bottom);
             }
-            #notification-list { max-height: min(52dvh, 28rem); }
+
+            #notification-list {
+                max-height: min(52dvh, 28rem);
+            }
         }
+
         .app-bottom-nav {
             position: fixed;
             inset: auto 0 0;
@@ -264,9 +323,10 @@
             grid-template-columns: repeat(5, minmax(0, 1fr));
             padding: .45rem .4rem calc(.45rem + env(safe-area-inset-bottom));
             border-top: 1px solid #E6EBE8;
-            background: rgba(255,255,255,.96);
+            background: rgba(255, 255, 255, .96);
             backdrop-filter: blur(14px);
         }
+
         .app-bottom-nav button {
             display: grid;
             justify-items: center;
@@ -275,6 +335,7 @@
             font-size: .62rem;
             font-weight: 700;
         }
+
         .app-bottom-nav button span {
             display: flex;
             min-width: 3.8rem;
@@ -284,27 +345,49 @@
             border-radius: 9999px;
             padding: .42rem .55rem;
         }
-        .app-bottom-nav button.active span { background: #EAF2EF; color: #1E4D3E; }
-        .app-bottom-nav i { font-size: 1rem; }
-        .app-screen { scroll-margin-top: 5rem; }
-        .app-screen[data-app-inactive="true"] { display: none !important; }
+
+        .app-bottom-nav button.active span {
+            background: #EAF2EF;
+            color: #1E4D3E;
+        }
+
+        .app-bottom-nav i {
+            font-size: 1rem;
+        }
+
+        .app-screen {
+            scroll-margin-top: 5rem;
+        }
+
+        .app-screen[data-app-inactive="true"] {
+            display: none !important;
+        }
+
         .app-extra-view {
             min-height: calc(100vh - 7rem);
             padding: 1.5rem 1rem 6rem;
         }
+
         .app-surface {
             border: 1px solid #E6EBE8;
             border-radius: 1rem;
             background: #fff;
-            box-shadow: 0 4px 20px -4px rgba(21,55,44,.06);
+            box-shadow: 0 4px 20px -4px rgba(21, 55, 44, .06);
         }
+
         .app-geometric {
-            background-image: linear-gradient(135deg, rgba(30,77,62,.96), rgba(21,55,44,.97)), url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M36 5 45 18 61 19 54 33 60 48 44 49 36 63 27 50 11 49 18 34 12 19 28 18z'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: linear-gradient(135deg, rgba(30, 77, 62, .96), rgba(21, 55, 44, .97)), url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M36 5 45 18 61 19 54 33 60 48 44 49 36 63 27 50 11 49 18 34 12 19 28 18z'/%3E%3C/g%3E%3C/svg%3E");
         }
 
         @media (min-width: 1024px) {
-            .app-sidebar { display: flex; }
-            body.app-shell-page { padding-top: 0; }
+            .app-sidebar {
+                display: flex;
+            }
+
+            body.app-shell-page {
+                padding-top: 0;
+            }
+
             nav.main-nav {
                 position: sticky;
                 top: 0;
@@ -314,12 +397,23 @@
                 background: rgba(246, 247, 244, .9);
                 border-bottom-color: rgba(230, 235, 232, .8);
             }
-            .app-main-offset { margin-left: 16rem !important; width: calc(100% - 16rem) !important; }
-            .app-extra-view { padding: 2rem 2rem 3rem; }
+
+            .app-main-offset {
+                margin-left: 16rem !important;
+                width: calc(100% - 16rem) !important;
+            }
+
+            .app-extra-view {
+                padding: 2rem 2rem 3rem;
+            }
         }
 
         @media (max-width: 1023px) {
-            body.app-shell-page { padding-top: 3.5rem; padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+            body.app-shell-page {
+                padding-top: 3.5rem;
+                padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+            }
+
             nav.main-nav {
                 position: fixed;
                 inset: 0 0 auto;
@@ -329,7 +423,10 @@
                 margin-left: 0 !important;
                 padding: 0 .5rem;
             }
-            .app-extra-view { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+            .app-extra-view {
+                padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+            }
         }
 
         @media (max-width: 640px) {
@@ -340,7 +437,10 @@
                 height: 3rem !important;
                 padding: 0;
             }
-            #whatsapp-help-link span { display: none; }
+
+            #whatsapp-help-link span {
+                display: none;
+            }
         }
 
         .sticky-filter {
@@ -530,6 +630,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .skeleton,
             .button-loading-skeleton {
                 animation: none;
@@ -595,7 +696,6 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
             border: 1px solid #f1f5f9;
         }
-
     </style>
     <link rel="apple-touch-icon" sizes="180x180"
         href="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png" />
@@ -696,37 +796,60 @@
         </div>
     </div>
 
-    <aside class="app-sidebar fixed inset-y-0 left-0 z-40 h-screen w-64 flex-col overflow-hidden border-r border-[#E6EBE8] bg-white text-[#182420] lg:flex">
+    <aside
+        class="app-sidebar fixed inset-y-0 left-0 z-40 h-screen w-64 flex-col overflow-hidden border-r border-[#E6EBE8] bg-white text-[#182420] lg:flex">
         <header class="shrink-0 border-b border-gray-100 p-5">
             <a href="#beranda" onclick="navigateApp('beranda')" class="flex min-w-0 items-center gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-sm">
-                    <img src="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png" alt="" class="h-full w-full rounded-lg object-cover">
+                <span
+                    class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-sm">
+                    <img src="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png"
+                        alt="" class="h-full w-full rounded-lg object-cover">
                 </span>
-                <span class="min-w-0"><strong class="block truncate text-sm text-[#182420]">Nuqthah Learning</strong><small class="block truncate text-[10px] text-gray-500">Markaz Nuqthah</small></span>
+                <span class="min-w-0"><strong class="block truncate text-sm text-[#182420]">Nuqthah
+                        Learning</strong><small class="block truncate text-[10px] text-gray-500">Markaz
+                        Nuqthah</small></span>
             </a>
         </header>
         <nav class="app-sidebar-menu min-h-0 flex-1 overflow-y-auto px-3 py-4">
             <p class="mb-2 px-3 text-[9px] font-extrabold tracking-[.18em] text-gray-400">MENU UTAMA</p>
             <div id="desktop-app-menu" class="space-y-1">
-            <button class="app-side-link" data-app-nav="beranda" onclick="navigateApp('beranda')"><i class="fas fa-house"></i> Beranda</button>
-            <button class="app-side-link" data-app-nav="katalog" onclick="navigateApp('katalog')"><i class="fas fa-book-open"></i> Katalog Materi</button>
-            <button class="app-side-link" data-app-nav="paket" onclick="navigateApp('paket')"><i class="fas fa-boxes-stacked"></i> Paket Bundling</button>
-            <button class="app-side-link" data-app-nav="pengajar" onclick="navigateApp('pengajar')"><i class="fas fa-chalkboard-user"></i> Pengajar</button>
-            <button class="app-side-link" data-app-nav="kelas-saya" onclick="navigateApp('kelas-saya')"><i class="fas fa-circle-play"></i> Kelas Saya <span id="owned-course-badge" class="ml-auto rounded-full bg-[#1E4D3E]/10 px-2 py-0.5 text-[11px] font-bold text-[#1E4D3E]">0</span></button>
-            <button class="app-side-link" data-app-nav="pdf-saya" onclick="navigateApp('pdf-saya')"><i class="fas fa-bookmark"></i> Modul &amp; Tersimpan</button>
-            <a class="app-side-link" href="latihansoal.html"><i class="fas fa-brain"></i> Latihan Soal <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">Trial</span></a>
-            <button class="app-side-link" data-app-nav="transaksi" onclick="navigateApp('transaksi')"><i class="fas fa-receipt"></i> Riwayat Transaksi</button>
-            <button class="app-side-link" data-app-nav="tentang" onclick="navigateApp('tentang')"><i class="fas fa-mosque"></i> Tentang Nuqthah</button>
-            <button type="button" data-pwa-install-trigger hidden class="app-side-link mt-2 border-t border-gray-100 pt-3 text-[#1E4D3E]"><i class="fas fa-download"></i> Pasang Aplikasi</button>
+                <button class="app-side-link" data-app-nav="beranda" onclick="navigateApp('beranda')"><i
+                        class="fas fa-house"></i> Beranda</button>
+                <button class="app-side-link" data-app-nav="katalog" onclick="navigateApp('katalog')"><i
+                        class="fas fa-book-open"></i> Katalog Materi</button>
+                <button class="app-side-link" data-app-nav="paket" onclick="navigateApp('paket')"><i
+                        class="fas fa-boxes-stacked"></i> Paket Bundling</button>
+                <button class="app-side-link" data-app-nav="pengajar" onclick="navigateApp('pengajar')"><i
+                        class="fas fa-chalkboard-user"></i> Pengajar</button>
+                <button class="app-side-link" data-app-nav="kelas-saya" onclick="navigateApp('kelas-saya')"><i
+                        class="fas fa-circle-play"></i> Kelas Saya <span id="owned-course-badge"
+                        class="ml-auto rounded-full bg-[#1E4D3E]/10 px-2 py-0.5 text-[11px] font-bold text-[#1E4D3E]">0</span></button>
+                <button class="app-side-link" data-app-nav="pdf-saya" onclick="navigateApp('pdf-saya')"><i
+                        class="fas fa-bookmark"></i> Modul &amp; Tersimpan</button>
+                <a class="app-side-link" href="latihansoal.html"><i class="fas fa-brain"></i> Latihan Soal <span
+                        class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">Trial</span></a>
+                <button class="app-side-link" data-app-nav="transaksi" onclick="navigateApp('transaksi')"><i
+                        class="fas fa-receipt"></i> Riwayat Transaksi</button>
+                <button class="app-side-link" data-app-nav="tentang" onclick="navigateApp('tentang')"><i
+                        class="fas fa-mosque"></i> Tentang Nuqthah</button>
+                <button type="button" data-pwa-install-trigger hidden
+                    class="app-side-link mt-2 border-t border-gray-100 pt-3 text-[#1E4D3E]"><i
+                        class="fas fa-download"></i> Pasang Aplikasi</button>
             </div>
         </nav>
         <footer class="shrink-0 border-t border-gray-100 bg-[#FAFBF9] p-3.5">
             <div class="flex min-w-0 items-center gap-2">
-                <button id="sidebar-profile" data-app-nav="akun" type="button" onclick="navigateApp('akun')" class="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-1.5 text-left hover:bg-gray-100">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2EF] text-sm font-bold text-[#1E4D3E]">N</span>
-                    <span class="min-w-0"><strong class="block truncate text-xs text-[#182420]">Tamu Nuqthah</strong><small class="block truncate text-[10px] text-gray-500">Belum masuk</small></span>
+                <button id="sidebar-profile" data-app-nav="akun" type="button" onclick="navigateApp('akun')"
+                    class="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-1.5 text-left hover:bg-gray-100">
+                    <span
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2EF] text-sm font-bold text-[#1E4D3E]">N</span>
+                    <span class="min-w-0"><strong class="block truncate text-xs text-[#182420]">Tamu
+                            Nuqthah</strong><small class="block truncate text-[10px] text-gray-500">Belum
+                            masuk</small></span>
                 </button>
-                <button id="sidebar-logout" type="button" onclick="confirmLogout()" aria-label="Keluar" title="Keluar" hidden class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-red-600">
+                <button id="sidebar-logout" type="button" onclick="confirmLogout()" aria-label="Keluar" title="Keluar"
+                    hidden
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-red-600">
                     <i class="fas fa-arrow-right-from-bracket"></i>
                 </button>
             </div>
@@ -734,78 +857,129 @@
     </aside>
 
     <div id="app-drawer-overlay" hidden onclick="toggleAppDrawer()"></div>
-    <aside id="mobile-app-drawer" class="app-mobile-drawer fixed inset-y-0 left-0 z-[90001] flex h-[100dvh] w-64 flex-col overflow-hidden border-r border-[#E6EBE8] bg-white text-[#182420] shadow-2xl lg:hidden" aria-label="Navigasi aplikasi" aria-hidden="true">
+    <aside id="mobile-app-drawer"
+        class="app-mobile-drawer fixed inset-y-0 left-0 z-[90001] flex h-[100dvh] w-64 flex-col overflow-hidden border-r border-[#E6EBE8] bg-white text-[#182420] shadow-2xl lg:hidden"
+        aria-label="Navigasi aplikasi" aria-hidden="true">
         <header class="shrink-0 border-b border-gray-100 p-5">
             <div class="flex items-center justify-between gap-2">
-                <a href="#beranda" onclick="navigateApp('beranda');toggleAppDrawer()" class="flex min-w-0 items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-sm"><img src="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png" alt="" class="h-full w-full rounded-lg object-cover"></span>
-                    <span class="min-w-0"><strong class="block truncate text-sm text-[#182420]">Nuqthah Learning</strong><small class="block truncate text-[10px] text-gray-500">Markaz Nuqthah</small></span>
+                <a href="#beranda" onclick="navigateApp('beranda');toggleAppDrawer()"
+                    class="flex min-w-0 items-center gap-3">
+                    <span
+                        class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-sm"><img
+                            src="https://userkv.r2.mayar.id/landing-page/assets/nuqthah-kind-kingdom-2402/2ef2247a_file_0000000005ac82469e639ea2dfd71b0e.png"
+                            alt="" class="h-full w-full rounded-lg object-cover"></span>
+                    <span class="min-w-0"><strong class="block truncate text-sm text-[#182420]">Nuqthah
+                            Learning</strong><small class="block truncate text-[10px] text-gray-500">Markaz
+                            Nuqthah</small></span>
                 </a>
-                <button onclick="toggleAppDrawer()" aria-label="Tutup menu" class="shrink-0 rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800"><i class="fas fa-xmark"></i></button>
+                <button onclick="toggleAppDrawer()" aria-label="Tutup menu"
+                    class="shrink-0 rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800"><i
+                        class="fas fa-xmark"></i></button>
             </div>
         </header>
         <nav id="mobile-app-menu" class="app-sidebar-menu min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4">
-            <button class="app-side-link" data-app-nav="beranda" onclick="navigateApp('beranda');toggleAppDrawer()"><i class="fas fa-house"></i> Beranda</button>
-            <button class="app-side-link" data-app-nav="katalog" onclick="navigateApp('katalog');toggleAppDrawer()"><i class="fas fa-book-open"></i> Katalog Materi</button>
-            <button class="app-side-link" data-app-nav="paket" onclick="navigateApp('paket');toggleAppDrawer()"><i class="fas fa-boxes-stacked"></i> Paket Bundling</button>
-            <button class="app-side-link" data-app-nav="pengajar" onclick="navigateApp('pengajar');toggleAppDrawer()"><i class="fas fa-chalkboard-user"></i> Pengajar</button>
-            <button class="app-side-link" data-app-nav="kelas-saya" onclick="navigateApp('kelas-saya');toggleAppDrawer()"><i class="fas fa-circle-play"></i> Kelas Saya</button>
-            <button class="app-side-link" data-app-nav="pdf-saya" onclick="navigateApp('pdf-saya');toggleAppDrawer()"><i class="fas fa-bookmark"></i> Modul &amp; Tersimpan</button>
-            <a class="app-side-link" href="latihansoal.html"><i class="fas fa-brain"></i> Latihan Soal <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">Trial</span></a>
-            <button class="app-side-link" data-app-nav="transaksi" onclick="navigateApp('transaksi');toggleAppDrawer()"><i class="fas fa-receipt"></i> Riwayat Transaksi</button>
-            <button class="app-side-link" data-app-nav="akun" onclick="navigateApp('akun');toggleAppDrawer()"><i class="fas fa-user"></i> Akun</button>
-            <button class="app-side-link" data-app-nav="tentang" onclick="navigateApp('tentang');toggleAppDrawer()"><i class="fas fa-mosque"></i> Tentang Nuqthah</button>
-            <button type="button" data-pwa-install-trigger hidden class="app-side-link mt-2 border-t border-gray-100 pt-3 text-[#1E4D3E]"><i class="fas fa-download"></i> Pasang Aplikasi</button>
+            <button class="app-side-link" data-app-nav="beranda" onclick="navigateApp('beranda');toggleAppDrawer()"><i
+                    class="fas fa-house"></i> Beranda</button>
+            <button class="app-side-link" data-app-nav="katalog" onclick="navigateApp('katalog');toggleAppDrawer()"><i
+                    class="fas fa-book-open"></i> Katalog Materi</button>
+            <button class="app-side-link" data-app-nav="paket" onclick="navigateApp('paket');toggleAppDrawer()"><i
+                    class="fas fa-boxes-stacked"></i> Paket Bundling</button>
+            <button class="app-side-link" data-app-nav="pengajar" onclick="navigateApp('pengajar');toggleAppDrawer()"><i
+                    class="fas fa-chalkboard-user"></i> Pengajar</button>
+            <button class="app-side-link" data-app-nav="kelas-saya"
+                onclick="navigateApp('kelas-saya');toggleAppDrawer()"><i class="fas fa-circle-play"></i> Kelas
+                Saya</button>
+            <button class="app-side-link" data-app-nav="pdf-saya" onclick="navigateApp('pdf-saya');toggleAppDrawer()"><i
+                    class="fas fa-bookmark"></i> Modul &amp; Tersimpan</button>
+            <a class="app-side-link" href="latihansoal.html"><i class="fas fa-brain"></i> Latihan Soal <span
+                    class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-bold text-amber-800">Trial</span></a>
+            <button class="app-side-link" data-app-nav="transaksi"
+                onclick="navigateApp('transaksi');toggleAppDrawer()"><i class="fas fa-receipt"></i> Riwayat
+                Transaksi</button>
+            <button class="app-side-link" data-app-nav="akun" onclick="navigateApp('akun');toggleAppDrawer()"><i
+                    class="fas fa-user"></i> Akun</button>
+            <button class="app-side-link" data-app-nav="tentang" onclick="navigateApp('tentang');toggleAppDrawer()"><i
+                    class="fas fa-mosque"></i> Tentang Nuqthah</button>
+            <button type="button" data-pwa-install-trigger hidden
+                class="app-side-link mt-2 border-t border-gray-100 pt-3 text-[#1E4D3E]"><i class="fas fa-download"></i>
+                Pasang Aplikasi</button>
         </nav>
         <footer class="shrink-0 border-t border-gray-100 bg-[#FAFBF9] p-3.5">
             <div class="flex min-w-0 items-center gap-2">
-                <button id="mobile-drawer-profile" type="button" onclick="navigateApp('akun');toggleAppDrawer()" class="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-1.5 text-left hover:bg-gray-100">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2EF] text-sm font-bold text-[#1E4D3E]">N</span>
-                    <span class="min-w-0"><strong class="block truncate text-xs text-[#182420]">Tamu Nuqthah</strong><small class="block truncate text-[10px] text-gray-500">Belum masuk</small></span>
+                <button id="mobile-drawer-profile" type="button" onclick="navigateApp('akun');toggleAppDrawer()"
+                    class="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-1.5 text-left hover:bg-gray-100">
+                    <span
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2EF] text-sm font-bold text-[#1E4D3E]">N</span>
+                    <span class="min-w-0"><strong class="block truncate text-xs text-[#182420]">Tamu
+                            Nuqthah</strong><small class="block truncate text-[10px] text-gray-500">Belum
+                            masuk</small></span>
                 </button>
-                <button id="mobile-drawer-logout" type="button" onclick="confirmLogout();toggleAppDrawer()" aria-label="Keluar" title="Keluar" hidden class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-red-600"><i class="fas fa-arrow-right-from-bracket"></i></button>
+                <button id="mobile-drawer-logout" type="button" onclick="confirmLogout();toggleAppDrawer()"
+                    aria-label="Keluar" title="Keluar" hidden
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-red-600"><i
+                        class="fas fa-arrow-right-from-bracket"></i></button>
             </div>
-            <button id="mobile-drawer-auth-action" type="button" onclick="openGoogleLoginModal();toggleAppDrawer()" class="app-side-link mt-2"><i class="fab fa-google"></i> Masuk dengan Google</button>
+            <button id="mobile-drawer-auth-action" type="button" onclick="openGoogleLoginModal();toggleAppDrawer()"
+                class="app-side-link mt-2"><i class="fab fa-google"></i> Masuk dengan Google</button>
         </footer>
     </aside>
 
-    <nav class="main-nav relative z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-2 sm:px-4 lg:flex lg:justify-between">
+    <nav
+        class="main-nav relative z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-2 sm:px-4 lg:flex lg:justify-between">
         <div class="flex min-w-0 items-center gap-2 lg:gap-3">
-            <button onclick="toggleAppDrawer()" aria-label="Buka menu" aria-controls="mobile-app-drawer" aria-expanded="false" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-primary hover:bg-gray-100 lg:hidden"><i class="fas fa-bars"></i></button>
+            <button onclick="toggleAppDrawer()" aria-label="Buka menu" aria-controls="mobile-app-drawer"
+                aria-expanded="false"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-primary hover:bg-gray-100 lg:hidden"><i
+                    class="fas fa-bars"></i></button>
             <div class="hidden min-w-0 lg:block">
                 <p class="text-[9px] font-bold uppercase tracking-[.16em] text-gray-400">NUQTHAH LEARNING CENTER</p>
                 <h1 id="active-view-title" class="truncate text-sm font-extrabold text-gray-800">Beranda</h1>
             </div>
         </div>
-        <a href="#beranda" onclick="navigateApp('beranda')" class="mobile-app-brand col-start-2 items-center justify-center gap-1 whitespace-nowrap text-[10px] font-extrabold text-primary lg:hidden"><i class="fas fa-mosque"></i> Markaz Nuqthah</a>
+        <a href="#beranda" onclick="navigateApp('beranda')"
+            class="mobile-app-brand col-start-2 items-center justify-center gap-1 whitespace-nowrap text-[10px] font-extrabold text-primary lg:hidden"><i
+                class="fas fa-mosque"></i> Markaz Nuqthah</a>
         <div class="col-start-3 flex items-center justify-self-end gap-1.5 lg:gap-2">
             <div class="relative">
-                <button id="notification-shortcut" type="button" aria-label="Buka notifikasi" aria-controls="notification-panel" aria-expanded="false" onclick="toggleNotificationPanel()" class="relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100">
+                <button id="notification-shortcut" type="button" aria-label="Buka notifikasi"
+                    aria-controls="notification-panel" aria-expanded="false" onclick="toggleNotificationPanel()"
+                    class="relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100">
                     <i class="far fa-bell text-base"></i>
-                    <span id="notification-count" hidden class="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-600 px-1 text-[9px] font-extrabold leading-4 text-white">0</span>
+                    <span id="notification-count" hidden
+                        class="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-600 px-1 text-[9px] font-extrabold leading-4 text-white">0</span>
                 </button>
             </div>
-            <button type="button" data-pwa-install-trigger hidden class="hidden h-10 items-center gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 text-xs font-bold text-primary hover:bg-primary/10 lg:inline-flex"><i class="fas fa-download"></i><span>Pasang Aplikasi</span></button>
+            <button type="button" data-pwa-install-trigger hidden
+                class="hidden h-10 items-center gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 text-xs font-bold text-primary hover:bg-primary/10 lg:inline-flex"><i
+                    class="fas fa-download"></i><span>Pasang Aplikasi</span></button>
             <div id="nav-auth-container" class="flex items-center"><!-- Diisi oleh JavaScript --></div>
         </div>
     </nav>
-    <button id="notification-panel-backdrop" type="button" hidden aria-label="Tutup notifikasi" onclick="closeNotificationPanel()"></button>
+    <button id="notification-panel-backdrop" type="button" hidden aria-label="Tutup notifikasi"
+        onclick="closeNotificationPanel()"></button>
     <section id="notification-panel" hidden role="dialog" aria-modal="false" aria-labelledby="notification-panel-title">
         <header class="border-b border-gray-100 p-4">
             <div class="flex items-center justify-between gap-3">
                 <h2 id="notification-panel-title" class="text-base font-extrabold text-[#182420]">Notifikasi</h2>
-                <button type="button" id="notification-mark-all" class="text-[10px] font-bold text-[#1E4D3E] hover:underline">Tandai semua dibaca</button>
+                <button type="button" id="notification-mark-all"
+                    class="text-[10px] font-bold text-[#1E4D3E] hover:underline">Tandai semua dibaca</button>
             </div>
             <div class="mt-3 flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Filter notifikasi">
-                <button type="button" data-notification-filter="all" class="rounded-full bg-primary px-3 py-1.5 text-[10px] font-bold text-white">Semua</button>
-                <button type="button" data-notification-filter="materi" class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Materi</button>
-                <button type="button" data-notification-filter="promo" class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Promo</button>
-                <button type="button" data-notification-filter="jadwal" class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Jadwal</button>
+                <button type="button" data-notification-filter="all"
+                    class="rounded-full bg-primary px-3 py-1.5 text-[10px] font-bold text-white">Semua</button>
+                <button type="button" data-notification-filter="materi"
+                    class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Materi</button>
+                <button type="button" data-notification-filter="promo"
+                    class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Promo</button>
+                <button type="button" data-notification-filter="jadwal"
+                    class="rounded-full bg-gray-100 px-3 py-1.5 text-[10px] font-bold text-gray-600">Jadwal</button>
             </div>
         </header>
-        <div id="notification-error" hidden class="mx-4 mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800"></div>
+        <div id="notification-error" hidden
+            class="mx-4 mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800"></div>
         <div id="notification-list" class="divide-y divide-gray-100"></div>
-        <div id="notification-empty" hidden class="p-8 text-center text-xs text-gray-500">Belum ada notifikasi untuk filter ini.</div>
+        <div id="notification-empty" hidden class="p-8 text-center text-xs text-gray-500">Belum ada notifikasi untuk
+            filter ini.</div>
     </section>
 
     <!-- DRAWER OVERLAY -->
@@ -858,30 +1032,43 @@
     </div>
 
     <!-- ================= DASHBOARD SISWA (HERO SECTION) ================= -->
-    <section class="app-screen app-main-offset px-4 pt-7 pb-28 md:px-6 md:pt-9 lg:pb-12" id="student-dashboard" data-app-view="beranda">
+    <section class="app-screen app-main-offset px-4 pt-7 pb-28 md:px-6 md:pt-9 lg:pb-12" id="student-dashboard"
+        data-app-view="beranda">
         <div class="mx-auto max-w-6xl">
             <div id="dashboard-guest-content" class="space-y-6">
                 <header class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                     <div class="min-w-0">
-                        <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#B08B1B]">AHLAN WA SAHLAN <span aria-hidden="true">•</span> MARKAZ NUQTHAH</p>
-                        <h1 class="text-2xl font-extrabold leading-tight text-[#182420] md:text-3xl">Assalamu'alaikum, Sahabat Nuqthah!</h1>
-                        <p class="mt-2 max-w-xl text-sm text-[#556560] md:text-base">Pendampingan kuliah Al-Azhar, talkhisan, video pembelajaran, dan latihan soal interaktif dalam satu ruang belajar.</p>
+                        <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#B08B1B]">AHLAN WA
+                            SAHLAN <span aria-hidden="true">•</span> MARKAZ NUQTHAH</p>
+                        <h1 class="text-2xl font-extrabold leading-tight text-[#182420] md:text-3xl">Assalamu'alaikum,
+                            Sahabat Nuqthah!</h1>
+                        <p class="mt-2 max-w-xl text-sm text-[#556560] md:text-base">Pendampingan kuliah Al-Azhar,
+                            talkhisan, video pembelajaran, dan latihan soal interaktif dalam satu ruang belajar.</p>
                         <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                            <button type="button" onclick="openGoogleLoginModal()" class="rounded-xl bg-[#1E4D3E] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#15372C] sm:text-sm"><i class="fab fa-google mr-2"></i>Masuk dengan Google</button>
-                            <button type="button" onclick="navigateApp('katalog')" class="rounded-xl border border-[#D8E2DD] bg-white px-4 py-2.5 text-xs font-bold text-[#1E4D3E] transition hover:bg-gray-50 sm:text-sm">Jelajahi Katalog</button>
-                            <a href="latihansoal.html" class="px-2 py-2 text-xs font-bold text-[#B08B1B] hover:underline sm:text-sm">Coba Trial Quiz <span aria-hidden="true">→</span></a>
+                            <button type="button" onclick="openGoogleLoginModal()"
+                                class="rounded-xl bg-[#1E4D3E] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#15372C] sm:text-sm"><i
+                                    class="fab fa-google mr-2"></i>Masuk dengan Google</button>
+                            <button type="button" onclick="navigateApp('katalog')"
+                                class="rounded-xl border border-[#D8E2DD] bg-white px-4 py-2.5 text-xs font-bold text-[#1E4D3E] transition hover:bg-gray-50 sm:text-sm">Jelajahi
+                                Katalog</button>
+                            <a href="latihansoal.html"
+                                class="px-2 py-2 text-xs font-bold text-[#B08B1B] hover:underline sm:text-sm">Coba Trial
+                                Quiz <span aria-hidden="true">→</span></a>
                         </div>
                     </div>
                     <div class="hidden shrink-0 flex-col items-end gap-1 text-right text-[11px] text-gray-500 lg:flex">
                         <p id="dashboard-guest-date" class="font-semibold capitalize"></p>
                         <p id="dashboard-guest-clock" class="font-mono font-bold tabular-nums text-[#182420]"></p>
-                        <span class="mt-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#475569]">Mode Tamu</span>
+                        <span class="mt-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#475569]">Mode
+                            Tamu</span>
                     </div>
                 </header>
 
-                <section class="relative rounded-2xl border border-[#E6EBE8] bg-white p-5 shadow-sm md:p-6" aria-label="Pratinjau dashboard belajar">
+                <section class="relative rounded-2xl border border-[#E6EBE8] bg-white p-5 shadow-sm md:p-6"
+                    aria-label="Pratinjau dashboard belajar">
                     <div class="mb-5 flex flex-wrap items-center gap-2">
-                        <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700">FITUR DASHBOARD</span>
+                        <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700">FITUR
+                            DASHBOARD</span>
                         <p class="text-[11px] text-gray-500">Masuk untuk mengaktifkan pelacakan belajarmu.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-6 text-center lg:grid-cols-4 lg:divide-x lg:divide-gray-100">
@@ -889,7 +1076,8 @@
                             <i class="fas fa-book-open text-xl text-[#1E4D3E]"></i>
                             <p class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">—</p>
                             <p class="mt-1 text-[11px] font-semibold text-gray-500">Materi Terbuka</p>
-                            <p class="mt-1 text-[10px] text-gray-400">dari <span id="guest-stat-course-total">0</span> tersedia</p>
+                            <p class="mt-1 text-[10px] text-gray-400">dari <span id="guest-stat-course-total">0</span>
+                                tersedia</p>
                         </div>
                         <div class="min-w-0 px-1">
                             <i class="fas fa-circle-check text-xl text-[#15803D]"></i>
@@ -907,55 +1095,89 @@
                             <i class="fas fa-shield-halved text-xl text-[#475569]"></i>
                             <p class="mt-2 text-lg font-extrabold text-[#475569]">Tamu</p>
                             <p class="mt-1 text-[11px] font-semibold text-gray-500">Status Akun</p>
-                            <button type="button" onclick="openGoogleLoginModal()" class="mt-1 text-[10px] font-bold text-[#1E4D3E] hover:underline">Masuk sekarang →</button>
+                            <button type="button" onclick="openGoogleLoginModal()"
+                                class="mt-1 text-[10px] font-bold text-[#1E4D3E] hover:underline">Masuk sekarang
+                                →</button>
                         </div>
                     </div>
                 </section>
 
                 <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                    <section class="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6EBE8] bg-white p-5 lg:col-span-7">
+                    <section
+                        class="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6EBE8] bg-white p-5 lg:col-span-7">
                         <div>
                             <header class="mb-4 flex items-start justify-between gap-3">
                                 <div class="flex min-w-0 items-center gap-3">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><i class="far fa-calendar-alt"></i></span>
-                                    <div><h2 class="text-sm font-extrabold text-gray-800">Jadwal Terdekat</h2><p class="text-[11px] text-gray-500">Kelas online &amp; offline</p></div>
+                                    <span
+                                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><i
+                                            class="far fa-calendar-alt"></i></span>
+                                    <div>
+                                        <h2 class="text-sm font-extrabold text-gray-800">Jadwal Terdekat</h2>
+                                        <p class="text-[11px] text-gray-500">Kelas online &amp; offline</p>
+                                    </div>
                                 </div>
                             </header>
-                            <div class="space-y-3 rounded-xl border border-dashed border-[#D8E2DD] bg-[#F8FAF8] p-6 text-center">
+                            <div
+                                class="space-y-3 rounded-xl border border-dashed border-[#D8E2DD] bg-[#F8FAF8] p-6 text-center">
                                 <div class="flex justify-center">
-                                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary"><i class="far fa-calendar-alt"></i></span>
+                                    <span
+                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary"><i
+                                            class="far fa-calendar-alt"></i></span>
                                 </div>
-                                <h3 class="text-sm font-extrabold text-[#182420]">Jadwal kelasmu akan tampil di sini</h3>
-                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Pantau jadwal bimbel online &amp; offline dalam waktu Kairo (CLT), status reschedule, dan pengingat otomatis setelah kamu masuk.</p>
+                                <h3 class="text-sm font-extrabold text-[#182420]">Jadwal kelasmu akan tampil di sini
+                                </h3>
+                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Pantau jadwal bimbel
+                                    online &amp; offline dalam waktu Kairo (CLT), status reschedule, dan pengingat
+                                    otomatis setelah kamu masuk.</p>
                             </div>
                         </div>
-                        <button type="button" onclick="openGoogleLoginModal()" class="w-full rounded-xl bg-[#1E4D3E] py-2.5 text-xs font-bold text-white transition hover:bg-[#15372C]">Masuk untuk Melihat Jadwal</button>
+                        <button type="button" onclick="openGoogleLoginModal()"
+                            class="w-full rounded-xl bg-[#1E4D3E] py-2.5 text-xs font-bold text-white transition hover:bg-[#15372C]">Masuk
+                            untuk Melihat Jadwal</button>
                     </section>
 
-                    <section class="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6EBE8] bg-white p-5 lg:col-span-5">
+                    <section
+                        class="flex flex-col justify-between gap-4 rounded-2xl border border-[#E6EBE8] bg-white p-5 lg:col-span-5">
                         <div>
                             <header class="mb-4 flex flex-wrap items-start justify-between gap-2">
-                                <div><h2 class="text-sm font-extrabold text-gray-800">Evaluasi Pemahaman</h2><p class="mt-1 text-[11px] text-gray-500">Hasil latihan soal per materi</p></div>
+                                <div>
+                                    <h2 class="text-sm font-extrabold text-gray-800">Evaluasi Pemahaman</h2>
+                                    <p class="mt-1 text-[11px] text-gray-500">Hasil latihan soal per materi</p>
+                                </div>
                             </header>
-                            <div class="space-y-3 rounded-xl border border-dashed border-[#D8E2DD] bg-[#F8FAF8] p-6 text-center">
+                            <div
+                                class="space-y-3 rounded-xl border border-dashed border-[#D8E2DD] bg-[#F8FAF8] p-6 text-center">
                                 <div class="flex justify-center">
-                                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary"><i class="fas fa-chart-line"></i></span>
+                                    <span
+                                        class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary"><i
+                                            class="fas fa-chart-line"></i></span>
                                 </div>
                                 <h3 class="text-sm font-extrabold text-[#182420]">Belum ada hasil evaluasi</h3>
-                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Persentase pemahaman dan rekap hasil latihan soal per materi akan muncul otomatis setelah kamu mengerjakan soal (tersinkron ke Google Drive).</p>
+                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Persentase pemahaman
+                                    dan rekap hasil latihan soal per materi akan muncul otomatis setelah kamu
+                                    mengerjakan soal (tersinkron ke Google Drive).</p>
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
-                            <a href="latihansoal.html" class="rounded-lg bg-[#1E4D3E] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#15372C]">Coba Trial Quiz</a>
-                            <button type="button" onclick="openGoogleLoginModal()" class="text-[10px] font-bold text-[#1E4D3E] hover:underline">Masuk &amp; Simpan Progres →</button>
+                            <a href="latihansoal.html"
+                                class="rounded-lg bg-[#1E4D3E] px-3 py-2 text-[10px] font-bold text-white hover:bg-[#15372C]">Coba
+                                Trial Quiz</a>
+                            <button type="button" onclick="openGoogleLoginModal()"
+                                class="text-[10px] font-bold text-[#1E4D3E] hover:underline">Masuk &amp; Simpan Progres
+                                →</button>
                         </div>
                     </section>
                 </div>
 
                 <section>
                     <header class="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
-                        <div><p class="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-[#B08B1B]">Pilih ruang belajarmu</p><h2 class="text-base font-extrabold text-[#182420]">Materi &amp; Paket Pilihan</h2></div>
-                        <button type="button" onclick="navigateApp('katalog')" class="text-xs font-bold text-[#1E4D3E] hover:underline">Lihat Semua Katalog →</button>
+                        <div>
+                            <p class="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-[#B08B1B]">Pilih ruang
+                                belajarmu</p>
+                            <h2 class="text-base font-extrabold text-[#182420]">Materi &amp; Paket Pilihan</h2>
+                        </div>
+                        <button type="button" onclick="navigateApp('katalog')"
+                            class="text-xs font-bold text-[#1E4D3E] hover:underline">Lihat Semua Katalog →</button>
                     </header>
                     <div id="guest-course-preview" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
                 </section>
@@ -964,32 +1186,42 @@
             <div id="dashboard-member-content" class="hidden">
                 <header class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                     <div class="min-w-0">
-                        <p id="dashboard-greeting-prefix" class="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#B08B1B]">Selamat Pagi</p>
-                        <h1 id="dashboard-member-greeting" class="text-2xl font-extrabold text-[#182420] md:text-3xl">Assalamu'alaikum!</h1>
-                        <p id="dashboard-description-member" class="mt-2 text-sm text-gray-500">Lanjutkan belajar dan raih pemahaman terbaik bersama Nuqthah.</p>
+                        <p id="dashboard-greeting-prefix"
+                            class="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#B08B1B]">Selamat Pagi
+                        </p>
+                        <h1 id="dashboard-member-greeting" class="text-2xl font-extrabold text-[#182420] md:text-3xl">
+                            Assalamu'alaikum!</h1>
+                        <p id="dashboard-description-member" class="mt-2 text-sm text-gray-500">Lanjutkan belajar dan
+                            raih pemahaman terbaik bersama Nuqthah.</p>
                     </div>
-                    <div class="flex items-center justify-between gap-3 text-[11px] text-gray-500 sm:shrink-0 sm:flex-col sm:items-end sm:justify-end sm:gap-1 sm:text-right">
+                    <div
+                        class="flex items-center justify-between gap-3 text-[11px] text-gray-500 sm:shrink-0 sm:flex-col sm:items-end sm:justify-end sm:gap-1 sm:text-right">
                         <p id="dashboard-date" class="font-semibold capitalize"></p>
-                        <p id="dashboard-clock" class="hidden font-mono font-bold tabular-nums text-[#182420] sm:block"></p>
+                        <p id="dashboard-clock" class="hidden font-mono font-bold tabular-nums text-[#182420] sm:block">
+                        </p>
                         <div id="dashboard-drive-sync-status" class="flex justify-end"></div>
                     </div>
                 </header>
 
-                <section class="mb-5 overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white p-5 shadow-sm md:p-6" aria-label="Statistik belajar">
+                <section class="mb-5 overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white p-5 shadow-sm md:p-6"
+                    aria-label="Statistik belajar">
                     <div class="grid grid-cols-2 gap-6 text-center lg:grid-cols-4 lg:divide-x lg:divide-gray-100">
                         <div class="min-w-0 px-1">
                             <i class="fas fa-book-open text-xl text-[#1E4D3E]"></i>
-                            <p id="stat-purchased" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">0</p>
+                            <p id="stat-purchased" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">0
+                            </p>
                             <p class="mt-1 text-[11px] font-semibold text-gray-500">Materi Terbuka</p>
                         </div>
                         <div class="min-w-0 px-1">
                             <i class="fas fa-circle-check text-xl text-[#15803D]"></i>
-                            <p id="stat-quiz-sessions" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">0</p>
+                            <p id="stat-quiz-sessions" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">
+                                0</p>
                             <p class="mt-1 text-[11px] font-semibold text-gray-500">Sesi Kuis Selesai</p>
                         </div>
                         <div class="min-w-0 px-1">
                             <i class="fas fa-chart-line text-xl text-[#C9A227]"></i>
-                            <p id="stat-quiz-average" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">-</p>
+                            <p id="stat-quiz-average" class="mt-2 text-2xl font-extrabold tabular-nums text-[#182420]">-
+                            </p>
                             <p class="mt-1 text-[11px] font-semibold text-gray-500">Rata-rata Pemahaman</p>
                         </div>
                         <div class="min-w-0 px-1">
@@ -1004,22 +1236,40 @@
                     <div class="space-y-4 lg:col-span-7">
                         <section class="app-surface p-5">
                             <div class="mb-4 flex items-center gap-3">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary"><i class="far fa-calendar-alt"></i></span>
-                                <div><h2 class="text-sm font-extrabold text-gray-800">Jadwal Terdekat</h2><p class="text-[11px] text-gray-500">Kelas online &amp; offline</p></div>
+                                <span
+                                    class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary"><i
+                                        class="far fa-calendar-alt"></i></span>
+                                <div>
+                                    <h2 class="text-sm font-extrabold text-gray-800">Jadwal Terdekat</h2>
+                                    <p class="text-[11px] text-gray-500">Kelas online &amp; offline</p>
+                                </div>
                             </div>
                             <div id="dashboard-schedule" class="min-h-24"></div>
                         </section>
-                        <section class="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-[#D8E2DD] bg-white/70 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
+                        <section
+                            class="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-[#D8E2DD] bg-white/70 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
                             <div class="flex flex-col items-center gap-3 sm:flex-row">
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F6F7F4] text-[#C9A227]"><i class="fas fa-star"></i></span>
-                                <div><h2 class="text-sm font-extrabold text-[#182420]">Tambah materi baru</h2><p class="mt-1 text-xs leading-5 text-gray-500">Temukan bimbel, talkhisan, &amp; latihan soal lainnya di katalog.</p></div>
+                                <span
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F6F7F4] text-[#C9A227]"><i
+                                        class="fas fa-star"></i></span>
+                                <div>
+                                    <h2 class="text-sm font-extrabold text-[#182420]">Tambah materi baru</h2>
+                                    <p class="mt-1 text-xs leading-5 text-gray-500">Temukan bimbel, talkhisan, &amp;
+                                        latihan soal lainnya di katalog.</p>
+                                </div>
                             </div>
-                            <button onclick="navigateApp('katalog')" class="shrink-0 rounded-xl bg-[#1E4D3E] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#15372C]">Lihat Katalog</button>
+                            <button onclick="navigateApp('katalog')"
+                                class="shrink-0 rounded-xl bg-[#1E4D3E] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#15372C]">Lihat
+                                Katalog</button>
                         </section>
                     </div>
-                    <section id="quiz-evaluation-section" data-app-view="beranda" class="app-screen app-surface p-5 lg:col-span-5">
+                    <section id="quiz-evaluation-section" data-app-view="beranda"
+                        class="app-screen app-surface p-5 lg:col-span-5">
                         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-                            <div><h2 class="text-sm font-extrabold text-gray-800">Evaluasi Pemahaman</h2><p class="mt-1 text-[11px] text-gray-500">Progress kuis per materi</p></div>
+                            <div>
+                                <h2 class="text-sm font-extrabold text-gray-800">Evaluasi Pemahaman</h2>
+                                <p class="mt-1 text-[11px] text-gray-500">Progress kuis per materi</p>
+                            </div>
                             <div id="quiz-drive-sync-status" class="hidden"></div>
                         </div>
                         <div id="quiz-evaluation-container"></div>
@@ -1028,7 +1278,8 @@
 
                 <div id="pending-payment-section" class="mb-6 hidden">
                     <div class="mb-3 flex items-center justify-between px-1">
-                        <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i class="fas fa-credit-card text-amber-500"></i> Pembayaran Belum Selesai</h2>
+                        <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i
+                                class="fas fa-credit-card text-amber-500"></i> Pembayaran Belum Selesai</h2>
                     </div>
                     <div id="pending-payment-container" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
                 </div>
@@ -1036,51 +1287,77 @@
                 <section id="continue-learning-section" class="mb-4 hidden">
                     <div class="mb-3 flex items-center justify-between gap-3 px-1">
                         <div>
-                            <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i class="fas fa-clock-rotate-left text-primary"></i> Materi Terakhir Dibuka</h2>
-                            <p class="mt-1 text-[10px] text-gray-500">Tersimpan di perangkat dan otomatis disinkronkan saat Drive terhubung.</p>
+                            <h2 class="flex items-center gap-2 text-base font-extrabold text-gray-800"><i
+                                    class="fas fa-clock-rotate-left text-primary"></i> Materi Terakhir Dibuka</h2>
+                            <p class="mt-1 text-[10px] text-gray-500">Tersimpan di perangkat dan otomatis disinkronkan
+                                saat Drive terhubung.</p>
                         </div>
-                        <button id="recent-materials-toggle" type="button" onclick="toggleRecentMaterials()" class="hidden text-xs font-bold text-primary hover:underline">Lihat Semua</button>
+                        <button id="recent-materials-toggle" type="button" onclick="toggleRecentMaterials()"
+                            class="hidden text-xs font-bold text-primary hover:underline">Lihat Semua</button>
                     </div>
-                    <div id="continue-learning-container" class="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+                    <div id="continue-learning-container"
+                        class="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3"></div>
                 </section>
             </div>
         </div>
     </section>
 
     <!-- ================= KATALOG & PENCARIAN ================= -->
-    <section id="katalog-section" data-app-view="katalog" data-app-inactive="true" class="app-screen app-main-offset bg-[#F6F7F4]">
+    <section id="katalog-section" data-app-view="katalog" data-app-inactive="true"
+        class="app-screen app-main-offset bg-[#F6F7F4]">
         <div class="border-b border-[#E6EBE8] bg-white">
             <header class="mx-auto max-w-6xl px-4 pb-4 pt-6 md:px-6">
                 <h2 class="text-xl font-extrabold text-[#182420] md:text-2xl">Katalog Materi</h2>
-                <p class="mt-1 text-xs text-gray-500">Jelajahi bimbel, ilmu alat, tafaqquh, dan bahasa sesuai tingkatmu.</p>
+                <p class="mt-1 text-xs text-gray-500">Jelajahi bimbel, ilmu alat, tafaqquh, dan bahasa sesuai tingkatmu.
+                </p>
             </header>
             <div class="mx-auto max-w-6xl space-y-4 px-4 pb-4 md:px-6">
                 <div class="flex flex-col gap-3 md:flex-row">
                     <label class="relative block min-w-0 flex-1">
                         <span class="sr-only">Cari materi atau pengajar</span>
                         <i class="fas fa-search absolute left-3.5 top-3 text-xs text-gray-400"></i>
-                        <input type="search" id="catalog-search-input" oninput="debouncedSearch()" placeholder="Cari materi atau pengajar..."
+                        <input type="search" id="catalog-search-input" oninput="debouncedSearch()"
+                            placeholder="Cari materi atau pengajar..."
                             class="w-full rounded-xl border border-[#E6EBE8] bg-white py-2.5 pl-10 pr-4 text-sm focus:border-primary focus:outline-none">
                     </label>
                     <div class="grid grid-cols-2 gap-3 md:flex">
                         <label class="sr-only" for="catalog-mode-select">Filter mode</label>
-                        <select id="catalog-mode-select" onchange="currentMode=this.value;applyFilters()" class="min-w-0 rounded-xl border border-[#E6EBE8] bg-white px-3 py-2.5 text-xs font-semibold text-gray-600 focus:border-primary focus:outline-none md:min-w-36">
-                            <option value="Semua">Semua Mode</option><option value="Online">Online</option><option value="Offline">Offline</option>
+                        <select id="catalog-mode-select" onchange="currentMode=this.value;applyFilters()"
+                            class="min-w-0 rounded-xl border border-[#E6EBE8] bg-white px-3 py-2.5 text-xs font-semibold text-gray-600 focus:border-primary focus:outline-none md:min-w-36">
+                            <option value="Semua">Semua Mode</option>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
                         </select>
                         <label class="sr-only" for="catalog-order-select">Urutan materi</label>
-                        <select id="catalog-order-select" onchange="applyFilters()" class="min-w-0 rounded-xl border border-[#E6EBE8] bg-white px-3 py-2.5 text-xs font-semibold text-gray-600 focus:border-primary focus:outline-none md:min-w-40">
-                            <option value="default">Urutan Default</option><option value="az">A-Z</option><option value="price">Harga Terendah</option>
+                        <select id="catalog-order-select" onchange="applyFilters()"
+                            class="min-w-0 rounded-xl border border-[#E6EBE8] bg-white px-3 py-2.5 text-xs font-semibold text-gray-600 focus:border-primary focus:outline-none md:min-w-40">
+                            <option value="default">Urutan Default</option>
+                            <option value="az">A-Z</option>
+                            <option value="price">Harga Terendah</option>
                         </select>
                     </div>
                 </div>
-                <div id="category-tabs" class="hide-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
-                    <button onclick="changeCategory('syariah')" class="nav-tab shrink-0 rounded-full bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-sm" data-category="syariah">Bimbel Syariah</button>
-                    <button onclick="changeCategory('ushul')" class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100" data-category="ushul">Bimbel Ushuludin</button>
-                    <button onclick="changeCategory('tafaqquh')" class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100" data-category="tafaqquh">Tafaqquh</button>
-                    <button onclick="changeCategory('tashil')" class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100" data-category="tashil">Ilmu Alat</button>
-                    <button onclick="changeCategory('amiyah')" class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100" data-category="amiyah">Amiyah Mesir</button>
+                <div id="category-tabs"
+                    class="hide-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
+                    <button onclick="changeCategory('syariah')"
+                        class="nav-tab shrink-0 rounded-full bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-sm"
+                        data-category="syariah">Bimbel Syariah</button>
+                    <button onclick="changeCategory('ushul')"
+                        class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100"
+                        data-category="ushul">Bimbel Ushuludin</button>
+                    <button onclick="changeCategory('tafaqquh')"
+                        class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100"
+                        data-category="tafaqquh">Tafaqquh</button>
+                    <button onclick="changeCategory('tashil')"
+                        class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100"
+                        data-category="tashil">Ilmu Alat</button>
+                    <button onclick="changeCategory('amiyah')"
+                        class="nav-tab shrink-0 rounded-full px-3.5 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100"
+                        data-category="amiyah">Amiyah Mesir</button>
                 </div>
-                <div id="sub-filter-container" class="hide-scrollbar hidden flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible"></div>
+                <div id="sub-filter-container"
+                    class="hide-scrollbar hidden flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
+                </div>
                 <div id="featured-instructors" class="hide-scrollbar flex gap-2 overflow-x-auto pb-1"></div>
             </div>
         </div>
@@ -1117,7 +1394,8 @@
         </div>
     </section>
 
-    <section id="app-view-paket" data-app-view="paket" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-paket" data-app-view="paket" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-6xl">
             <header class="mb-6">
                 <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Belajar lebih hemat</p>
@@ -1125,11 +1403,13 @@
                 <p class="mt-1 text-sm text-gray-500">Akses beberapa materi pilihan dalam satu paket belajar.</p>
             </header>
             <div id="bundle-grid" class="grid gap-5 md:grid-cols-2"></div>
-            <div id="bundle-empty" class="app-surface hidden p-10 text-center text-sm text-gray-500">Paket bundling belum tersedia.</div>
+            <div id="bundle-empty" class="app-surface hidden p-10 text-center text-sm text-gray-500">Paket bundling
+                belum tersedia.</div>
         </div>
     </section>
 
-    <section id="app-view-pengajar" data-app-view="pengajar" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-pengajar" data-app-view="pengajar" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-6xl">
             <header class="mb-6">
                 <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Para asatidzah</p>
@@ -1140,96 +1420,215 @@
         </div>
     </section>
 
-    <section id="app-view-kelas" data-app-view="kelas-saya" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-kelas" data-app-view="kelas-saya" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-6xl">
             <header class="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div><p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Ruang belajarmu</p><h2 class="text-2xl font-extrabold text-primary">Kelas Saya</h2></div>
-                <label class="relative block w-full sm:max-w-xs"><i class="fas fa-search absolute left-3 top-3 text-xs text-gray-400"></i><input id="owned-search" oninput="renderOwnedCourses()" type="search" placeholder="Cari kelas..." class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-primary focus:outline-none"></label>
+                <div>
+                    <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Ruang belajarmu</p>
+                    <h2 class="text-2xl font-extrabold text-primary">Kelas Saya</h2>
+                </div>
+                <label class="relative block w-full sm:max-w-xs"><i
+                        class="fas fa-search absolute left-3 top-3 text-xs text-gray-400"></i><input id="owned-search"
+                        oninput="renderOwnedCourses()" type="search" placeholder="Cari kelas..."
+                        class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-primary focus:outline-none"></label>
             </header>
             <div id="owned-category-tabs" class="mb-5 flex gap-2 overflow-x-auto pb-1"></div>
-            <div id="owned-course-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"></div>
-            <div id="owned-empty" class="app-surface hidden p-10 text-center"><i class="fas fa-book-open mb-3 text-3xl text-primary/30"></i><h3 class="font-bold text-gray-800">Belum ada kelas terbuka</h3><p class="mt-1 text-sm text-gray-500">Masuk atau pilih materi dari katalog untuk mulai belajar.</p><div class="mt-4 flex justify-center gap-2"><button onclick="openGoogleLoginModal()" class="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white">Masuk</button><button onclick="navigateApp('katalog')" class="rounded-xl border border-primary px-4 py-2 text-sm font-bold text-primary">Jelajahi Katalog</button></div></div>
+            <div id="owned-course-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+            </div>
+            <div id="owned-empty" class="app-surface hidden p-10 text-center"><i
+                    class="fas fa-book-open mb-3 text-3xl text-primary/30"></i>
+                <h3 class="font-bold text-gray-800">Belum ada kelas terbuka</h3>
+                <p class="mt-1 text-sm text-gray-500">Masuk atau pilih materi dari katalog untuk mulai belajar.</p>
+                <div class="mt-4 flex justify-center gap-2"><button onclick="openGoogleLoginModal()"
+                        class="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white">Masuk</button><button
+                        onclick="navigateApp('katalog')"
+                        class="rounded-xl border border-primary px-4 py-2 text-sm font-bold text-primary">Jelajahi
+                        Katalog</button></div>
+            </div>
         </div>
     </section>
 
-    <section id="app-view-library" data-app-view="pdf-saya" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-library" data-app-view="pdf-saya" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-6xl">
-            <header class="mb-5"><p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Materi dan bookmark</p><h2 class="text-2xl font-extrabold text-primary">Modul &amp; Tersimpan</h2></header>
+            <header class="mb-5">
+                <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Materi dan bookmark</p>
+                <h2 class="text-2xl font-extrabold text-primary">Modul &amp; Tersimpan</h2>
+            </header>
             <div class="mb-5 flex gap-2 border-b border-gray-200">
-                <button id="library-tab-pdf" onclick="switchLibraryTab('pdf')" class="border-b-2 border-primary px-4 py-3 text-sm font-bold text-primary">Modul PDF Saya</button>
-                <button id="library-tab-saved" onclick="switchLibraryTab('saved')" class="border-b-2 border-transparent px-4 py-3 text-sm font-bold text-gray-500">Bookmark &amp; Materimu</button>
+                <button id="library-tab-pdf" onclick="switchLibraryTab('pdf')"
+                    class="border-b-2 border-primary px-4 py-3 text-sm font-bold text-primary">Modul PDF Saya</button>
+                <button id="library-tab-saved" onclick="switchLibraryTab('saved')"
+                    class="border-b-2 border-transparent px-4 py-3 text-sm font-bold text-gray-500">Bookmark &amp;
+                    Materimu</button>
             </div>
             <div id="pdf-library-panel">
-                <section id="pdf-library-viewer-section" class="app-surface mb-4 hidden p-4" aria-label="Pembaca modul PDF">
+                <section id="pdf-library-viewer-section" class="app-surface mb-4 hidden p-4"
+                    aria-label="Pembaca modul PDF">
                     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
                         <div class="min-w-0">
                             <h3 id="pdf-library-viewer-title" class="break-words text-sm font-bold text-gray-800"></h3>
                             <p id="pdf-library-viewer-course" class="text-xs text-gray-500"></p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <a id="pdf-library-viewer-download" class="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white"><i class="fas fa-download mr-1"></i> Unduh PDF</a>
-                            <button type="button" onclick="closePdfLibraryViewer()" class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600">Tutup</button>
+                            <a id="pdf-library-viewer-download"
+                                class="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white"><i
+                                    class="fas fa-download mr-1"></i> Unduh PDF</a>
+                            <button type="button" onclick="closePdfLibraryViewer()"
+                                class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600">Tutup</button>
                         </div>
                     </div>
-                    <iframe id="pdf-library-viewer" title="Pembaca modul PDF" class="h-[65vh] min-h-[420px] w-full rounded-xl border border-gray-200" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+                    <iframe id="pdf-library-viewer" title="Pembaca modul PDF"
+                        class="h-[65vh] min-h-[420px] w-full rounded-xl border border-gray-200" loading="lazy"
+                        referrerpolicy="no-referrer" allow="fullscreen"></iframe>
                     <p class="mt-2 text-xs text-gray-500">Jika pratinjau tidak tersedia, gunakan tombol Unduh PDF.</p>
                 </section>
                 <div id="pdf-library-grid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
-                <div id="pdf-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada modul PDF pada materi yang Anda miliki.</div>
+                <div id="pdf-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada
+                    modul PDF pada materi yang Anda miliki.</div>
             </div>
             <div id="saved-library-panel" class="hidden">
-                <div class="mb-4 flex flex-wrap items-center justify-between gap-3"><p class="text-sm text-gray-500">Bookmark, materi terbuka, dan tautan manual tersimpan di sini.</p><button onclick="toggleLibraryManualForm()" class="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white"><i class="fas fa-plus mr-1"></i>Tambah tautan</button></div>
-                <div class="app-surface mb-4 p-4"><div id="library-manual-form" class="hidden grid gap-2 sm:grid-cols-[1fr_1.5fr_auto]"><input id="library-manual-name" type="text" placeholder="Nama materi" class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><input id="library-manual-link" type="url" placeholder="https://..." class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><button onclick="saveManualMaterialFromLibrary()" class="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white">Simpan</button></div></div>
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-sm text-gray-500">Bookmark, materi terbuka, dan tautan manual tersimpan di sini.</p>
+                    <button onclick="toggleLibraryManualForm()"
+                        class="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white"><i
+                            class="fas fa-plus mr-1"></i>Tambah tautan</button>
+                </div>
+                <div class="app-surface mb-4 p-4">
+                    <div id="library-manual-form" class="hidden grid gap-2 sm:grid-cols-[1fr_1.5fr_auto]"><input
+                            id="library-manual-name" type="text" placeholder="Nama materi"
+                            class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><input id="library-manual-link"
+                            type="url" placeholder="https://..."
+                            class="rounded-lg border border-gray-200 px-3 py-2 text-sm"><button
+                            onclick="saveManualMaterialFromLibrary()"
+                            class="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white">Simpan</button></div>
+                </div>
                 <div id="saved-library-grid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
-                <div id="saved-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada materi tersimpan. Simpan materi dari katalog atau tambahkan tautan manual.</div>
+                <div id="saved-library-empty" class="app-surface hidden p-8 text-center text-sm text-gray-500">Belum ada
+                    materi tersimpan. Simpan materi dari katalog atau tambahkan tautan manual.</div>
             </div>
         </div>
     </section>
 
-    <section id="app-view-transactions" data-app-view="transaksi" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-transactions" data-app-view="transaksi" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-5xl">
-            <header class="mb-6 flex items-end justify-between gap-3"><div><p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Aktivitas akun</p><h2 class="text-2xl font-extrabold text-primary">Riwayat Transaksi</h2></div><button onclick="loadTransactionHistory()" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-600"><i class="fas fa-rotate mr-1"></i>Muat ulang</button></header>
+            <header class="mb-6 flex items-end justify-between gap-3">
+                <div>
+                    <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Aktivitas akun</p>
+                    <h2 class="text-2xl font-extrabold text-primary">Riwayat Transaksi</h2>
+                </div><button onclick="loadTransactionHistory()"
+                    class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-600"><i
+                        class="fas fa-rotate mr-1"></i>Muat ulang</button>
+            </header>
             <div id="transaction-list" class="space-y-3"></div>
-            <div id="transaction-empty" class="app-surface hidden p-10 text-center text-sm text-gray-500">Masuk untuk melihat riwayat transaksi Anda.</div>
+            <div id="transaction-empty" class="app-surface hidden p-10 text-center text-sm text-gray-500">Masuk untuk
+                melihat riwayat transaksi Anda.</div>
         </div>
     </section>
 
-    <section id="app-view-account" data-app-view="akun" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-account" data-app-view="akun" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <div class="mx-auto max-w-4xl">
-            <header class="mb-6"><p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Preferensi personal</p><h2 class="text-2xl font-extrabold text-primary">Akun</h2></header>
+            <header class="mb-6">
+                <p class="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-accent">Preferensi personal</p>
+                <h2 class="text-2xl font-extrabold text-primary">Akun</h2>
+            </header>
             <form id="account-form" onsubmit="saveAccountProfile(event)" class="app-surface overflow-hidden">
-                <div class="flex items-center gap-4 bg-primary/5 p-5 sm:p-7"><div id="account-avatar" class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-extrabold text-primary">N</div><div class="min-w-0"><h3 class="font-extrabold text-gray-800">Profil Pengguna</h3><p class="text-xs text-gray-500">Informasi nama dan nomor WhatsApp untuk layanan belajar.</p></div></div>
+                <div class="flex items-center gap-4 bg-primary/5 p-5 sm:p-7">
+                    <div id="account-avatar"
+                        class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-extrabold text-primary">
+                        N</div>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-gray-800">Profil Pengguna</h3>
+                        <p class="text-xs text-gray-500">Informasi nama dan nomor WhatsApp untuk layanan belajar.</p>
+                    </div>
+                </div>
                 <div class="grid gap-4 p-5 sm:grid-cols-2 sm:p-7">
-                    <label class="text-xs font-bold text-gray-600">Nama Tampilan<input id="account-name" type="text" maxlength="120" class="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-800 focus:border-primary focus:outline-none"></label>
-                    <label class="text-xs font-bold text-gray-600">Nomor WhatsApp<input id="account-whatsapp" type="tel" inputmode="tel" autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-800 focus:border-primary focus:outline-none"></label>
-                    <label class="text-xs font-bold text-gray-600 sm:col-span-2">Email Google<input id="account-email" type="email" readonly class="mt-1.5 w-full rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm font-normal text-gray-500"></label>
-                    <button id="account-save-button" type="submit" class="rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white sm:col-span-2 sm:justify-self-start">Simpan Perubahan</button>
+                    <label class="text-xs font-bold text-gray-600">Nama Tampilan<input id="account-name" type="text"
+                            maxlength="120"
+                            class="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-800 focus:border-primary focus:outline-none"></label>
+                    <label class="text-xs font-bold text-gray-600">Nomor WhatsApp<input id="account-whatsapp" type="tel"
+                            inputmode="tel" autocomplete="tel"
+                            class="mt-1.5 w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-800 focus:border-primary focus:outline-none"></label>
+                    <label class="text-xs font-bold text-gray-600 sm:col-span-2">Email Google<input id="account-email"
+                            type="email" readonly
+                            class="mt-1.5 w-full rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm font-normal text-gray-500"></label>
+                    <button id="account-save-button" type="submit"
+                        class="rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white sm:col-span-2 sm:justify-self-start">Simpan
+                        Perubahan</button>
                 </div>
             </form>
-            <button type="button" data-pwa-install-trigger hidden class="mt-4 inline-flex items-center gap-2 rounded-xl border border-primary/15 bg-white px-4 py-3 text-sm font-bold text-primary shadow-sm hover:bg-primary/5"><i class="fas fa-download"></i> Pasang Aplikasi Nuqthah</button>
+            <button type="button" data-pwa-install-trigger hidden
+                class="mt-4 inline-flex items-center gap-2 rounded-xl border border-primary/15 bg-white px-4 py-3 text-sm font-bold text-primary shadow-sm hover:bg-primary/5"><i
+                    class="fas fa-download"></i> Pasang Aplikasi Nuqthah</button>
             <div class="app-surface mt-5 divide-y divide-gray-100">
-                <button onclick="navigateApp('transaksi')" class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i class="fas fa-receipt mr-2 text-primary"></i>Riwayat Transaksi</span><i class="fas fa-chevron-right text-xs text-gray-400"></i></button>
-                <button onclick="navigateApp('paket')" class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i class="fas fa-boxes-stacked mr-2 text-primary"></i>Paket Bundling</span><i class="fas fa-chevron-right text-xs text-gray-400"></i></button>
-                <button onclick="navigateApp('pengajar')" class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i class="fas fa-chalkboard-user mr-2 text-primary"></i>Pengajar</span><i class="fas fa-chevron-right text-xs text-gray-400"></i></button>
-                <a href="latihansoal.html" class="block p-4 text-sm font-semibold text-gray-700"><i class="fas fa-brain mr-2 text-primary"></i>Latihan Soal</a>
-                <button onclick="navigateApp('tentang')" class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i class="fas fa-mosque mr-2 text-primary"></i>Tentang Nuqthah</span><i class="fas fa-chevron-right text-xs text-gray-400"></i></button>
+                <button onclick="navigateApp('transaksi')"
+                    class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i
+                            class="fas fa-receipt mr-2 text-primary"></i>Riwayat Transaksi</span><i
+                        class="fas fa-chevron-right text-xs text-gray-400"></i></button>
+                <button onclick="navigateApp('paket')"
+                    class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i
+                            class="fas fa-boxes-stacked mr-2 text-primary"></i>Paket Bundling</span><i
+                        class="fas fa-chevron-right text-xs text-gray-400"></i></button>
+                <button onclick="navigateApp('pengajar')"
+                    class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i
+                            class="fas fa-chalkboard-user mr-2 text-primary"></i>Pengajar</span><i
+                        class="fas fa-chevron-right text-xs text-gray-400"></i></button>
+                <a href="latihansoal.html" class="block p-4 text-sm font-semibold text-gray-700"><i
+                        class="fas fa-brain mr-2 text-primary"></i>Latihan Soal</a>
+                <button onclick="navigateApp('tentang')"
+                    class="flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-gray-700"><span><i
+                            class="fas fa-mosque mr-2 text-primary"></i>Tentang Nuqthah</span><i
+                        class="fas fa-chevron-right text-xs text-gray-400"></i></button>
                 <a href="syarat.html" class="block p-4 text-sm font-semibold text-gray-700">Syarat &amp; Ketentuan</a>
                 <a href="privasi.html" class="block p-4 text-sm font-semibold text-gray-700">Kebijakan Privasi</a>
-                <button onclick="confirmLogout()" class="block w-full p-4 text-left text-sm font-bold text-red-600"><i class="fas fa-arrow-right-from-bracket mr-2"></i>Keluar</button>
+                <button onclick="confirmLogout()" class="block w-full p-4 text-left text-sm font-bold text-red-600"><i
+                        class="fas fa-arrow-right-from-bracket mr-2"></i>Keluar</button>
             </div>
         </div>
     </section>
 
-    <section id="app-view-about" data-app-view="tentang" data-app-inactive="true" class="app-screen app-main-offset app-extra-view">
+    <section id="app-view-about" data-app-view="tentang" data-app-inactive="true"
+        class="app-screen app-main-offset app-extra-view">
         <article class="app-surface mx-auto max-w-4xl p-6 sm:p-10">
             <p class="mb-2 text-xs font-bold uppercase tracking-[.18em] text-accent">Profil lembaga</p>
             <h2 class="mb-5 text-3xl font-extrabold text-primary">Tentang Nuqthah Learning Center</h2>
-            <p class="mb-8 leading-7 text-gray-600">Nuqthah Learning Center (Markaz Nuqthah) mendampingi mahasiswa dan penuntut ilmu dari Indonesia, Malaysia, Brunei, dan Thailand di Mesir agar memahami materi perkuliahan serta keilmuan Islam secara terstruktur dan siap menghadapi ujian.</p>
+            <p class="mb-8 leading-7 text-gray-600">Nuqthah Learning Center (Markaz Nuqthah) mendampingi mahasiswa dan
+                penuntut ilmu dari Indonesia, Malaysia, Brunei, dan Thailand di Mesir agar memahami materi perkuliahan
+                serta keilmuan Islam secara terstruktur dan siap menghadapi ujian.</p>
             <h3 class="mb-3 text-lg font-bold text-primary">Program pembelajaran</h3>
-            <div class="mb-8 grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-gray-50 p-4"><strong>Bimbel Syariah &amp; Ushuludin</strong><p class="mt-1 text-sm text-gray-500">Pendampingan materi kuliah sesuai jenjang.</p></div><div class="rounded-xl bg-gray-50 p-4"><strong>Tafaqquh &amp; Ilmu Alat</strong><p class="mt-1 text-sm text-gray-500">Penguatan Fiqih, Ushul Fiqh, Tauhid, Nahwu, Sharaf, Balaghah, dan Mantiq.</p></div><div class="rounded-xl bg-gray-50 p-4 sm:col-span-2"><strong>Amiyah Mesir</strong><p class="mt-1 text-sm text-gray-500">Kelas bahasa harian untuk membantu komunikasi sehari-hari.</p></div></div>
+            <div class="mb-8 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-gray-50 p-4"><strong>Bimbel Syariah &amp; Ushuludin</strong>
+                    <p class="mt-1 text-sm text-gray-500">Pendampingan materi kuliah sesuai jenjang.</p>
+                </div>
+                <div class="rounded-xl bg-gray-50 p-4"><strong>Tafaqquh &amp; Ilmu Alat</strong>
+                    <p class="mt-1 text-sm text-gray-500">Penguatan Fiqih, Ushul Fiqh, Tauhid, Nahwu, Sharaf, Balaghah,
+                        dan Mantiq.</p>
+                </div>
+                <div class="rounded-xl bg-gray-50 p-4 sm:col-span-2"><strong>Amiyah Mesir</strong>
+                    <p class="mt-1 text-sm text-gray-500">Kelas bahasa harian untuk membantu komunikasi sehari-hari.</p>
+                </div>
+            </div>
             <h3 class="mb-3 text-lg font-bold text-primary">Keunggulan belajar</h3>
-            <ul class="mb-8 grid gap-3 sm:grid-cols-2"><li class="rounded-xl border border-gray-100 p-4"><i class="fas fa-chalkboard-user mr-2 text-accent"></i>Kelas online dan offline yang fleksibel.</li><li class="rounded-xl border border-gray-100 p-4"><i class="fas fa-circle-play mr-2 text-accent"></i>Video pembelajaran terstruktur per sesi.</li><li class="rounded-xl border border-gray-100 p-4"><i class="fas fa-file-pdf mr-2 text-accent"></i>Modul PDF dan talkhisan.</li><li class="rounded-xl border border-gray-100 p-4"><i class="fas fa-list-check mr-2 text-accent"></i>Latihan soal interaktif dan evaluasi pemahaman.</li></ul>
-            <div class="flex flex-wrap gap-3"><a href="syarat.html" class="rounded-xl border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700">Syarat &amp; Ketentuan</a><a href="privasi.html" class="rounded-xl border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700">Kebijakan Privasi</a></div>
+            <ul class="mb-8 grid gap-3 sm:grid-cols-2">
+                <li class="rounded-xl border border-gray-100 p-4"><i
+                        class="fas fa-chalkboard-user mr-2 text-accent"></i>Kelas online dan offline yang fleksibel.
+                </li>
+                <li class="rounded-xl border border-gray-100 p-4"><i
+                        class="fas fa-circle-play mr-2 text-accent"></i>Video pembelajaran terstruktur per sesi.</li>
+                <li class="rounded-xl border border-gray-100 p-4"><i class="fas fa-file-pdf mr-2 text-accent"></i>Modul
+                    PDF dan talkhisan.</li>
+                <li class="rounded-xl border border-gray-100 p-4"><i
+                        class="fas fa-list-check mr-2 text-accent"></i>Latihan soal interaktif dan evaluasi pemahaman.
+                </li>
+            </ul>
+            <div class="flex flex-wrap gap-3"><a href="syarat.html"
+                    class="rounded-xl border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700">Syarat &amp;
+                    Ketentuan</a><a href="privasi.html"
+                    class="rounded-xl border border-gray-200 px-4 py-2 text-sm font-bold text-gray-700">Kebijakan
+                    Privasi</a></div>
         </article>
     </section>
 
@@ -1253,10 +1652,14 @@
     </a>
 
     <nav class="app-bottom-nav lg:hidden" aria-label="Navigasi utama">
-        <button data-app-nav="beranda" onclick="navigateApp('beranda')"><span><i class="fas fa-house"></i></span>Beranda</button>
-        <button data-app-nav="katalog" onclick="navigateApp('katalog')"><span><i class="fas fa-book-open"></i></span>Katalog</button>
-        <button data-app-nav="kelas-saya" onclick="navigateApp('kelas-saya')"><span><i class="fas fa-circle-play"></i></span>Kelas Saya</button>
-        <button data-app-nav="transaksi" onclick="navigateApp('transaksi')"><span><i class="fas fa-receipt"></i></span>Transaksi</button>
+        <button data-app-nav="beranda" onclick="navigateApp('beranda')"><span><i
+                    class="fas fa-house"></i></span>Beranda</button>
+        <button data-app-nav="katalog" onclick="navigateApp('katalog')"><span><i
+                    class="fas fa-book-open"></i></span>Katalog</button>
+        <button data-app-nav="kelas-saya" onclick="navigateApp('kelas-saya')"><span><i
+                    class="fas fa-circle-play"></i></span>Kelas Saya</button>
+        <button data-app-nav="transaksi" onclick="navigateApp('transaksi')"><span><i
+                    class="fas fa-receipt"></i></span>Transaksi</button>
         <button data-app-nav="akun" onclick="navigateApp('akun')"><span><i class="fas fa-user"></i></span>Akun</button>
     </nav>
 
@@ -1315,37 +1718,46 @@
     </div>
 
     <!-- ================= GOOGLE LOGIN MODAL ================= -->
-    <div id="google-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+    <div id="google-login-modal"
+        class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden"
         style="z-index: 99999999;">
         <div class="modal-fade-in grid w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
             <div class="app-geometric hidden flex-col justify-between bg-primary p-8 text-white md:flex">
-                <div><i class="fas fa-mosque text-3xl text-accent"></i><p class="mt-8 text-xs font-bold uppercase tracking-[.2em] text-accent">Nuqthah Learning Center</p><h2 class="mt-2 text-2xl font-extrabold leading-tight">Belajar Terstruktur Bersama Nuqthah</h2></div>
-                <p class="text-sm leading-6 text-white/75">Akses kelas, progres latihan soal, dan materi pilihan Anda dalam satu ruang belajar.</p>
+                <div><i class="fas fa-mosque text-3xl text-accent"></i>
+                    <p class="mt-8 text-xs font-bold uppercase tracking-[.2em] text-accent">Nuqthah Learning Center</p>
+                    <h2 class="mt-2 text-2xl font-extrabold leading-tight">Belajar Terstruktur Bersama Nuqthah</h2>
+                </div>
+                <p class="text-sm leading-6 text-white/75">Akses kelas, progres latihan soal, dan materi pilihan Anda
+                    dalam satu ruang belajar.</p>
             </div>
             <div class="relative max-h-[92vh] space-y-5 overflow-y-auto p-6 sm:p-8">
-            <div class="flex items-center justify-between border-b pb-3">
-                <div>
-                    <h3 class="font-bold text-primary text-lg">Masuk ke Nuqthah</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Gunakan akun Google Anda untuk melanjutkan belajar.</p>
+                <div class="flex items-center justify-between border-b pb-3">
+                    <div>
+                        <h3 class="font-bold text-primary text-lg">Masuk ke Nuqthah</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Gunakan akun Google Anda untuk melanjutkan belajar.</p>
+                    </div>
+                    <button onclick="closeGoogleLoginModal()"
+                        class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
-                <button onclick="closeGoogleLoginModal()"
-                    class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500 shrink-0">
-                    <i class="fas fa-times"></i>
+                <p class="text-sm leading-relaxed text-gray-600">Nama dan email akan otomatis mengikuti akun Google yang
+                    Anda pilih.</p>
+                <button type="button" onclick="loginWithGoogle()"
+                    class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-primarydark transition shadow-md flex items-center justify-center gap-3">
+                    <i class="fab fa-google text-lg"></i> Masuk dengan Google
                 </button>
-            </div>
-            <p class="text-sm leading-relaxed text-gray-600">Nama dan email akan otomatis mengikuti akun Google yang Anda pilih.</p>
-            <button type="button" onclick="loginWithGoogle()"
-                class="w-full bg-primary text-white font-bold py-3 rounded-xl text-sm hover:bg-primarydark transition shadow-md flex items-center justify-center gap-3">
-                <i class="fab fa-google text-lg"></i> Masuk dengan Google
-            </button>
-            <div class="flex justify-center gap-4 text-[10px]"><a href="syarat.html" class="text-gray-500 underline">Syarat &amp; Ketentuan</a><a href="privasi.html" class="text-gray-500 underline">Kebijakan Privasi</a></div>
-            <div class="border-t pt-3 text-center">
-                <p class="text-xs text-gray-500">Belum membeli materi? Anda tetap dapat melihat katalog dan Trial Quiz.</p>
-                <a href="#katalog-section" onclick="closeGoogleLoginModal()"
-                    class="text-xs font-bold text-accent underline mt-1 hover:opacity-80">
-                    Lihat Katalog
-                </a>
-            </div>
+                <div class="flex justify-center gap-4 text-[10px]"><a href="syarat.html"
+                        class="text-gray-500 underline">Syarat &amp; Ketentuan</a><a href="privasi.html"
+                        class="text-gray-500 underline">Kebijakan Privasi</a></div>
+                <div class="border-t pt-3 text-center">
+                    <p class="text-xs text-gray-500">Belum membeli materi? Anda tetap dapat melihat katalog dan Trial
+                        Quiz.</p>
+                    <a href="#katalog-section" onclick="closeGoogleLoginModal()"
+                        class="text-xs font-bold text-accent underline mt-1 hover:opacity-80">
+                        Lihat Katalog
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -1872,14 +2284,25 @@
             const ids = new Set();
             if (!currentUser || !isLoggedIn) return ids;
             try {
+                const accessQueries = [];
                 if (currentUser.email) {
-                    const { data: byEmail } = await supabaseClient.from('user_access').select('course_id').eq('user_email', currentUser.email).eq('is_active', true);
-                    (byEmail || []).forEach(row => row.course_id && ids.add(row.course_id));
+                    accessQueries.push(supabaseClient
+                        .from('user_access')
+                        .select('course_id')
+                        .eq('user_email', currentUser.email)
+                        .eq('is_active', true));
                 }
                 if (currentUser.id) {
-                    const { data: byId } = await supabaseClient.from('user_access').select('course_id').eq('user_id', currentUser.id).eq('is_active', true);
-                    (byId || []).forEach(row => row.course_id && ids.add(row.course_id));
+                    accessQueries.push(supabaseClient
+                        .from('user_access')
+                        .select('course_id')
+                        .eq('user_id', currentUser.id)
+                        .eq('is_active', true));
                 }
+                const accessResults = await Promise.all(accessQueries);
+                accessResults.forEach(({ data }) => {
+                    (data || []).forEach(row => row.course_id && ids.add(row.course_id));
+                });
                 allCourses.forEach(c => {
                     if (ids.has(c.course_id)) {
                         const bInfo = parseBundleInfo(c);
@@ -2039,7 +2462,7 @@
                     if (data) dbItems = data;
                 }
                 purchasedCourseIds = await fetchPurchasedCourseIds();
-                await fetchPendingPaymentItems();
+                fetchPendingPaymentItems();
 
                 let purchasedCourses = [];
                 const purchasedIdsArr = Array.from(purchasedCourseIds).filter(id => !id.startsWith('manual-'));
@@ -2081,9 +2504,9 @@
                 updateMaterimuUI();
                 renderDashboardWidgets();
 
-                // Setelah materi dimuat, muat jadwal terdekat
-                await fetchUpcomingSchedules();
-                await refreshStudentNotifications(true);
+                // Muat data sekunder di background agar materi utama tampil segera.
+                fetchUpcomingSchedules();
+                refreshStudentNotifications(true);
 
             } catch (err) {
                 console.error('Load error:', err);
@@ -3027,10 +3450,28 @@
 
         async function fetchDynamicCourses() {
             try {
-                const { data } = await supabaseClient.from('courses').select('*').order('position', { ascending: true }).order('created_at', { ascending: false });
-                allCourses = data || [];
-            } catch (err) { allCourses = []; }
-            renderGuestCoursePreview();
+                const { data, error } = await supabaseClient
+                    .from('courses')
+                    .select('*')
+                    .order('position', { ascending: true })
+                    .order('created_at', { ascending: false });
+                if (error) throw error;
+                const freshCourses = data || [];
+                const freshJson = JSON.stringify(freshCourses);
+                if (JSON.stringify(allCourses) !== freshJson) {
+                    allCourses = freshCourses;
+                    renderGuestCoursePreview();
+                    renderCoursesToDOM();
+                }
+                try {
+                    localStorage.setItem('nuqthah_courses_cache_v1', freshJson);
+                } catch (cacheError) {
+                    console.warn('Cache katalog tidak dapat disimpan:', cacheError);
+                }
+            } catch (err) {
+                console.warn('Data katalog terbaru belum dapat dimuat:', err);
+                if (!allCourses.length) renderGuestCoursePreview();
+            }
         }
 
         function renderCoursesToDOM() {
@@ -3565,6 +4006,40 @@
         document.addEventListener('DOMContentLoaded', async () => {
             const overlay = document.getElementById('page-loading-overlay');
 
+            let coursesCache = null;
+            try {
+                coursesCache = localStorage.getItem('nuqthah_courses_cache_v1');
+            } catch (cacheError) {
+                console.warn('Cache katalog tidak dapat dibaca:', cacheError);
+            }
+            if (coursesCache) {
+                try {
+                    const cachedCourses = JSON.parse(coursesCache);
+                    if (Array.isArray(cachedCourses)) {
+                        allCourses = cachedCourses;
+                        renderGuestCoursePreview();
+                        renderCoursesToDOM();
+                        changeCategory('syariah');
+                        renderInstructorCards();
+                        if (overlay) {
+                            overlay.classList.add('hidden');
+                            setTimeout(() => { overlay.style.display = 'none'; }, 300);
+                        }
+                    }
+                } catch (error) {
+                    localStorage.removeItem('nuqthah_courses_cache_v1');
+                }
+            }
+
+            const scheduleContainer = document.getElementById('dashboard-schedule');
+            if (scheduleContainer) {
+                scheduleContainer.innerHTML = '<div class="space-y-2"><div class="skeleton h-4 w-28 rounded"></div><div class="skeleton h-16 w-full rounded-xl"></div></div>';
+            }
+            const evaluationContainer = document.getElementById('quiz-evaluation-container');
+            if (evaluationContainer) {
+                evaluationContainer.innerHTML = '<div class="space-y-2"><div class="skeleton h-12 w-full rounded-xl"></div><div class="skeleton h-12 w-full rounded-xl"></div></div>';
+            }
+
             setupNotificationCenter();
             updateDashboardClock();
             window.setInterval(updateDashboardClock, 1000);
@@ -3589,7 +4064,7 @@
                 if (error) showToast('Akun Google belum dapat disinkronkan.', 'error', 'Sinkronisasi Akun');
                 if (user) {
                     NuqthahQuizDriveSync.startAutoSync(user.email);
-                    await NuqthahQuizDriveSync.syncFromDrive(user.email);
+                    NuqthahQuizDriveSync.syncFromDrive(user.email).catch(syncError => console.warn('Sinkronisasi Drive gagal:', syncError));
                 } else {
                     NuqthahQuizDriveSync.stopAutoSync();
                 }
@@ -3600,17 +4075,20 @@
                 renderInstructorCards();
                 renderDashboardWidgets();
                 renderActiveAppView(activeAppView);
-                if (user) await fetchUpcomingSchedules();
+                if (user) fetchUpcomingSchedules();
             });
-            await checkSession();
+            await Promise.all([checkSession(), fetchDynamicCourses()]);
             if (currentUser?.email) {
                 NuqthahQuizDriveSync.startAutoSync(currentUser.email);
-                await NuqthahQuizDriveSync.syncFromDrive(currentUser.email);
+                NuqthahQuizDriveSync.syncFromDrive(currentUser.email).catch(error => console.warn('Sinkronisasi Drive gagal:', error));
                 renderQuizEvaluation();
             }
             renderQuizEvaluation();
-            await fetchDynamicCourses();
-            await loadSavedMaterials(); // Di dalam fungsi ini juga memanggil fetchUpcomingSchedules
+            if (overlay) {
+                overlay.classList.add('hidden');
+                setTimeout(() => { overlay.style.display = 'none'; }, 300);
+            }
+            await loadSavedMaterials();
 
             renderCoursesToDOM();
             changeCategory('syariah');
