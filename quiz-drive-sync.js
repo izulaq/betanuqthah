@@ -363,24 +363,33 @@
     }
 
     async function requestDrive(url, options, email) {
-        const token = window.NuqthahGoogleAuth.getDriveAccessToken(email);
+        let token = window.NuqthahGoogleAuth.getDriveAccessToken(email);
+        if (!token) token = await window.NuqthahGoogleAuth.refreshDriveAccessToken(email);
         if (!token) {
             setStatus('needs_reconnect', email);
             return null;
         }
-        const response = await fetch(url, {
+        const send = accessToken => fetch(url, {
             ...options,
             headers: {
                 ...(options?.headers || {}),
-                Authorization: `Bearer ${token}`
+                Authorization: `Bearer ${accessToken}`
             }
         });
+        let response = await send(token);
         if (response.status === 401 || response.status === 403) {
-            if (window.NuqthahGoogleAuth.getDriveAccessToken(email) === token) {
+            const currentToken = window.NuqthahGoogleAuth.getDriveAccessToken(email);
+            if (currentToken === token) {
                 window.NuqthahGoogleAuth.clearDriveAccessToken();
             }
-            setStatus('needs_reconnect', email);
-            return null;
+            token = currentToken && currentToken !== token
+                ? currentToken
+                : await window.NuqthahGoogleAuth.refreshDriveAccessToken(email);
+            if (!token) {
+                setStatus('needs_reconnect', email);
+                return null;
+            }
+            response = await send(token);
         }
         if (!response.ok) throw await parseError(response);
         return response;
@@ -494,16 +503,16 @@
     async function performSync(email, forcePush) {
         const normalizedEmail = normalizeEmail(email);
         if (!normalizedEmail) return { status: 'guest' };
-        if (!window.NuqthahGoogleAuth.getDriveAccessToken(normalizedEmail)) {
-            setStatus('needs_reconnect', normalizedEmail);
-            return { status: 'needs_reconnect' };
-        }
-
         setStatus('syncing', normalizedEmail);
         try {
+            if (!window.NuqthahGoogleAuth.getDriveAccessToken(normalizedEmail) &&
+                !await window.NuqthahGoogleAuth.refreshDriveAccessToken(normalizedEmail)) {
+                setStatus('needs_reconnect', normalizedEmail);
+                return { status: 'needs_reconnect' };
+            }
             const file = await findDriveFile(normalizedEmail);
             if (!file && status === 'needs_reconnect') return { status };
-            if (!file) return { status: 'needs_reconnect' };
+            if (!file) throw new Error('Data Google Drive belum dapat dimuat.');
             if (file.id && (!file.data || typeof file.data !== 'object' || Array.isArray(file.data))) {
                 throw new Error('Data Google Drive tidak valid.');
             }
@@ -583,7 +592,7 @@
         const normalizedEmail = normalizeEmail(email);
         if (!normalizedEmail) return;
         if (progressId) touchProgress(normalizedEmail, progressId);
-        setStatus(window.NuqthahGoogleAuth.getDriveAccessToken(normalizedEmail) ? 'syncing' : 'needs_reconnect', normalizedEmail);
+        setStatus('syncing', normalizedEmail);
         if (pendingPushes.has(normalizedEmail)) clearTimeout(pendingPushes.get(normalizedEmail));
         pendingPushes.set(normalizedEmail, window.setTimeout(() => {
             pendingPushes.delete(normalizedEmail);
