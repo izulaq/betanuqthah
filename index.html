@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         rel="stylesheet">
 
 
@@ -230,11 +230,18 @@
 
         .mobile-app-brand {
             display: none;
+            font-family: 'El Messiri', serif;
         }
 
         @media (max-width: 1023px) {
             .mobile-app-brand {
                 display: flex;
+            }
+        }
+
+        @media (max-width: 374px) {
+            .main-nav {
+                grid-template-columns: auto minmax(0, 1fr) auto;
             }
         }
 
@@ -937,8 +944,7 @@
             </div>
         </div>
         <a href="#beranda" onclick="navigateApp('beranda')"
-            class="mobile-app-brand col-start-2 items-center justify-center gap-1 whitespace-nowrap text-[10px] font-extrabold text-primary lg:hidden"><i
-                class="fas fa-mosque"></i> Markaz Nuqthah</a>
+            class="mobile-app-brand col-start-2 items-center justify-center whitespace-nowrap text-[19px] sm:text-xl font-bold tracking-wide leading-none text-[#1E4D3E] lg:hidden">Markaz Nuqthah</a>
         <div class="col-start-3 flex items-center justify-self-end gap-1.5 lg:gap-2">
             <div class="relative">
                 <button id="notification-shortcut" type="button" aria-label="Buka notifikasi"
@@ -1126,9 +1132,6 @@
                                 </div>
                                 <h3 class="text-sm font-extrabold text-[#182420]">Jadwal kelasmu akan tampil di sini
                                 </h3>
-                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Pantau jadwal bimbel
-                                    online &amp; offline dalam waktu Kairo (CLT), status reschedule, dan pengingat
-                                    otomatis setelah kamu masuk.</p>
                             </div>
                         </div>
                         <button type="button" onclick="openGoogleLoginModal()"
@@ -1153,9 +1156,6 @@
                                             class="fas fa-chart-line"></i></span>
                                 </div>
                                 <h3 class="text-sm font-extrabold text-[#182420]">Belum ada hasil evaluasi</h3>
-                                <p class="text-xs leading-relaxed text-gray-500 max-w-sm mx-auto">Persentase pemahaman
-                                    dan rekap hasil latihan soal per materi akan muncul otomatis setelah kamu
-                                    mengerjakan soal (tersinkron ke Google Drive).</p>
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
@@ -1169,17 +1169,10 @@
                     </section>
                 </div>
 
-                <section>
-                    <header class="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
-                        <div>
-                            <p class="mb-1 text-[10px] font-bold uppercase tracking-[.16em] text-[#B08B1B]">Pilih ruang
-                                belajarmu</p>
-                            <h2 class="text-base font-extrabold text-[#182420]">Materi &amp; Paket Pilihan</h2>
-                        </div>
-                        <button type="button" onclick="navigateApp('katalog')"
-                            class="text-xs font-bold text-[#1E4D3E] hover:underline">Lihat Semua Katalog →</button>
-                    </header>
-                    <div id="guest-course-preview" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+                <section class="rounded-2xl border border-[#E6EBE8] bg-white p-6 text-center">
+                    <h2 class="text-sm font-extrabold text-[#182420]">Belum ada materi yang terbuka nih!</h2>
+                    <button type="button" onclick="navigateApp('katalog')"
+                        class="mt-4 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#15372C]">Lihat Katalog</button>
                 </section>
             </div>
 
@@ -1338,7 +1331,7 @@
                     </div>
                 </div>
                 <div id="category-tabs"
-                    class="hide-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
+                    class="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-gray-200 pb-3 md:flex-wrap md:overflow-visible">
                     <button onclick="changeCategory('syariah')"
                         class="nav-tab shrink-0 rounded-full bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-sm"
                         data-category="syariah">Bimbel Syariah</button>
@@ -1433,8 +1426,8 @@
                         oninput="renderOwnedCourses()" type="search" placeholder="Cari kelas..."
                         class="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-primary focus:outline-none"></label>
             </header>
-            <div id="owned-category-tabs" class="mb-5 flex gap-2 overflow-x-auto pb-1"></div>
-            <div id="owned-course-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+            <div id="owned-category-tabs" class="mb-5 flex gap-2 overflow-x-auto pb-3"></div>
+            <div id="owned-course-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
             </div>
             <div id="owned-empty" class="app-surface hidden p-10 text-center"><i
                     class="fas fa-book-open mb-3 text-3xl text-primary/30"></i>
@@ -1796,6 +1789,8 @@
         let purchasedCourseIds = new Set();
         let confirmCallback = null;
         let dashboardInitialized = false;
+        let initialMaterialsLoading = true;
+        let initialDriveSyncLoading = false;
         let dashboardRefreshTimeout = null;
         let isDashboardRefreshing = false;
         let dashboardRefreshRequested = false;
@@ -2727,30 +2722,29 @@
                 (showAllRecentMaterials ? recentItems : recentItems.slice(0, 4)).forEach(item => {
                     const card = document.createElement('a');
                     card.href = courseLearningUrl(item.course_id);
-                    card.className = 'app-surface group flex min-w-0 items-center gap-3 p-3 transition-all hover:shadow-md';
-                    const mode = item.mode || 'Online';
+                    card.className = 'app-surface group flex min-w-0 items-center gap-3 p-2.5 sm:p-3 transition hover:border-primary/30 hover:shadow-md';
+                    const mode = String(item.mode || 'Online').trim() || 'Online';
                     const instructor = item.instructor || '';
                     const meetingValue = String(item.meetings || '').replace(/\s*pertemuan\s*$/i, '').trim();
                     const detail = [instructor, meetingValue && meetingValue !== '-' ? `${meetingValue} pertemuan` : ''].filter(Boolean).join(' · ');
                     const openedAt = new Date(item.openedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+                    const category = ownedCategoryLabel(item.category);
+                    card.title = `Dibuka ${openedAt}`;
                     card.innerHTML = `
-                        <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                            <img src="${escapeHtml(item.image || DEFAULT_IMG)}" alt="${escapeHtml(item.title || 'Materi')}" loading="lazy" class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <i class="fas fa-play text-white text-xs"></i>
-                            </div>
+                        <div class="w-[76px] h-[76px] sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl bg-gray-100">
+                            <img src="${escapeHtml(optimizeThumbnailUrl(item.image || DEFAULT_IMG))}" alt="${escapeHtml(item.title || 'Materi')}" loading="lazy" class="h-full w-full object-cover">
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="mb-1 flex flex-wrap items-center gap-1">
-                                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">${purchasedCourseIds.has(item.course_id) ? 'Terbuka' : 'Trial'}</span>
+                                ${category ? `<span class="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-bold text-primary">${escapeHtml(category)}</span>` : ''}
                                 <span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">${escapeHtml(mode)}</span>
+                                ${item.subfilter ? `<span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">${escapeHtml(item.subfilter)}</span>` : ''}
+                                ${purchasedCourseIds.has(item.course_id) ? '' : '<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">Trial</span>'}
                             </div>
-                            <h4 class="text-xs font-bold text-gray-800 line-clamp-2 leading-tight">${escapeHtml(item.title)}</h4>
-                            ${detail ? `<p class="mt-1 truncate text-[10px] text-gray-500">${escapeHtml(detail)}</p>` : ''}
-                            <p class="mt-1 text-[10px] text-gray-500">Dibuka ${escapeHtml(openedAt)}</p>
-                            <div class="mt-2 text-[10px] font-bold text-primary">Lanjut <span aria-hidden="true">→</span>
-                            </div>
+                            <h4 class="line-clamp-2 text-[13px] sm:text-sm font-bold leading-snug text-[#182420]">${escapeHtml(item.title)}</h4>
+                            ${detail ? `<p class="mt-0.5 truncate text-[11px] text-gray-500">${escapeHtml(detail)}</p>` : ''}
                         </div>
+                        <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-primary transition group-hover:bg-primary group-hover:text-white"><i class="fas fa-play text-[10px] ml-0.5"></i></span>
                     `;
                     continueContainer.appendChild(card);
                 });
@@ -3132,6 +3126,10 @@
             const container = document.getElementById('quiz-evaluation-container');
             if (!section || !container) return;
             renderQuizDriveStatus();
+            if (initialDriveSyncLoading && isLoggedIn) {
+                container.innerHTML = '<div class="space-y-2" role="status" aria-label="Memuat evaluasi"><div class="skeleton h-12 w-full rounded-xl"></div><div class="skeleton h-12 w-full rounded-xl"></div></div>';
+                return;
+            }
 
             if (!isLoggedIn || !currentUser?.email) {
                 section.classList.remove('hidden');
@@ -3391,61 +3389,9 @@
             return String(value || '').replace(/^\s*\/\s*/, '').trim();
         }
 
-        function renderGuestCoursePreview() {
-            const grid = document.getElementById('guest-course-preview');
+        function updateGuestCourseTotal() {
             const total = document.getElementById('guest-stat-course-total');
             if (total) total.textContent = String(allCourses.length);
-            if (!grid) return;
-
-            const featuredCourses = allCourses
-                .map((course, index) => ({
-                    course,
-                    index,
-                    isBundle: Boolean(parseBundleInfo(course).isBundle),
-                    position: Number.isFinite(Number(course.position)) ? Number(course.position) : index
-                }))
-                .filter(item => item.course?.course_id != null)
-                .sort((a, b) => Number(b.isBundle) - Number(a.isBundle) || a.position - b.position || a.index - b.index)
-                .slice(0, 4);
-
-            if (!featuredCourses.length) {
-                grid.innerHTML = '<p class="col-span-full rounded-2xl border border-dashed border-[#D8E2DD] bg-white p-5 text-center text-xs text-gray-500">Materi pilihan akan tampil setelah katalog tersedia.</p>';
-                return;
-            }
-
-            grid.innerHTML = featuredCourses.map(({ course, isBundle }) => {
-                const title = String(course.title || 'Materi Nuqthah');
-                const instructor = String(course.instructor || 'Pengajar Nuqthah');
-                const mode = String(course.mode || 'Online');
-                const cleanLe = cleanLePrice(course.price_le);
-                const priceLeHtml = course.price && cleanLe
-                    ? `<span class="text-[9px] font-medium text-gray-400">/ ${escapeHtml(cleanLe)}</span>`
-                    : '';
-                const bundleBadge = isBundle
-                    ? '<span class="rounded-full bg-amber-50 px-2 py-1 text-[9px] font-bold text-amber-700">Paket Bundling</span>'
-                    : '';
-
-                return `<article class="course-card min-w-0 overflow-hidden rounded-2xl border border-[#E6EBE8] bg-white shadow-sm">
-                    <a href="halaman_belajar.html?course_id=${encodeURIComponent(course.course_id)}" class="flex h-full flex-col">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                            <img src="${escapeHtml(course.image || DEFAULT_IMG)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105">
-                            <div class="absolute left-2 top-2 flex flex-wrap gap-1">
-                                <span class="rounded-full bg-white/95 px-2 py-1 text-[9px] font-bold text-[#1E4D3E]">${escapeHtml(mode)}</span>
-                                ${bundleBadge}
-                            </div>
-                        </div>
-                        <div class="flex flex-1 flex-col p-3.5">
-                            <h3 class="line-clamp-2 min-h-9 break-words text-sm font-bold text-[#182420]" title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
-                            <p class="mt-1 truncate text-[10px] text-gray-500" title="${escapeHtml(instructor)}">${escapeHtml(instructor)}</p>
-                            <div class="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                                <span class="text-sm font-extrabold text-[#1E4D3E]">${escapeHtml(formatRupiah(course.price))}</span>
-                                ${priceLeHtml}
-                            </div>
-                            <span class="mt-auto inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#1E4D3E] py-2.5 text-[10px] font-bold text-white transition-colors hover:bg-[#15372C]">Lihat Detail <i class="fas fa-arrow-right text-[8px]"></i></span>
-                        </div>
-                    </a>
-                </article>`;
-            }).join('');
         }
 
         async function fetchDynamicCourses() {
@@ -3460,7 +3406,7 @@
                 const freshJson = JSON.stringify(freshCourses);
                 if (JSON.stringify(allCourses) !== freshJson) {
                     allCourses = freshCourses;
-                    renderGuestCoursePreview();
+                    updateGuestCourseTotal();
                     renderCoursesToDOM();
                 }
                 try {
@@ -3470,13 +3416,13 @@
                 }
             } catch (err) {
                 console.warn('Data katalog terbaru belum dapat dimuat:', err);
-                if (!allCourses.length) renderGuestCoursePreview();
+                if (!allCourses.length) updateGuestCourseTotal();
             }
         }
 
         function renderCoursesToDOM() {
             catalogVisibleLimit = CATALOG_PAGE_SIZE;
-            renderGuestCoursePreview();
+            updateGuestCourseTotal();
             applyFilters();
         }
 
@@ -3566,6 +3512,19 @@
 
         function titleCaseCategory(value) {
             return String(value || '').replace(/[_-]+/g, ' ').replace(/(^|[\s])([a-z])/gi, (match, gap, letter) => `${gap}${letter.toUpperCase()}`);
+        }
+
+        function ownedCategoryLabel(value) {
+            const category = String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            const aliases = {
+                'bimbel syariah': 'syariah',
+                'bimbel ushuludin': 'ushul',
+                'ushuludin': 'ushul',
+                'ilmu alat': 'tashil',
+                'amiyah mesir': 'amiyah'
+            };
+            const key = aliases[category] || category;
+            return CATEGORY_LABELS[key] || titleCaseCategory(key);
         }
 
         let currentCategory = 'syariah';
@@ -3771,8 +3730,15 @@
             const empty = document.getElementById('owned-empty');
             const tabs = document.getElementById('owned-category-tabs');
             if (!grid || !empty || !tabs) return;
+            if (initialMaterialsLoading && isLoggedIn) {
+                empty.classList.add('hidden');
+                tabs.innerHTML = '';
+                grid.innerHTML = '<div class="skeleton h-24 rounded-xl" role="status" aria-label="Memuat kelas"></div><div class="skeleton h-24 rounded-xl"></div>';
+                return;
+            }
             const owned = allCourses.filter(course => purchasedCourseIds.has(course.course_id));
-            const categories = ['Semua', ...new Set(owned.map(course => CATEGORY_LABELS[course.category] || titleCaseCategory(course.category)).filter(Boolean))];
+            const categories = ['Semua', ...new Set(owned.map(course => ownedCategoryLabel(course.category)).filter(Boolean))];
+            if (!categories.includes(selectedOwnedCategory)) selectedOwnedCategory = 'Semua';
             tabs.innerHTML = categories.map(category => `<button type="button" data-owned-category="${escapeHtml(category)}" class="shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-bold ${selectedOwnedCategory === category ? 'border-primary bg-primary text-white' : 'border-gray-200 bg-white text-gray-600'}">${escapeHtml(category)}</button>`).join('');
             tabs.querySelectorAll('[data-owned-category]').forEach(button => button.addEventListener('click', () => {
                 selectedOwnedCategory = button.dataset.ownedCategory;
@@ -3780,7 +3746,7 @@
             }));
             const query = (document.getElementById('owned-search')?.value || '').trim().toLowerCase();
             const filtered = owned.filter(course => {
-                const category = CATEGORY_LABELS[course.category] || titleCaseCategory(course.category);
+                const category = ownedCategoryLabel(course.category);
                 return (selectedOwnedCategory === 'Semua' || category === selectedOwnedCategory) &&
                     (!query || `${course.title} ${course.instructor || ''}`.toLowerCase().includes(query));
             });
@@ -3790,9 +3756,11 @@
                 const meetings = String(course.meetings || '').replace(/\s*pertemuan\s*$/i, '').trim();
                 const meetingsLabel = meetings && meetings !== '-' ? `${meetings} pertemuan` : '';
                 const details = [course.instructor || '', meetingsLabel].filter(Boolean).join(' · ');
-                return `<a href="${courseLearningUrl(course.course_id)}" class="app-surface flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5">
-                    <div class="relative aspect-video bg-gray-100"><img src="${escapeHtml(course.image || DEFAULT_IMG)}" alt="${escapeHtml(course.title)}" loading="lazy" class="h-full w-full object-cover"><span class="absolute left-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-bold text-primary shadow-sm">${escapeHtml(mode)}</span></div>
-                    <div class="flex flex-1 flex-col p-3"><span class="text-[9px] font-bold uppercase text-emerald-700"><i class="fas fa-circle-check mr-1"></i>Dimiliki · Aktif</span><h3 class="mt-1 line-clamp-2 text-sm font-bold text-gray-800">${escapeHtml(course.title)}</h3>${details ? `<p class="mt-1 line-clamp-2 text-[10px] text-gray-500">${escapeHtml(details)}</p>` : ''}<span class="mt-auto block pt-3"><span class="block rounded-lg bg-primary px-3 py-2 text-center text-[10px] font-bold text-white">Mulai / Lanjutkan Belajar</span></span></div>
+                const category = ownedCategoryLabel(course.category);
+                return `<a href="${courseLearningUrl(course.course_id)}" class="app-surface group flex items-center gap-3 p-2.5 sm:p-3 transition hover:border-primary/30 hover:shadow-md">
+                    <div class="w-[76px] h-[76px] sm:w-20 sm:h-20 shrink-0 overflow-hidden rounded-xl bg-gray-100"><img src="${escapeHtml(optimizeThumbnailUrl(course.image || DEFAULT_IMG))}" alt="${escapeHtml(course.title)}" loading="lazy" class="h-full w-full object-cover"></div>
+                    <div class="min-w-0 flex-1"><div class="mb-1 flex flex-wrap items-center gap-1">${selectedOwnedCategory === 'Semua' && category ? `<span class="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-bold text-primary">${escapeHtml(category)}</span>` : ''}<span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">${escapeHtml(mode)}</span>${course.subfilter ? `<span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">${escapeHtml(course.subfilter)}</span>` : ''}</div><h3 class="line-clamp-2 text-[13px] sm:text-sm font-bold leading-snug text-[#182420]">${escapeHtml(course.title)}</h3>${details ? `<p class="mt-0.5 truncate text-[11px] text-gray-500">${escapeHtml(details)}</p>` : ''}</div>
+                    <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-primary transition group-hover:bg-primary group-hover:text-white"><i class="fas fa-play text-[10px] ml-0.5"></i></span>
                 </a>`;
             }).join('');
             if (owned.length && !filtered.length) grid.innerHTML = '<div class="app-surface col-span-full p-8 text-center text-sm text-gray-500">Tidak ada kelas yang cocok dengan filter ini.</div>';
@@ -4017,16 +3985,9 @@
                     const cachedCourses = JSON.parse(coursesCache);
                     if (Array.isArray(cachedCourses)) {
                         allCourses = cachedCourses;
-                        renderGuestCoursePreview();
-                        renderCoursesToDOM();
-                        changeCategory('syariah');
-                        renderInstructorCards();
-                        if (overlay) {
-                            overlay.classList.add('hidden');
-                            setTimeout(() => { overlay.style.display = 'none'; }, 300);
-                        }
                     }
                 } catch (error) {
+                    console.warn('Cache katalog tidak valid:', error);
                     localStorage.removeItem('nuqthah_courses_cache_v1');
                 }
             }
@@ -4077,42 +4038,62 @@
                 renderActiveAppView(activeAppView);
                 if (user) fetchUpcomingSchedules();
             });
-            await Promise.all([checkSession(), fetchDynamicCourses()]);
-            if (currentUser?.email) {
-                NuqthahQuizDriveSync.startAutoSync(currentUser.email);
-                NuqthahQuizDriveSync.syncFromDrive(currentUser.email).catch(error => console.warn('Sinkronisasi Drive gagal:', error));
-                renderQuizEvaluation();
-            }
+            await checkSession();
+            initialDriveSyncLoading = Boolean(currentUser?.email);
+            updateAuthUI();
             renderQuizEvaluation();
+            navigateFromHash();
             if (overlay) {
                 overlay.classList.add('hidden');
                 setTimeout(() => { overlay.style.display = 'none'; }, 300);
             }
-            await loadSavedMaterials();
-
-            renderCoursesToDOM();
-            changeCategory('syariah');
-            renderInstructorCards();
-            updateAuthUI();
             dashboardInitialized = true;
-            navigateFromHash();
-
-            if (isLoggedIn && currentUser && !sessionStorage.getItem('nuqthah_welcome_shown')) {
-                const purchasedTotal = savedItems.filter(i => i.purchased).length;
-                if (purchasedTotal > 0) {
-                    setTimeout(() => {
-                        showToast(`Anda memiliki ${purchasedTotal} materi terbuka. Lanjutkan belajarmu!`, 'success', `Selamat datang kembali!`);
-                    }, 800);
+            window.setTimeout(() => {
+                renderCoursesToDOM();
+                changeCategory('syariah');
+                renderInstructorCards();
+                const email = currentUser?.email;
+                if (email) {
+                    NuqthahQuizDriveSync.startAutoSync(email);
+                    NuqthahQuizDriveSync.syncFromDrive(email)
+                        .catch(error => console.warn('Sinkronisasi Drive gagal:', error))
+                        .finally(() => {
+                            initialDriveSyncLoading = false;
+                            renderQuizEvaluation();
+                        });
                 }
-                sessionStorage.setItem('nuqthah_welcome_shown', 'true');
-            } else if (!isLoggedIn) {
-                sessionStorage.removeItem('nuqthah_welcome_shown');
-            }
-
-            if (overlay) {
-                overlay.classList.add('hidden');
-                setTimeout(() => overlay.style.display = 'none', 300);
-            }
+                (async () => {
+                    const catalogTask = fetchDynamicCourses();
+                    await loadSavedMaterials();
+                    const loadedCourses = allCourses;
+                    if (loadedCourses.length) {
+                        initialMaterialsLoading = false;
+                        if (activeAppView === 'kelas-saya') renderOwnedCourses();
+                    }
+                    await catalogTask;
+                    if (allCourses !== loadedCourses) await loadSavedMaterials();
+                    initialMaterialsLoading = false;
+                    renderInstructorCards();
+                    renderDashboardWidgets();
+                    renderActiveAppView(activeAppView);
+                    if (isLoggedIn && currentUser && !sessionStorage.getItem('nuqthah_welcome_shown')) {
+                        const purchasedTotal = savedItems.filter(i => i.purchased).length;
+                        if (purchasedTotal > 0) {
+                            setTimeout(() => {
+                                showToast(`Anda memiliki ${purchasedTotal} materi terbuka. Lanjutkan belajarmu!`, 'success', `Selamat datang kembali!`);
+                            }, 800);
+                        }
+                        sessionStorage.setItem('nuqthah_welcome_shown', 'true');
+                    } else if (!isLoggedIn) {
+                        sessionStorage.removeItem('nuqthah_welcome_shown');
+                    }
+                })().catch(error => {
+                    initialMaterialsLoading = false;
+                    console.error('Gagal memuat data awal:', error);
+                    showToast('Data awal belum dapat dimuat. Coba muat ulang halaman.', 'error', 'Memuat Data');
+                    renderActiveAppView(activeAppView);
+                });
+            }, 0);
         });
     </script>
 </body>
